@@ -16,6 +16,7 @@ var MENU_I18N = {
     header_sub_left: '手工烘焙 • ARTISAN BAKERY',
     header_crest_right: '9:00 AM – 7:00 PM ❈',
     header_sub_right: 'DAILY FRESH • 现烤新鲜',
+    header_caption: '✳ Warm timber dining, golden sourdough bakes and whisked Kyoto tea crafted fresh every morning in Sungai Petani ✳',
     status_checking: 'CHECKING HOURS...',
     loading_time: 'Loading time...',
     ticker_text: '✳ Artisan Breads, Pastries & Brunch Daily in Sungai Petani • Matcha, Hojicha, Coffee & Seasonal Specials • Contact & Pre-Order via WhatsApp (010-938 2291) • Closed Every Thursday •',
@@ -41,22 +42,10 @@ var MENU_I18N = {
     nav_sitemap: 'Sitemap',
     nav_basket: 'Draft',
     nav_group: 'Group',
-    menu_hero_aria: 'Menu Header and Filter',
-    menu_cat_aria: 'Menu Category Filter',
-    menu_browser_aria: 'Menu Browser',
-    food_sub_aria: 'Food Sub-category Filter',
-    drinks_sub_aria: 'Drinks Sub-category Filter',
-    menu_nav_aria: 'Page Navigation',
-    prev_food_aria: 'Previous food items',
-    next_food_aria: 'Next food items',
-    prev_drinks_aria: 'Previous drinks',
-    next_drinks_aria: 'Next drinks',
-    prev_slide_aria: 'Previous slide',
-    next_slide_aria: 'Next slide',
     menu_tag: '✳ FOOD & DRINKS • HANAZAWA MENU',
     menu_h1_pre: 'Something for',
     menu_h1_em: 'Everyone',
-    menu_hero_note: '✦ Click any photo to zoom in & read tasting notes — tap + to tailor your drink & build a quick counter draft.',
+    menu_hero_note: '✦ Crafted daily with stone milled flour, silky dairy and ceremonial tea notes.',
     draft_cta: 'Draft Order List',
     filter_both: 'Both',
     filter_food: 'Food',
@@ -66,7 +55,8 @@ var MENU_I18N = {
     menu_div: '✴ FOOD & DRINKS ✴',
     track_food: 'Food',
     track_drinks: 'Drinks',
-    track_hint: '✨ Zoom photo on tap • + to draft',
+    track_hint_food: '✨ Artisan Kitchen',
+    track_hint_drinks: '✨ Tea & Espresso Bar',
     pill_all: 'All',
     pill_soup: 'Soup Set',
     pill_croffle: 'Croffle',
@@ -125,17 +115,16 @@ var MENU_I18N = {
     bak_remove: 'Remove if Sold Out',
     bak_prefix: 'Backup:',
     cust_add_btn: 'Add to Draft',
-    draft_aria: 'Draft Order List',
     draft_title: 'Draft Order List',
     draft_sub: 'Face-to-face counter budget only • No online checkout',
     draft_ready: 'Counter Ready',
     draft_close: 'Close',
-    draft_note: 'Draft only — availability & final pricing depend on live counter stock. Backup picks help avoid queue delays.',
+    draft_note: 'Draft only — availability and final pricing depend on live counter stock. Backup picks help avoid queue delays.',
     draft_est: 'Estimated Budget',
     draft_copy: 'Copy List',
     draft_wa: 'Check Stock on WA',
     draft_clear: 'Clear',
-    draft_empty: 'Your draft order is empty. Tap + on any item to estimate your counter budget.',
+    draft_empty: 'Your draft order list is currently empty.',
     search_res: 'Search Results',
     no_match: 'No matching food or drink found.'
   },
@@ -151,6 +140,7 @@ var MENU_I18N = {
     header_sub_left: '手工烘焙 • BAKERI ARTISAN',
     header_crest_right: '9:00 PG – 7:00 PTG ❈',
     header_sub_right: 'SEGAR HARIAN • 现烤新鲜',
+    header_caption: '✳ Ruang kayu hangat, roti sourdough keemasan dan teh Kyoto segar setiap pagi di Sungai Petani ✳',
     status_checking: 'MENYEMAK WAKTU...',
     loading_time: 'Memuat masa...',
     ticker_text: '✳ Roti Artisan, Pastri & Brunch Segar Setiap Hari di Sungai Petani • Matcha, Hojicha, Kopi & Menu Bermusim • Hubungi & Pra-Tempah di WhatsApp (010-938 2291) • Tutup Setiap Khamis •',
@@ -176,22 +166,10 @@ var MENU_I18N = {
     nav_sitemap: 'Peta Laman',
     nav_basket: 'Draf',
     nav_group: 'Kumpulan',
-    menu_hero_aria: 'Kepala Menu dan Tapisan',
-    menu_cat_aria: 'Tapis Kategori Menu',
-    menu_browser_aria: 'Pelayar Menu',
-    food_sub_aria: 'Tapis Subkategori Makanan',
-    drinks_sub_aria: 'Tapis Subkategori Minuman',
-    menu_nav_aria: 'Navigasi Halaman',
-    prev_food_aria: 'Makanan sebelumnya',
-    next_food_aria: 'Makanan seterusnya',
-    prev_drinks_aria: 'Minuman sebelumnya',
-    next_drinks_aria: 'Minuman seterusnya',
-    prev_slide_aria: 'Slaid sebelumnya',
-    next_slide_aria: 'Slaid seterusnya',
     menu_tag: '✳ MAKANAN & MINUMAN • MENU HANAZAWA',
     menu_h1_pre: 'Pilihan Untuk',
     menu_h1_em: 'Semua',
-    menu_hero_note: '✦ Sentuh mana-mana foto untuk zum & baca nota rasa — tekan + untuk suai minuman & draf bajet kaunter.',
+    menu_hero_note: '✦ Dibakar segar setiap hari dengan tepung kisar halus, susu berkrim dan aroma teh pilihan.',
     draft_cta: 'Senarai Draf Pesanan',
     filter_both: 'Semua',
     filter_food: 'Makanan',
@@ -201,7 +179,8 @@ var MENU_I18N = {
     menu_div: '✴ MAKANAN & MINUMAN ✴',
     track_food: 'Makanan',
     track_drinks: 'Minuman',
-    track_hint: '✨ Zum foto bila disentuh • + untuk draf',
+    track_hint_food: '✨ Dapur Artisan',
+    track_hint_drinks: '✨ Bar Teh & Espresso',
     pill_all: 'Semua',
     pill_soup: 'Set Sup',
     pill_croffle: 'Croffle',
@@ -260,17 +239,16 @@ var MENU_I18N = {
     bak_remove: 'Buang Jika Habis',
     bak_prefix: 'Ganti:',
     cust_add_btn: 'Tambah ke Draf',
-    draft_aria: 'Senarai Draf Pesanan',
     draft_title: 'Senarai Draf Pesanan',
     draft_sub: 'Anggaran bajet kaunter sahaja • Tiada bayaran online',
     draft_ready: 'Sedia Kaunter',
     draft_close: 'Tutup',
-    draft_note: 'Draf sahaja — stok & harga akhir tertakluk kepada kaunter semasa. Pilihan ganti membantu elak menunggu lama.',
+    draft_note: 'Draf sahaja — stok dan harga akhir tertakluk kepada kaunter semasa. Pilihan ganti membantu elak menunggu lama.',
     draft_est: 'Anggaran Bajet',
     draft_copy: 'Salin Senarai',
     draft_wa: 'Semak Stok di WA',
     draft_clear: 'Padam',
-    draft_empty: 'Senarai draf kosong. Tekan + pada mana-mana menu untuk anggaran bajet.',
+    draft_empty: 'Senarai draf pesanan masih kosong.',
     search_res: 'Keputusan Carian',
     no_match: 'Tiada makanan atau minuman yang sepadan.'
   },
@@ -286,6 +264,7 @@ var MENU_I18N = {
     header_sub_left: '手工烘焙 • ARTISAN BAKERY',
     header_crest_right: '上午 9:00 – 晚上 7:00 ❈',
     header_sub_right: '每日新鲜 • 现烤新鲜',
+    header_caption: '✳ 温暖木质空间，每日现烤金黄酸种面包与现刷京都茶香 ✳',
     status_checking: '正在查询营业时间...',
     loading_time: '正在加载时间...',
     ticker_text: '✳ 双溪大年每日新鲜手作面包、甜点与早午餐 • 抹茶、焙茶、精品咖啡与季节限定 • WhatsApp 联系与预订 (010-938 2291) • 每逢周四休息 •',
@@ -311,22 +290,10 @@ var MENU_I18N = {
     nav_sitemap: '网站地图',
     nav_basket: '草稿',
     nav_group: '小组',
-    menu_hero_aria: '菜单页眉与筛选',
-    menu_cat_aria: '菜单分类筛选',
-    menu_browser_aria: '菜单浏览',
-    food_sub_aria: '餐点子分类筛选',
-    drinks_sub_aria: '饮品子分类筛选',
-    menu_nav_aria: '页面导航',
-    prev_food_aria: '上一组餐点',
-    next_food_aria: '下一组餐点',
-    prev_drinks_aria: '上一组饮品',
-    next_drinks_aria: '下一组饮品',
-    prev_slide_aria: '上一张',
-    next_slide_aria: '下一张',
     menu_tag: '✳ 餐点与饮品 • 花泽菜单',
     menu_h1_pre: '人人皆爱的',
     menu_h1_em: '招牌美味',
-    menu_hero_note: '✦ 点击美图即可放大查看风味笔记 — 点按 + 自选饮品并生成柜台预算草稿。',
+    menu_hero_note: '✦ 每日现烤手作，融入醇厚奶香与清雅茶韵。',
     draft_cta: '草稿订单清单',
     filter_both: '全部',
     filter_food: '餐点',
@@ -336,7 +303,8 @@ var MENU_I18N = {
     menu_div: '✴ 餐点与饮品 ✴',
     track_food: '餐点',
     track_drinks: '饮品',
-    track_hint: '✨ 点击放大 • 点 + 加入草稿',
+    track_hint_food: '✨ 手作厨房',
+    track_hint_drinks: '✨ 茶饮与浓缩吧',
     pill_all: '全部',
     pill_soup: '浓汤套餐',
     pill_croffle: '可颂松饼',
@@ -395,7 +363,6 @@ var MENU_I18N = {
     bak_remove: '售罄则移除',
     bak_prefix: '备选：',
     cust_add_btn: '加入草稿',
-    draft_aria: '草稿订单清单',
     draft_title: '草稿订单清单',
     draft_sub: '仅用于柜台预算 • 无线上结账',
     draft_ready: '柜台精简模式',
@@ -405,7 +372,7 @@ var MENU_I18N = {
     draft_copy: '复制清单',
     draft_wa: 'WhatsApp 查库存',
     draft_clear: '清空',
-    draft_empty: '草稿清单为空。点击任意餐点或饮品上的 + 以估算预算。',
+    draft_empty: '草稿清单为空。',
     search_res: '搜索结果',
     no_match: '未找到匹配的餐点或饮品。'
   }
@@ -442,9 +409,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },
     name_i18n: { en: 'Corn Soup', ms: 'Sup Jagung', zh: '香甜玉米浓汤' },
     desc_i18n: {
-      en: 'Smooth and hearty corn soup made with sweet corn & caramelised onions (no sugar added). Topped with corn kernels, oat groats, genmai & baked pepperoni.',
-      ms: 'Sup jagung lembut yang diperbuat daripada jagung manis & bawang karamel (tanpa gula tambahan). Dihiasi isi jagung, oat, genmai & pepperoni bakar.',
-      zh: '以甜玉米和焦糖洋葱熬煮而成的顺滑浓汤（无添加糖）。佐以玉米粒、燕麦米、玄米与烤香肠片。'
+      en: 'Smooth and hearty corn soup made with sweet corn and caramelised onions with no sugar added.',
+      ms: 'Sup jagung lembut yang diperbuat daripada jagung manis dan bawang karamel tanpa gula tambahan.',
+      zh: '以甜玉米和焦糖洋葱熬煮而成的顺滑浓汤，无添加糖。'
     }
   },
   {
@@ -452,8 +419,8 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Croffle', ms: 'Croffle', zh: '可颂松饼' },
     name_i18n: { en: 'Vanilla Ice Cream Croffle', ms: 'Croffle Aiskrim Vanila', zh: '香草冰淇淋可颂松饼' },
     desc_i18n: {
-      en: 'Served with vanilla ice cream, red bean dip, St. Dalfour four fruits jam & our homemade thin biscotti cookie.',
-      ms: 'Dihidangkan bersama aiskrim vanila, sos kacang merah, jem empat buah St. Dalfour & biskut biscotti nipis buatan sendiri.',
+      en: 'Served with vanilla ice cream, red bean dip, St. Dalfour four fruits jam and homemade biscotti.',
+      ms: 'Dihidangkan bersama aiskrim vanila, sos kacang merah, jem empat buah St. Dalfour dan biskut biscotti.',
       zh: '搭配香草冰淇淋、红豆泥蘸酱、St. Dalfour 四果果酱及自制脆薄饼干。'
     }
   },
@@ -462,9 +429,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Croffle', ms: 'Croffle', zh: '可颂松饼' },
     name_i18n: { en: 'Savoury Sausage Croffle', ms: 'Croffle Sosej Berlauk', zh: '咸香香肠可颂松饼' },
     desc_i18n: {
-      en: 'Served warm with our homemade garlic cream cheese dip, a juicy black pepper chicken sausage and mustard.',
-      ms: 'Dihidangkan panas bersama sos keju krim bawang putih buatan sendiri, sosej ayam lada hitam berjus dan mustard.',
-      zh: '热腾腾搭配自制蒜香奶油芝士蘸酱、多汁黑胡椒鸡肉香肠及芥末酱。'
+      en: 'Served warm with homemade garlic cream cheese dip, black pepper chicken sausage and mustard.',
+      ms: 'Dihidangkan panas bersama sos keju krim bawang putih, sosej ayam lada hitam dan mustard.',
+      zh: '热腾腾搭配自制蒜香奶油芝士蘸酱、黑胡椒鸡肉香肠及芥末酱。'
     }
   },
   {
@@ -472,9 +439,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Toast', ms: 'Roti Bakar', zh: '吐司' },
     name_i18n: { en: 'Kaya Toast', ms: 'Roti Bakar Kaya', zh: '咖椰吐司' },
     desc_i18n: {
-      en: 'Featuring homemade kaya & our signature kakusyoku toast made in house!',
-      ms: 'Menampilkan kaya buatan sendiri & roti bakar kakusyoku istimewa hasil bakeri kami!',
-      zh: '搭配自制咖椰酱与本店招牌角食吐司！'
+      en: 'Featuring homemade kaya and signature kakusyoku toast baked in house.',
+      ms: 'Menampilkan kaya buatan sendiri dan roti bakar kakusyoku istimewa hasil bakeri kami.',
+      zh: '搭配自制咖椰酱与本店招牌角食吐司。'
     }
   },
   {
@@ -482,9 +449,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },
     name_i18n: { en: 'Natural Cheese Tartine', ms: 'Tartine Keju Semula Jadi', zh: '天然芝士酸种吐司' },
     desc_i18n: {
-      en: 'Sourdough with Havarti & Parmesan cheese, homemade tomato confit, walnuts, almond slices, extra virgin olive oil, herbs & spices.',
-      ms: 'Roti sourdough dengan keju Havarti & Parmesan, tomato confit buatan sendiri, walnut, hirisan badam, minyak zaitun dara & herba.',
-      zh: '酸种面包配哈瓦蒂与帕玛森芝士、自制油封番茄、核桃、杏仁片、特级初榨橄榄油与香料。'
+      en: 'Sourdough with Havarti and Parmesan cheese, tomato confit, walnuts, almond slices and herbs.',
+      ms: 'Roti sourdough dengan keju Havarti dan Parmesan, tomato confit, walnut, hirisan badam dan herba.',
+      zh: '酸种面包配哈瓦蒂与帕玛森芝士、油封番茄、核桃、杏仁片与香料。'
     }
   },
   {
@@ -492,9 +459,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },
     name_i18n: { en: 'Japanese Pumpkin Tartine', ms: 'Tartine Labu Jepun', zh: '日式南瓜酸种吐司' },
     desc_i18n: {
-      en: 'Sourdough with Japanese pumpkin, natural cheese, homemade cream cheese spread, extra virgin olive oil, pumpkin seeds, almond flakes & spices.',
-      ms: 'Roti sourdough dengan labu Jepun, keju semula jadi, sapuan keju krim buatan sendiri, minyak zaitun, biji labu, kepingan badam & rempah.',
-      zh: '酸种面包配日式南瓜、天然芝士、自制奶油芝士抹酱、特级初榨橄榄油、南瓜籽、杏仁片与香料。'
+      en: 'Sourdough with Japanese pumpkin, natural cheese, cream cheese spread, pumpkin seeds and spices.',
+      ms: 'Roti sourdough dengan labu Jepun, keju semula jadi, sapuan keju krim, biji labu dan rempah.',
+      zh: '酸种面包配日式南瓜、天然芝士、奶油芝士抹酱、南瓜籽与香料。'
     }
   },
   {
@@ -502,9 +469,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },
     name_i18n: { en: 'Pesto Genovese Smoked Duck', ms: 'Itik Salai Pesto Genovese', zh: '青酱烟熏鸭酸种吐司' },
     desc_i18n: {
-      en: 'Sourdough with fermented butter, topped with pesto genovese, mozzarella cheese, homemade tomato confit, baked almond slices, parmesan & smoked duck.',
-      ms: 'Roti sourdough dengan mentega peram, sos pesto genovese, keju mozzarella, tomato confit, badam bakar, parmesan & itik salai.',
-      zh: '酸种面包抹发酵黄油，铺上罗勒青酱、马苏里拉芝士、自制油封番茄、烤杏仁片、帕玛森芝士与烟熏鸭。'
+      en: 'Sourdough with fermented butter, pesto genovese, mozzarella, tomato confit and smoked duck.',
+      ms: 'Roti sourdough dengan mentega peram, pesto genovese, mozzarella, tomato confit dan itik salai.',
+      zh: '酸种面包抹发酵黄油，铺上罗勒青酱、马苏里拉芝士、油封番茄与烟熏鸭。'
     }
   },
   {
@@ -512,9 +479,9 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },
     name_i18n: { en: 'Chicken Bolognese Toast', ms: 'Roti Bakar Bolognese Ayam', zh: '鸡肉肉酱热熔吐司' },
     desc_i18n: {
-      en: 'Toast with homemade bolognese. Topped with onions, jalapenos, melted cheddar & mozzarella cheese.',
-      ms: 'Roti bakar dengan sos bolognese buatan sendiri, bawang, jalapeno, keju cheddar & mozzarella cair.',
-      zh: '吐司铺上自制鸡肉肉酱、洋葱、墨西哥辣椒以及融化的切达与马苏里拉芝士。'
+      en: 'Toast with homemade bolognese, onions, jalapenos, melted cheddar and mozzarella cheese.',
+      ms: 'Roti bakar dengan sos bolognese buatan sendiri, bawang, jalapeno, cheddar dan mozzarella cair.',
+      zh: '吐司铺上自制鸡肉肉酱、洋葱、墨西哥辣椒及融化切达与马苏里拉芝士。'
     }
   },
   {
@@ -532,8 +499,8 @@ var FOOD_ITEMS = [
     cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },
     name_i18n: { en: 'Croque Monsieur', ms: 'Croque Monsieur', zh: '法式火腿芝士吐司' },
     desc_i18n: {
-      en: 'Made with cheddar, mozzarella, chicken ham & our homemade bechamel sauce.',
-      ms: 'Diperbuat daripada keju cheddar, mozzarella, ham ayam & sos bechamel buatan sendiri.',
+      en: 'Made with cheddar, mozzarella, chicken ham and homemade bechamel sauce.',
+      ms: 'Diperbuat daripada cheddar, mozzarella, ham ayam dan sos bechamel buatan sendiri.',
       zh: '采用切达芝士、马苏里拉芝士、鸡肉火腿与自制白酱烘烤而成。'
     }
   }
@@ -545,9 +512,9 @@ var DRINK_ITEMS = [
     cat_i18n: { en: 'Coffee', ms: 'Kopi', zh: '咖啡' },
     name_i18n: { en: 'Black Coffee (H/C)', ms: 'Kopi Hitam (Panas/Sejuk)', zh: '黑咖啡（热/冰）' },
     desc_i18n: {
-      en: 'Classic espresso or filter black coffee. Beans: Honduras (black cherry, dried raisin, hazelnut & milk chocolate) or Brazil Cerrado (dark chocolate, low acid, strong body).',
-      ms: 'Espresso klasik atau kopi hitam tapis. Biji kopi: Honduras (ceri hitam, kismis, hazelnut & coklat susu) atau Brazil Cerrado (coklat gelap, asid rendah, pekat).',
-      zh: '经典意式或手冲黑咖啡。可选豆种：洪都拉斯（黑樱桃、葡萄干、榛果与牛奶巧克力）或巴西喜拉多（黑巧克力、低酸、醇厚）。'
+      en: 'Classic espresso or filter black coffee with Honduras or Brazil Cerrado beans.',
+      ms: 'Espresso klasik atau kopi hitam tapis dengan biji Honduras atau Brazil Cerrado.',
+      zh: '经典意式或手冲黑咖啡，可选洪都拉斯或巴西喜拉多豆种。'
     }
   },
   {
@@ -705,9 +672,9 @@ var DRINK_ITEMS = [
     cat_i18n: { en: 'Hot Only', ms: 'Panas Sahaja', zh: '仅限热饮' },
     name_i18n: { en: 'Valrhona Guanaja 70% (Hot)', ms: 'Valrhona Guanaja 70% (Panas)', zh: '法芙娜瓜纳拉 70%（热）' },
     desc_i18n: {
-      en: 'Created with a complex blend of different aromatic profiles. Note: only available in hot.',
-      ms: 'Dicipta dengan gabungan aroma yang kompleks dan mewah. Nota: hanya tersedia panas.',
-      zh: '蕴含多层次馥郁香气。注：仅提供热饮。'
+      en: 'Created with a complex blend of different aromatic profiles. Only available hot.',
+      ms: 'Dicipta dengan gabungan aroma yang kompleks dan mewah. Hanya tersedia panas.',
+      zh: '蕴含多层次馥郁香气，仅提供热饮。'
     }
   }
 ];
@@ -729,8 +696,8 @@ var lightboxIndex = 0;
 var lightboxZoomed = false;
 
 var trackState = {
-  foodSlider: { el: null, paused: false, pauseUntil: 0, cycleWidth: 0, dir: 1, initialized: false, items: FOOD_ITEMS },
-  drinksSlider: { el: null, paused: false, pauseUntil: 0, cycleWidth: 0, dir: -1, initialized: false, items: DRINK_ITEMS }
+  foodSlider: { el: null, lane: null, pauseTimer: 0, dir: 1, items: FOOD_ITEMS },
+  drinksSlider: { el: null, lane: null, pauseTimer: 0, dir: -1, items: DRINK_ITEMS }
 };
 
 function formatRM(num) { return 'RM ' + Number(num || 0).toFixed(2); }
@@ -795,17 +762,10 @@ function applyMenuLanguage(lang) {
     if (dict[key] !== undefined) nodes[i].textContent = dict[key];
   }
 
-  var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
-  for (var a = 0; a < ariaNodes.length; a++) {
-    var aKey = ariaNodes[a].getAttribute('data-i18n-aria');
-    if (dict[aKey] !== undefined) ariaNodes[a].setAttribute('aria-label', dict[aKey]);
-  }
-
-  var titleNodes = document.querySelectorAll('[data-i18n-title]');
-  for (var t = 0; t < titleNodes.length; t++) {
-    var tKey = titleNodes[t].getAttribute('data-i18n-title');
-    if (dict[tKey] !== undefined) titleNodes[t].setAttribute('title', dict[tKey]);
-  }
+  var foodHint = document.querySelector('#track-block-food .track-hint');
+  var drinksHint = document.querySelector('#track-block-drinks .track-hint');
+  if (foodHint) foodHint.textContent = dict.track_hint_food;
+  if (drinksHint) drinksHint.textContent = dict.track_hint_drinks;
 
   var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
   for (var p = 0; p < phNodes.length; p++) {
@@ -830,15 +790,6 @@ function applyMenuLanguage(lang) {
   if (activeSearch) setMenuSearch(activeSearch);
 }
 
-function isAnyModalOpen() {
-  var lb = document.getElementById('image-lightbox-backdrop');
-  var cm = document.getElementById('customise-modal-backdrop');
-  var dr = document.getElementById('draft-order-drawer');
-  return (lb && lb.style.display === 'flex') ||
-         (cm && cm.style.display === 'flex') ||
-         (dr && dr.classList.contains('is-open'));
-}
-
 function findMenuItemById(id) {
   var all = getAllItems();
   for (var i = 0; i < all.length; i++) {
@@ -850,7 +801,11 @@ function findMenuItemById(id) {
 function buildTrackCards(sliderId, items, listType) {
   var slider = document.getElementById(sliderId);
   if (!slider) return;
-  slider.innerHTML = '';
+
+  var frag = document.createDocumentFragment();
+  var lane = document.createElement('div');
+  var st = trackState[sliderId];
+  lane.className = 'menu-track-lane ' + (st.dir === -1 ? 'is-anim-right' : 'is-anim-left');
 
   function createCard(it, idx, isClone) {
     var name = getItemText(it, 'name');
@@ -863,9 +818,10 @@ function buildTrackCards(sliderId, items, listType) {
       art.setAttribute('aria-hidden', 'true');
     }
     var btnAttrs = isClone ? ' tabindex="-1"' : '';
+    var loadMode = (!isClone && idx < 4) ? 'eager' : 'lazy';
     art.innerHTML =
       '<div class="menu-group-media" onclick="openTrackLightbox(\'' + listType + '\',' + idx + ')">' +
-        '<img src="' + it.img + '" alt="' + name + '" loading="eager" decoding="async" onerror="this.style.display=\'none\'" />' +
+        '<img src="' + it.img + '" alt="' + name + '" loading="' + loadMode + '" decoding="async" onerror="this.style.display=\'none\'" />' +
         '<button type="button" class="menu-add-plus-btn"' + btnAttrs + ' onclick="event.stopPropagation(); openCustomiseModal(\'' + it.id + '\')" aria-label="Add ' + name + '">+</button>' +
       '</div>' +
       '<div class="menu-card-body">' +
@@ -878,64 +834,40 @@ function buildTrackCards(sliderId, items, listType) {
   }
 
   for (var i = 0; i < items.length; i++) {
-    slider.appendChild(createCard(items[i], i, false));
+    lane.appendChild(createCard(items[i], i, false));
   }
 
   var shouldClone = items.length >= 4;
-  var originals = Array.prototype.slice.call(slider.children);
   if (shouldClone) {
-    for (var c = 0; c < 2; c++) {
-      for (var k = 0; k < originals.length; k++) {
-        slider.appendChild(createCard(items[k], k, true));
-      }
+    for (var k = 0; k < items.length; k++) {
+      lane.appendChild(createCard(items[k], k, true));
     }
   }
 
-  var firstClone = slider.querySelector('[data-clone="1"]');
-  var cycle = (firstClone && originals[0]) ? (firstClone.offsetLeft - originals[0].offsetLeft) : 0;
-  var st = trackState[sliderId];
-  st.el = slider;
-  st.items = items;
-  st.cycleWidth = cycle;
-  slider.scrollLeft = (shouldClone && st.dir === -1) ? cycle : 0;
+  frag.appendChild(lane);
+  slider.innerHTML = '';
+  slider.appendChild(frag);
+  slider.scrollLeft = 0;
 
-  if (!st.initialized) {
-    st.initialized = true;
-    slider.addEventListener('pointerenter', function () { st.paused = true; });
-    slider.addEventListener('pointerleave', function () { st.paused = false; });
-    slider.addEventListener('wheel', function () { st.pauseUntil = performance.now() + 1800; }, { passive: true });
-  }
+  var durationSec = Math.max(18, items.length * 2.1);
+  lane.style.setProperty('--track-duration', durationSec + 's');
+  lane.style.setProperty('--track-shift', shouldClone ? '50%' : '0%');
+
+  st.el = slider;
+  st.lane = lane;
+  st.items = items;
 }
 
 function nudgeTrack(sliderId, delta) {
   var st = trackState[sliderId];
   if (!st || !st.el) return;
-  st.pauseUntil = performance.now() + 2600;
-  var nextLeft = st.el.scrollLeft + delta * 268;
-  if (st.cycleWidth > 0) {
-    if (nextLeft < 0) nextLeft = st.cycleWidth + nextLeft;
-    if (nextLeft > st.cycleWidth * 2) nextLeft = nextLeft - st.cycleWidth;
-  }
-  st.el.scrollTo({ left: nextLeft, behavior: 'smooth' });
-}
-
-var lastFrameTime = 0;
-function tickDualTracks(now) {
-  var dt = lastFrameTime ? Math.min(now - lastFrameTime, 50) : 0;
-  lastFrameTime = now;
-  var speed = 38;
-
-  if (!isAnyModalOpen()) {
-    ['foodSlider', 'drinksSlider'].forEach(function (key) {
-      var st = trackState[key];
-      if (!st || !st.el || st.paused || activeSearch || !st.cycleWidth) return;
-      if (now < st.pauseUntil) return;
-      st.el.scrollLeft += st.dir * speed * (dt / 1000);
-      if (st.el.scrollLeft >= st.cycleWidth * 1.5) st.el.scrollLeft -= st.cycleWidth;
-      if (st.el.scrollLeft <= st.cycleWidth * 0.25) st.el.scrollLeft += st.cycleWidth;
-    });
-  }
-  window.requestAnimationFrame(tickDualTracks);
+  st.el.classList.add('is-paused');
+  clearTimeout(st.pauseTimer);
+  st.el.scrollBy({ left: delta * 268, behavior: 'smooth' });
+  st.pauseTimer = setTimeout(function () {
+    st.el.scrollTo({ left: 0, behavior: 'instant' });
+    st.el.classList.remove('is-paused');
+  }, 1800);
 }
 
 function setLightboxZoom(zoomed) {
@@ -1316,5 +1248,4 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   renderDraftDrawer();
-  window.requestAnimationFrame(tickDualTracks);
 });
