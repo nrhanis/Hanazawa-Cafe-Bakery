@@ -422,301 +422,9 @@ var activeTrackMode = 'both';
 var activeFoodSub = 'All';
 var activeDrinkSub = 'All';
 
-var FOOD_ITEMS = [
-  {
-    id: 'mushroom-soup', price: 20, img: 'images/menu-mushroom-soup.jpg', cat: 'Soup Set',
-    cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },
-    name_i18n: { en: 'Earthy Mushroom Soup', ms: 'Sup Cendawan Earthy', zh: '醇香蘑菇浓汤' },
-    desc_i18n: {
-      en: 'Served with tomato grissini sticks, garlic cream cheese dip and bread basket of the day. Plain Set / Garlic Butter Set.',
-      ms: 'Dihidangkan bersama batang grissini tomato, sos keju krim bawang putih dan bakul roti harian. Set Biasa / Set Mentega Bawang Putih.',
-      zh: '搭配番茄面包棒、蒜香奶油芝士蘸酱及每日面包篮。可选原味套餐 / 蒜香黄油套餐。'
-    }
-  },
-  {
-    id: 'pumpkin-soup', price: 20, img: 'images/menu-pumpkin-soup.jpg', cat: 'Soup Set',
-    cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },
-    name_i18n: { en: 'Japanese Style Pumpkin Soup', ms: 'Sup Labu Gaya Jepun', zh: '日式南瓜浓汤' },
-    desc_i18n: {
-      en: 'Served with tomato grissini sticks, garlic cream cheese dip and bread basket of the day.',
-      ms: 'Dihidangkan bersama batang grissini tomato, sos keju krim bawang putih dan bakul roti harian.',
-      zh: '搭配番茄面包棒、蒜香奶油芝士蘸酱及每日面包篮。'
-    }
-  },
-  {
-    id: 'corn-soup', price: 20, img: 'images/menu-corn-soup.jpg', cat: 'Soup Set',
-    cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },
-    name_i18n: { en: 'Corn Soup', ms: 'Sup Jagung', zh: '香甜玉米浓汤' },
-    desc_i18n: {
-      en: 'Smooth and hearty corn soup made with sweet corn & caramelised onions (no sugar added). Topped with corn kernels, oat groats, genmai & baked pepperoni.',
-      ms: 'Sup jagung lembut yang diperbuat daripada jagung manis & bawang karamel (tanpa gula tambahan). Dihiasi isi jagung, oat, genmai & pepperoni bakar.',
-      zh: '以甜玉米和焦糖洋葱熬煮而成的顺滑浓汤（无添加糖）。佐以玉米粒、燕麦米、玄米与烤香肠片。'
-    }
-  },
-  {
-    id: 'vanilla-croffle', price: 17, img: 'images/menu-vanilla-croffle.jpg', cat: 'Croffle',
-    cat_i18n: { en: 'Croffle', ms: 'Croffle', zh: '可颂松饼' },
-    name_i18n: { en: 'Vanilla Ice Cream Croffle', ms: 'Croffle Aiskrim Vanila', zh: '香草冰淇淋可颂松饼' },
-    desc_i18n: {
-      en: 'Served with vanilla ice cream, red bean dip, St. Dalfour four fruits jam & our homemade thin biscotti cookie.',
-      ms: 'Dihidangkan bersama aiskrim vanila, sos kacang merah, jem empat buah St. Dalfour & biskut biscotti nipis buatan sendiri.',
-      zh: '搭配香草冰淇淋、红豆泥蘸酱、St. Dalfour 四果果酱及自制脆薄饼干。'
-    }
-  },
-  {
-    id: 'sausage-croffle', price: 17, img: 'images/menu-sausage-croffle.jpg', cat: 'Croffle',
-    cat_i18n: { en: 'Croffle', ms: 'Croffle', zh: '可颂松饼' },
-    name_i18n: { en: 'Savoury Sausage Croffle', ms: 'Croffle Sosej Berlauk', zh: '咸香香肠可颂松饼' },
-    desc_i18n: {
-      en: 'Served warm with our homemade garlic cream cheese dip, a juicy black pepper chicken sausage and mustard.',
-      ms: 'Dihidangkan panas bersama sos keju krim bawang putih buatan sendiri, sosej ayam lada hitam berjus dan mustard.',
-      zh: '热腾腾搭配自制蒜香奶油芝士蘸酱、多汁黑胡椒鸡肉香肠及芥末酱。'
-    }
-  },
-  {
-    id: 'kaya-toast', price: 7, img: 'images/menu-kaya-toast.jpg', cat: 'Toast',
-    cat_i18n: { en: 'Toast', ms: 'Roti Bakar', zh: '吐司' },
-    name_i18n: { en: 'Kaya Toast', ms: 'Roti Bakar Kaya', zh: '咖椰吐司' },
-    desc_i18n: {
-      en: 'Featuring homemade kaya & our signature kakusyoku toast made in house!',
-      ms: 'Menampilkan kaya buatan sendiri & roti bakar kakusyoku istimewa hasil bakeri kami!',
-      zh: '搭配自制咖椰酱与本店招牌角食吐司！'
-    }
-  },
-  {
-    id: 'cheese-tartine', price: 19, img: 'images/menu-cheese-tartine.jpg', cat: 'Sourdough Tartine',
-    cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },
-    name_i18n: { en: 'Natural Cheese Tartine', ms: 'Tartine Keju Semula Jadi', zh: '天然芝士酸种吐司' },
-    desc_i18n: {
-      en: 'Sourdough with Havarti & Parmesan cheese, homemade tomato confit, walnuts, almond slices, extra virgin olive oil, herbs & spices.',
-      ms: 'Roti sourdough dengan keju Havarti & Parmesan, tomato confit buatan sendiri, walnut, hirisan badam, minyak zaitun dara & herba.',
-      zh: '酸种面包配哈瓦蒂与帕玛森芝士、自制油封番茄、核桃、杏仁片、特级初榨橄榄油与香料。'
-    }
-  },
-  {
-    id: 'pumpkin-tartine', price: 19, img: 'images/menu-pumpkin-tartine.jpg', cat: 'Sourdough Tartine',
-    cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },
-    name_i18n: { en: 'Japanese Pumpkin Tartine', ms: 'Tartine Labu Jepun', zh: '日式南瓜酸种吐司' },
-    desc_i18n: {
-      en: 'Sourdough with Japanese pumpkin, natural cheese, homemade cream cheese spread, extra virgin olive oil, pumpkin seeds, almond flakes & spices.',
-      ms: 'Roti sourdough dengan labu Jepun, keju semula jadi, sapuan keju krim buatan sendiri, minyak zaitun, biji labu, kepingan badam & rempah.',
-      zh: '酸种面包配日式南瓜、天然芝士、自制奶油芝士抹酱、特级初榨橄榄油、南瓜籽、杏仁片与香料。'
-    }
-  },
-  {
-    id: 'duck-tartine', price: 19, img: 'images/menu-duck-tartine.jpg', cat: 'Sourdough Tartine',
-    cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },
-    name_i18n: { en: 'Pesto Genovese Smoked Duck', ms: 'Itik Salai Pesto Genovese', zh: '青酱烟熏鸭酸种吐司' },
-    desc_i18n: {
-      en: 'Sourdough with fermented butter, topped with pesto genovese, mozzarella cheese, homemade tomato confit, baked almond slices, parmesan & smoked duck.',
-      ms: 'Roti sourdough dengan mentega peram, sos pesto genovese, keju mozzarella, tomato confit, badam bakar, parmesan & itik salai.',
-      zh: '酸种面包抹发酵黄油，铺上罗勒青酱、马苏里拉芝士、自制油封番茄、烤杏仁片、帕玛森芝士与烟熏鸭。'
-    }
-  },
-  {
-    id: 'chicken-bolognese', price: 12, img: 'images/menu-chicken-bolognese.jpg', cat: 'Hot Melt',
-    cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },
-    name_i18n: { en: 'Chicken Bolognese Toast', ms: 'Roti Bakar Bolognese Ayam', zh: '鸡肉肉酱热熔吐司' },
-    desc_i18n: {
-      en: 'Toast with homemade bolognese. Topped with onions, jalapenos, melted cheddar & mozzarella cheese.',
-      ms: 'Roti bakar dengan sos bolognese buatan sendiri, bawang, jalapeno, keju cheddar & mozzarella cair.',
-      zh: '吐司铺上自制鸡肉肉酱、洋葱、墨西哥辣椒以及融化的切达与马苏里拉芝士。'
-    }
-  },
-  {
-    id: 'tuna-melt', price: 12, img: 'images/menu-tuna-melt.jpg', cat: 'Hot Melt',
-    cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },
-    name_i18n: { en: 'Tuna Melt', ms: 'Tuna Melt', zh: '金枪鱼芝士热熔' },
-    desc_i18n: {
-      en: 'English bread filled with a flavorful tuna mixture and melty cheddar cheese.',
-      ms: 'Roti Inggeris berintikan adunan tuna berperisa dan keju cheddar cair.',
-      zh: '英式面包夹入风味金枪鱼馅与浓郁融化切达芝士。'
-    }
-  },
-  {
-    id: 'croque-monsieur', price: 12, img: 'images/menu-croque-monsieur.jpg', cat: 'Hot Melt',
-    cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },
-    name_i18n: { en: 'Croque Monsieur', ms: 'Croque Monsieur', zh: '法式火腿芝士吐司' },
-    desc_i18n: {
-      en: 'Made with cheddar, mozzarella, chicken ham & our homemade bechamel sauce.',
-      ms: 'Diperbuat daripada keju cheddar, mozzarella, ham ayam & sos bechamel buatan sendiri.',
-      zh: '采用切达芝士、马苏里拉芝士、鸡肉火腿与自制白酱烘烤而成。'
-    }
-  }
-];
+var FOOD_ITEMS = [  {    id: 'mushroom-soup', price: 20, img: 'images/menu-mushroom-soup.jpg', cat: 'Soup Set',    cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },    name_i18n: { en: 'Earthy Mushroom Soup', ms: 'Sup Cendawan Earthy', zh: '醇香蘑菇浓汤' },    desc_i18n: {      en: 'Served with tomato grissini sticks, garlic cream cheese dip and bread basket of the day. Plain Set / Garlic Butter Set.',      ms: 'Dihidangkan bersama batang grissini tomato, sos keju krim bawang putih dan bakul roti harian. Set Biasa / Set Mentega Bawang Putih.',      zh: '搭配番茄面包棒、蒜香奶油芝士蘸酱及每日面包篮。可选原味套餐 / 蒜香黄油套餐。'    }  },  {    id: 'pumpkin-soup', price: 20, img: 'images/menu-pumpkin-soup.jpg', cat: 'Soup Set',    cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },    name_i18n: { en: 'Japanese Style Pumpkin Soup', ms: 'Sup Labu Gaya Jepun', zh: '日式南瓜浓汤' },    desc_i18n: {      en: 'Served with tomato grissini sticks, garlic cream cheese dip and bread basket of the day.',      ms: 'Dihidangkan bersama batang grissini tomato, sos keju krim bawang putih dan bakul roti harian.',      zh: '搭配番茄面包棒、蒜香奶油芝士蘸酱及每日面包篮。'    }  },  {    id: 'corn-soup', price: 20, img: 'images/menu-corn-soup.jpg', cat: 'Soup Set',    cat_i18n: { en: 'Soup Set', ms: 'Set Sup', zh: '浓汤套餐' },    name_i18n: { en: 'Corn Soup', ms: 'Sup Jagung', zh: '香甜玉米浓汤' },    desc_i18n: {      en: 'Smooth and hearty corn soup made with sweet corn & caramelised onions (no sugar added). Topped with corn kernels, oat groats, genmai & baked pepperoni.',      ms: 'Sup jagung lembut yang diperbuat daripada jagung manis & bawang karamel (tanpa gula tambahan). Dihiasi isi jagung, oat, genmai & pepperoni bakar.',      zh: '以甜玉米和焦糖洋葱熬煮而成的顺滑浓汤（无添加糖）。佐以玉米粒、燕麦米、玄米与烤香肠片。'    }  },  {    id: 'vanilla-croffle', price: 17, img: 'images/menu-vanilla-croffle.jpg', cat: 'Croffle',    cat_i18n: { en: 'Croffle', ms: 'Croffle', zh: '可颂松饼' },    name_i18n: { en: 'Vanilla Ice Cream Croffle', ms: 'Croffle Aiskrim Vanila', zh: '香草冰淇淋可颂松饼' },    desc_i18n: {      en: 'Served with vanilla ice cream, red bean dip, St. Dalfour four fruits jam & our homemade thin biscotti cookie.',      ms: 'Dihidangkan bersama aiskrim vanila, sos kacang merah, jem empat buah St. Dalfour & biskut biscotti nipis buatan sendiri.',      zh: '搭配香草冰淇淋、红豆泥蘸酱、St. Dalfour 四果果酱及自制脆薄饼干。'    }  },  {    id: 'sausage-croffle', price: 17, img: 'images/menu-sausage-croffle.jpg', cat: 'Croffle',    cat_i18n: { en: 'Croffle', ms: 'Croffle', zh: '可颂松饼' },    name_i18n: { en: 'Savoury Sausage Croffle', ms: 'Croffle Sosej Berlauk', zh: '咸香香肠可颂松饼' },    desc_i18n: {      en: 'Served warm with our homemade garlic cream cheese dip, a juicy black pepper chicken sausage and mustard.',      ms: 'Dihidangkan panas bersama sos keju krim bawang putih buatan sendiri, sosej ayam lada hitam berjus dan mustard.',      zh: '热腾腾搭配自制蒜香奶油芝士蘸酱、多汁黑胡椒鸡肉香肠及芥末酱。'    }  },  {    id: 'kaya-toast', price: 7, img: 'images/menu-kaya-toast.jpg', cat: 'Toast',    cat_i18n: { en: 'Toast', ms: 'Roti Bakar', zh: '吐司' },    name_i18n: { en: 'Kaya Toast', ms: 'Roti Bakar Kaya', zh: '咖椰吐司' },    desc_i18n: {      en: 'Featuring homemade kaya & our signature kakusyoku toast made in house!',      ms: 'Menampilkan kaya buatan sendiri & roti bakar kakusyoku istimewa hasil bakeri kami!',      zh: '搭配自制咖椰酱与本店招牌角食吐司！'    }  },  {    id: 'cheese-tartine', price: 19, img: 'images/menu-cheese-tartine.jpg', cat: 'Sourdough Tartine',    cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },    name_i18n: { en: 'Natural Cheese Tartine', ms: 'Tartine Keju Semula Jadi', zh: '天然芝士酸种吐司' },    desc_i18n: {      en: 'Sourdough with Havarti & Parmesan cheese, homemade tomato confit, walnuts, almond slices, extra virgin olive oil, herbs & spices.',      ms: 'Roti sourdough dengan keju Havarti & Parmesan, tomato confit buatan sendiri, walnut, hirisan badam, minyak zaitun dara & herba.',      zh: '酸种面包配哈瓦蒂与帕玛森芝士、自制油封番茄、核桃、杏仁片、特级初榨橄榄油与香料。'    }  },  {    id: 'pumpkin-tartine', price: 19, img: 'images/menu-pumpkin-tartine.jpg', cat: 'Sourdough Tartine',    cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },    name_i18n: { en: 'Japanese Pumpkin Tartine', ms: 'Tartine Labu Jepun', zh: '日式南瓜酸种吐司' },    desc_i18n: {      en: 'Sourdough with Japanese pumpkin, natural cheese, homemade cream cheese spread, extra virgin olive oil, pumpkin seeds, almond flakes & spices.',      ms: 'Roti sourdough dengan labu Jepun, keju semula jadi, sapuan keju krim buatan sendiri, minyak zaitun, biji labu, kepingan badam & rempah.',      zh: '酸种面包配日式南瓜、天然芝士、自制奶油芝士抹酱、特级初榨橄榄油、南瓜籽、杏仁片与香料。'    }  },  {    id: 'duck-tartine', price: 19, img: 'images/menu-duck-tartine.jpg', cat: 'Sourdough Tartine',    cat_i18n: { en: 'Sourdough Tartine', ms: 'Sourdough Tartine', zh: '酸种开放式吐司' },    name_i18n: { en: 'Pesto Genovese Smoked Duck', ms: 'Itik Salai Pesto Genovese', zh: '青酱烟熏鸭酸种吐司' },    desc_i18n: {      en: 'Sourdough with fermented butter, topped with pesto genovese, mozzarella cheese, homemade tomato confit, baked almond slices, parmesan & smoked duck.',      ms: 'Roti sourdough dengan mentega peram, sos pesto genovese, keju mozzarella, tomato confit, badam bakar, parmesan & itik salai.',      zh: '酸种面包抹发酵黄油，铺上罗勒青酱、马苏里拉芝士、自制油封番茄、烤杏仁片、帕玛森芝士与烟熏鸭。'    }  },  {    id: 'chicken-bolognese', price: 12, img: 'images/menu-chicken-bolognese.jpg', cat: 'Hot Melt',    cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },    name_i18n: { en: 'Chicken Bolognese Toast', ms: 'Roti Bakar Bolognese Ayam', zh: '鸡肉肉酱热熔吐司' },    desc_i18n: {      en: 'Toast with homemade bolognese. Topped with onions, jalapenos, melted cheddar & mozzarella cheese.',      ms: 'Roti bakar dengan sos bolognese buatan sendiri, bawang, jalapeno, keju cheddar & mozzarella cair.',      zh: '吐司铺上自制鸡肉肉酱、洋葱、墨西哥辣椒以及融化的切达与马苏里拉芝士。'    }  },  {    id: 'tuna-melt', price: 12, img: 'images/menu-tuna-melt.jpg', cat: 'Hot Melt',    cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },    name_i18n: { en: 'Tuna Melt', ms: 'Tuna Melt', zh: '金枪鱼芝士热熔' },    desc_i18n: {      en: 'English bread filled with a flavorful tuna mixture and melty cheddar cheese.',      ms: 'Roti Inggeris berintikan adunan tuna berperisa dan keju cheddar cair.',      zh: '英式面包夹入风味金枪鱼馅与浓郁融化切达芝士。'    }  },  {    id: 'croque-monsieur', price: 12, img: 'images/menu-croque-monsieur.jpg', cat: 'Hot Melt',    cat_i18n: { en: 'Hot Melt', ms: 'Hot Melt', zh: '热熔吐司' },    name_i18n: { en: 'Croque Monsieur', ms: 'Croque Monsieur', zh: '法式火腿芝士吐司' },    desc_i18n: {      en: 'Made with cheddar, mozzarella, chicken ham & our homemade bechamel sauce.',      ms: 'Diperbuat daripada keju cheddar, mozzarella, ham ayam & sos bechamel buatan sendiri.',      zh: '采用切达芝士、马苏里拉芝士、鸡肉火腿与自制白酱烘烤而成。'    }  }];
 
-var DRINK_ITEMS = [
-  {
-    id: 'coffee-black', price: 10, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-coffee-black.jpg', cat: 'Coffee',
-    cat_i18n: { en: 'Coffee', ms: 'Kopi', zh: '咖啡' },
-    name_i18n: { en: 'Black Coffee (H/C)', ms: 'Kopi Hitam (Panas/Sejuk)', zh: '黑咖啡（热/冰）' },
-    desc_i18n: {
-      en: 'Classic espresso or filter black coffee. Beans: Honduras (black cherry, dried raisin, hazelnut & milk chocolate) or Brazil Cerrado (dark chocolate, low acid, strong body).',
-      ms: 'Espresso klasik atau kopi hitam tapis. Biji kopi: Honduras (ceri hitam, kismis, hazelnut & coklat susu) atau Brazil Cerrado (coklat gelap, asid rendah, pekat).',
-      zh: '经典意式或手冲黑咖啡。可选豆种：洪都拉斯（黑樱桃、葡萄干、榛果与牛奶巧克力）或巴西喜拉多（黑巧克力、低酸、醇厚）。'
-    }
-  },
-  {
-    id: 'coffee-white', price: 11, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-coffee-white.jpg', cat: 'Coffee',
-    cat_i18n: { en: 'Coffee', ms: 'Kopi', zh: '咖啡' },
-    name_i18n: { en: 'White Coffee (H/C)', ms: 'Kopi Susu (Panas/Sejuk)', zh: '白咖啡（热/冰）' },
-    desc_i18n: {
-      en: 'Balanced espresso with velvety steamed or chilled milk.',
-      ms: 'Espresso seimbang bersama susu kukus yang halus atau susu sejuk.',
-      zh: '平衡的意式浓缩融合丝滑热奶或冰鲜奶。'
-    }
-  },
-  {
-    id: 'coffee-mint-mocha', price: 13, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-mint-mocha.jpg', cat: 'Flavored Coffee',
-    cat_i18n: { en: 'Flavored Coffee', ms: 'Kopi Berperisa', zh: '风味咖啡' },
-    name_i18n: { en: 'Mint Mocha (H/C)', ms: 'Mocha Pudina (Panas/Sejuk)', zh: '薄荷摩卡（热/冰）' },
-    desc_i18n: {
-      en: 'Refreshing peppermint paired with dark chocolate mocha.',
-      ms: 'Pudina segar dipadankan bersama mocha coklat gelap.',
-      zh: '清爽薄荷搭配醇厚黑巧克力摩卡。'
-    }
-  },
-  {
-    id: 'coffee-hazelnut', price: 13, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-coffee-flavoured.jpg', cat: 'Flavored Coffee',
-    cat_i18n: { en: 'Flavored Coffee', ms: 'Kopi Berperisa', zh: '风味咖啡' },
-    name_i18n: { en: 'Hazelnut Latte (H/C)', ms: 'Latte Hazelnut (Panas/Sejuk)', zh: '榛果拿铁（热/冰）' },
-    desc_i18n: {
-      en: 'Toasted hazelnut syrup paired with creamy house latte.',
-      ms: 'Sirap hazelnut panggang bersama latte rumah berkrim.',
-      zh: '烤榛果糖浆搭配丝滑招牌拿铁。'
-    }
-  },
-  {
-    id: 'yuzu-espresso', price: 15, icedDelta: 0, fixedIced: true, isDrink: true, isCoffee: true, img: 'images/menu-yuzu-espresso-tonic.jpg', cat: 'Iced Coffee',
-    cat_i18n: { en: 'Iced Coffee', ms: 'Kopi Sejuk', zh: '冰咖啡' },
-    name_i18n: { en: 'Yuzu Espresso Tonic', ms: 'Tonik Espresso Yuzu', zh: '柚子浓缩汤力' },
-    desc_i18n: {
-      en: 'Bright yuzu citrus layered with crisp tonic water and espresso.',
-      ms: 'Sitrus yuzu segar berlapis bersama air tonik sejuk dan espresso.',
-      zh: '清新柚子柑橘叠加清爽汤力水与意式浓缩。'
-    }
-  },
-  {
-    id: 'choc-dark', price: 14, icedDelta: 1, isDrink: true, img: 'images/menu-chocolate-dark.jpg', cat: 'Non Coffee',
-    cat_i18n: { en: 'Non Coffee', ms: 'Tanpa Kopi', zh: '非咖啡' },
-    name_i18n: { en: 'Chocolate (67% Dark)', ms: 'Coklat Gelap (67%)', zh: '黑巧克力饮（67%）' },
-    desc_i18n: {
-      en: 'Rich 67% dark chocolate drink crafted with Chocolate Concierge cacao.',
-      ms: 'Minuman coklat gelap 67% pekat daripada koko Chocolate Concierge.',
-      zh: '采用 Chocolate Concierge 可可制作的浓郁 67% 黑巧克力饮品。'
-    }
-  },
-  {
-    id: 'peppermint-choc', price: 15, icedDelta: 1, isDrink: true, img: 'images/menu-peppermint-choc.jpg', cat: 'Non Coffee',
-    cat_i18n: { en: 'Non Coffee', ms: 'Tanpa Kopi', zh: '非咖啡' },
-    name_i18n: { en: 'Peppermint Chocolate', ms: 'Coklat Pudina', zh: '薄荷巧克力' },
-    desc_i18n: {
-      en: 'Cool peppermint paired with rich 67% dark chocolate.',
-      ms: 'Pudina sejuk menyegarkan bersama coklat gelap 67% pekat.',
-      zh: '清凉薄荷搭配浓郁 67% 黑巧克力。'
-    }
-  },
-  {
-    id: 'matcha-yuri', price: 14, icedDelta: 1, isDrink: true, img: 'images/menu-matcha-yuri.jpg', cat: 'Niko Neko Matcha',
-    cat_i18n: { en: 'Niko Neko Matcha', ms: 'Matcha Niko Neko', zh: 'Niko Neko 抹茶' },
-    name_i18n: { en: 'Matcha Latte (Yuri)', ms: 'Latte Matcha (Yuri)', zh: '抹茶拿铁 (Yuri)' },
-    desc_i18n: {
-      en: 'Premium Niko Neko Yuri matcha whisked to order.',
-      ms: 'Matcha premium Niko Neko Yuri yang dibancuh segar bila dipesan.',
-      zh: '精选 Niko Neko Yuri 抹茶，点单现刷。'
-    }
-  },
-  {
-    id: 'hojicha-tsubaki', price: 14, icedDelta: 1, isDrink: true, img: 'images/menu-hojicha-tsubaki.jpg', cat: 'Niko Neko Tea',
-    cat_i18n: { en: 'Niko Neko Tea', ms: 'Teh Niko Neko', zh: 'Niko Neko 茶饮' },
-    name_i18n: { en: 'Hojicha Latte (Tsubaki)', ms: 'Latte Hojicha (Tsubaki)', zh: '焙茶拿铁 (Tsubaki)' },
-    desc_i18n: {
-      en: 'Roasted Niko Neko Tsubaki hojicha latte with warm nutty notes.',
-      ms: 'Latte hojicha panggang Niko Neko Tsubaki dengan aroma kekacang hangat.',
-      zh: '烘焙 Niko Neko Tsubaki 焙茶拿铁，带有温暖坚果香气。'
-    }
-  },
-  {
-    id: 'strawberry-matcha', price: 16, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-strawberry-matcha.jpg', cat: 'Iced Only',
-    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },
-    name_i18n: { en: 'Strawberry Matcha (Iced)', ms: 'Matcha Strawberi (Sejuk)', zh: '草莓抹茶（冰）' },
-    desc_i18n: {
-      en: 'Sweet strawberry milk layered with whisked Yuri matcha.',
-      ms: 'Susu strawberi manis berlapis bersama matcha Yuri segar.',
-      zh: '香甜草莓牛奶叠加现刷 Yuri 抹茶。'
-    }
-  },
-  {
-    id: 'azuki-matcha', price: 16, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-azuki-matcha.jpg', cat: 'Iced Only',
-    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },
-    name_i18n: { en: 'Azuki Matcha (Iced)', ms: 'Matcha Azuki (Sejuk)', zh: '红豆抹茶（冰）' },
-    desc_i18n: {
-      en: 'Homemade red bean paste paired with creamy iced matcha.',
-      ms: 'Pes kacang merah buatan sendiri bersama matcha sejuk berkrim.',
-      zh: '自制红豆泥搭配香浓冰抹茶。'
-    }
-  },
-  {
-    id: 'matcha-yuzu', price: 15, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-matcha-yuzu.jpg', cat: 'Iced Only',
-    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },
-    name_i18n: { en: 'Matcha Yuzu (Iced)', ms: 'Matcha Yuzu (Sejuk)', zh: '柚子抹茶（冰）' },
-    desc_i18n: {
-      en: 'Refreshing citrus yuzu topped with whisked matcha.',
-      ms: 'Sitrus yuzu menyegarkan dengan lapisan atas matcha segar.',
-      zh: '清爽柑橘柚子搭配现刷抹茶顶层。'
-    }
-  },
-  {
-    id: 'la-vie-en-rose', price: 13, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-la-vie-en-rose.jpg', cat: 'Iced Only',
-    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },
-    name_i18n: { en: 'La Vie En Rose (Iced)', ms: 'La Vie En Rose (Sejuk)', zh: '玫瑰人生特饮（冰）' },
-    desc_i18n: {
-      en: 'Fragrant floral rose specialty iced beverage.',
-      ms: 'Minuman sejuk istimewa beraroma bunga mawar.',
-      zh: '芬芳玫瑰花香特色冰饮。'
-    }
-  },
-  {
-    id: 'passionately-in-love', price: 13, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-passionately-in-love.jpg', cat: 'Iced Only',
-    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },
-    name_i18n: { en: 'Passionately In Love (Iced)', ms: 'Passionately In Love (Sejuk)', zh: '百香恋曲特饮（冰）' },
-    desc_i18n: {
-      en: 'Bright fruity iced refresher crafted for warm afternoons.',
-      ms: 'Minuman sejuk buah-buahan segar untuk petang yang hangat.',
-      zh: '清爽果香冰饮，适合温暖午后。'
-    }
-  },
-  {
-    id: 'raspberry-milkshake', price: 16, icedDelta: 0, fixedIced: true, isDrink: false, img: 'images/menu-raspberry-milkshake.jpg', cat: 'Blended Drinks',
-    cat_i18n: { en: 'Blended Drinks', ms: 'Kisar / Blended', zh: '冰沙奶昔' },
-    name_i18n: { en: 'Raspberry Milkshake', ms: 'Milkshake Raspberi', zh: '树莓奶昔' },
-    desc_i18n: {
-      en: 'Thick and creamy blended raspberry milkshake.',
-      ms: 'Milkshake raspberi kisar yang pekat dan berkrim.',
-      zh: '浓郁绵密的现打树莓奶昔。'
-    }
-  },
-  {
-    id: 'strawberry-smoothie', price: 17, icedDelta: 0, fixedIced: true, isDrink: false, img: 'images/menu-strawberry-smoothie.jpg', cat: 'Blended Drinks',
-    cat_i18n: { en: 'Blended Drinks', ms: 'Kisar / Blended', zh: '冰沙奶昔' },
-    name_i18n: { en: 'Strawberry Yoghurt Smoothie', ms: 'Smoothie Yogurt Strawberi', zh: '草莓酸奶冰沙' },
-    desc_i18n: {
-      en: 'Chilled tangy yoghurt and sweet strawberry smoothie blend.',
-      ms: 'Smoothie sejuk gabungan yogurt masam manis dan strawberi.',
-      zh: '冰爽微酸酸奶与香甜草莓完美融合。'
-    }
-  },
-  {
-    id: 'valrhona-hot', price: 20, icedDelta: 0, fixedHot: true, isDrink: false, img: 'images/menu-valrhona-hot.jpg', cat: 'Hot Only',
-    cat_i18n: { en: 'Hot Only', ms: 'Panas Sahaja', zh: '仅限热饮' },
-    name_i18n: { en: 'Valrhona Guanaja 70% (Hot)', ms: 'Valrhona Guanaja 70% (Panas)', zh: '法芙娜瓜纳拉 70%（热）' },
-    desc_i18n: {
-      en: 'Created with a complex blend of different aromatic profiles. Note: only available in hot.',
-      ms: 'Dicipta dengan gabungan aroma yang kompleks dan mewah. Nota: hanya tersedia panas.',
-      zh: '蕴含多层次馥郁香气。注：仅提供热饮。'
-    }
-  }
-];
+var DRINK_ITEMS = [  {    id: 'coffee-black', price: 10, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-coffee-black.jpg', cat: 'Coffee',    cat_i18n: { en: 'Coffee', ms: 'Kopi', zh: '咖啡' },    name_i18n: { en: 'Black Coffee (H/C)', ms: 'Kopi Hitam (Panas/Sejuk)', zh: '黑咖啡（热/冰）' },    desc_i18n: {      en: 'Classic espresso or filter black coffee. Beans: Honduras (black cherry, dried raisin, hazelnut & milk chocolate) or Brazil Cerrado (dark chocolate, low acid, strong body).',      ms: 'Espresso klasik atau kopi hitam tapis. Biji kopi: Honduras (ceri hitam, kismis, hazelnut & coklat susu) atau Brazil Cerrado (coklat gelap, asid rendah, pekat).',      zh: '经典意式或手冲黑咖啡。可选豆种：洪都拉斯（黑樱桃、葡萄干、榛果与牛奶巧克力）或巴西喜拉多（黑巧克力、低酸、醇厚）。'    }  },  {    id: 'coffee-white', price: 11, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-coffee-white.jpg', cat: 'Coffee',    cat_i18n: { en: 'Coffee', ms: 'Kopi', zh: '咖啡' },    name_i18n: { en: 'White Coffee (H/C)', ms: 'Kopi Susu (Panas/Sejuk)', zh: '白咖啡（热/冰）' },    desc_i18n: {      en: 'Balanced espresso with velvety steamed or chilled milk.',      ms: 'Espresso seimbang bersama susu kukus yang halus atau susu sejuk.',      zh: '平衡的意式浓缩融合丝滑热奶或冰鲜奶。'    }  },  {    id: 'coffee-mint-mocha', price: 13, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-mint-mocha.jpg', cat: 'Flavored Coffee',    cat_i18n: { en: 'Flavored Coffee', ms: 'Kopi Berperisa', zh: '风味咖啡' },    name_i18n: { en: 'Mint Mocha (H/C)', ms: 'Mocha Pudina (Panas/Sejuk)', zh: '薄荷摩卡（热/冰）' },    desc_i18n: {      en: 'Refreshing peppermint paired with dark chocolate mocha.',      ms: 'Pudina segar dipadankan bersama mocha coklat gelap.',      zh: '清爽薄荷搭配醇厚黑巧克力摩卡。'    }  },  {    id: 'coffee-hazelnut', price: 13, icedDelta: 1, isDrink: true, isCoffee: true, img: 'images/menu-coffee-flavoured.jpg', cat: 'Flavored Coffee',    cat_i18n: { en: 'Flavored Coffee', ms: 'Kopi Berperisa', zh: '风味咖啡' },    name_i18n: { en: 'Hazelnut Latte (H/C)', ms: 'Latte Hazelnut (Panas/Sejuk)', zh: '榛果拿铁（热/冰）' },    desc_i18n: {      en: 'Toasted hazelnut syrup paired with creamy house latte.',      ms: 'Sirap hazelnut panggang bersama latte rumah berkrim.',      zh: '烤榛果糖浆搭配丝滑招牌拿铁。'    }  },  {    id: 'yuzu-espresso', price: 15, icedDelta: 0, fixedIced: true, isDrink: true, isCoffee: true, img: 'images/menu-yuzu-espresso-tonic.jpg', cat: 'Iced Coffee',    cat_i18n: { en: 'Iced Coffee', ms: 'Kopi Sejuk', zh: '冰咖啡' },    name_i18n: { en: 'Yuzu Espresso Tonic', ms: 'Tonik Espresso Yuzu', zh: '柚子浓缩汤力' },    desc_i18n: {      en: 'Bright yuzu citrus layered with crisp tonic water and espresso.',      ms: 'Sitrus yuzu segar berlapis bersama air tonik sejuk dan espresso.',      zh: '清新柚子柑橘叠加清爽汤力水与意式浓缩。'    }  },  {    id: 'choc-dark', price: 14, icedDelta: 1, isDrink: true, img: 'images/menu-chocolate-dark.jpg', cat: 'Non Coffee',    cat_i18n: { en: 'Non Coffee', ms: 'Tanpa Kopi', zh: '非咖啡' },    name_i18n: { en: 'Chocolate (67% Dark)', ms: 'Coklat Gelap (67%)', zh: '黑巧克力饮（67%）' },    desc_i18n: {      en: 'Rich 67% dark chocolate drink crafted with Chocolate Concierge cacao.',      ms: 'Minuman coklat gelap 67% pekat daripada koko Chocolate Concierge.',      zh: '采用 Chocolate Concierge 可可制作的浓郁 67% 黑巧克力饮品。'    }  },  {    id: 'peppermint-choc', price: 15, icedDelta: 1, isDrink: true, img: 'images/menu-peppermint-choc.jpg', cat: 'Non Coffee',    cat_i18n: { en: 'Non Coffee', ms: 'Tanpa Kopi', zh: '非咖啡' },    name_i18n: { en: 'Peppermint Chocolate', ms: 'Coklat Pudina', zh: '薄荷巧克力' },    desc_i18n: {      en: 'Cool peppermint paired with rich 67% dark chocolate.',      ms: 'Pudina sejuk menyegarkan bersama coklat gelap 67% pekat.',      zh: '清凉薄荷搭配浓郁 67% 黑巧克力。'    }  },  {    id: 'matcha-yuri', price: 14, icedDelta: 1, isDrink: true, img: 'images/menu-matcha-yuri.jpg', cat: 'Niko Neko Matcha',    cat_i18n: { en: 'Niko Neko Matcha', ms: 'Matcha Niko Neko', zh: 'Niko Neko 抹茶' },    name_i18n: { en: 'Matcha Latte (Yuri)', ms: 'Latte Matcha (Yuri)', zh: '抹茶拿铁 (Yuri)' },    desc_i18n: {      en: 'Premium Niko Neko Yuri matcha whisked to order.',      ms: 'Matcha premium Niko Neko Yuri yang dibancuh segar bila dipesan.',      zh: '精选 Niko Neko Yuri 抹茶，点单现刷。'    }  },  {    id: 'hojicha-tsubaki', price: 14, icedDelta: 1, isDrink: true, img: 'images/menu-hojicha-tsubaki.jpg', cat: 'Niko Neko Tea',    cat_i18n: { en: 'Niko Neko Tea', ms: 'Teh Niko Neko', zh: 'Niko Neko 茶饮' },    name_i18n: { en: 'Hojicha Latte (Tsubaki)', ms: 'Latte Hojicha (Tsubaki)', zh: '焙茶拿铁 (Tsubaki)' },    desc_i18n: {      en: 'Roasted Niko Neko Tsubaki hojicha latte with warm nutty notes.',      ms: 'Latte hojicha panggang Niko Neko Tsubaki dengan aroma kekacang hangat.',      zh: '烘焙 Niko Neko Tsubaki 焙茶拿铁，带有温暖坚果香气。'    }  },  {    id: 'strawberry-matcha', price: 16, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-strawberry-matcha.jpg', cat: 'Iced Only',    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },    name_i18n: { en: 'Strawberry Matcha (Iced)', ms: 'Matcha Strawberi (Sejuk)', zh: '草莓抹茶（冰）' },    desc_i18n: {      en: 'Sweet strawberry milk layered with whisked Yuri matcha.',      ms: 'Susu strawberi manis berlapis bersama matcha Yuri segar.',      zh: '香甜草莓牛奶叠加现刷 Yuri 抹茶。'    }  },  {    id: 'azuki-matcha', price: 16, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-azuki-matcha.jpg', cat: 'Iced Only',    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },    name_i18n: { en: 'Azuki Matcha (Iced)', ms: 'Matcha Azuki (Sejuk)', zh: '红豆抹茶（冰）' },    desc_i18n: {      en: 'Homemade red bean paste paired with creamy iced matcha.',      ms: 'Pes kacang merah buatan sendiri bersama matcha sejuk berkrim.',      zh: '自制红豆泥搭配香浓冰抹茶。'    }  },  {    id: 'matcha-yuzu', price: 15, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-matcha-yuzu.jpg', cat: 'Iced Only',    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },    name_i18n: { en: 'Matcha Yuzu (Iced)', ms: 'Matcha Yuzu (Sejuk)', zh: '柚子抹茶（冰）' },    desc_i18n: {      en: 'Refreshing citrus yuzu topped with whisked matcha.',      ms: 'Sitrus yuzu menyegarkan dengan lapisan atas matcha segar.',      zh: '清爽柑橘柚子搭配现刷抹茶顶层。'    }  },  {    id: 'la-vie-en-rose', price: 13, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-la-vie-en-rose.jpg', cat: 'Iced Only',    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },    name_i18n: { en: 'La Vie En Rose (Iced)', ms: 'La Vie En Rose (Sejuk)', zh: '玫瑰人生特饮（冰）' },    desc_i18n: {      en: 'Fragrant floral rose specialty iced beverage.',      ms: 'Minuman sejuk istimewa beraroma bunga mawar.',      zh: '芬芳玫瑰花香特色冰饮。'    }  },  {    id: 'passionately-in-love', price: 13, icedDelta: 0, fixedIced: true, isDrink: true, img: 'images/menu-passionately-in-love.jpg', cat: 'Iced Only',    cat_i18n: { en: 'Iced Only', ms: 'Sejuk Sahaja', zh: '仅限冰饮' },    name_i18n: { en: 'Passionately In Love (Iced)', ms: 'Passionately In Love (Sejuk)', zh: '百香恋曲特饮（冰）' },    desc_i18n: {      en: 'Bright fruity iced refresher crafted for warm afternoons.',      ms: 'Minuman sejuk buah-buahan segar untuk petang yang hangat.',      zh: '清爽果香冰饮，适合温暖午后。'    }  },  {    id: 'raspberry-milkshake', price: 16, icedDelta: 0, fixedIced: true, isDrink: false, img: 'images/menu-raspberry-milkshake.jpg', cat: 'Blended Drinks',    cat_i18n: { en: 'Blended Drinks', ms: 'Kisar / Blended', zh: '冰沙奶昔' },    name_i18n: { en: 'Raspberry Milkshake', ms: 'Milkshake Raspberi', zh: '树莓奶昔' },    desc_i18n: {      en: 'Thick and creamy blended raspberry milkshake.',      ms: 'Milkshake raspberi kisar yang pekat dan berkrim.',      zh: '浓郁绵密的现打树莓奶昔。'    }  },  {    id: 'strawberry-smoothie', price: 17, icedDelta: 0, fixedIced: true, isDrink: false, img: 'images/menu-strawberry-smoothie.jpg', cat: 'Blended Drinks',    cat_i18n: { en: 'Blended Drinks', ms: 'Kisar / Blended', zh: '冰沙奶昔' },    name_i18n: { en: 'Strawberry Yoghurt Smoothie', ms: 'Smoothie Yogurt Strawberi', zh: '草莓酸奶冰沙' },    desc_i18n: {      en: 'Chilled tangy yoghurt and sweet strawberry smoothie blend.',      ms: 'Smoothie sejuk gabungan yogurt masam manis dan strawberi.',      zh: '冰爽微酸酸奶与香甜草莓完美融合。'    }  },  {    id: 'valrhona-hot', price: 20, icedDelta: 0, fixedHot: true, isDrink: false, img: 'images/menu-valrhona-hot.jpg', cat: 'Hot Only',    cat_i18n: { en: 'Hot Only', ms: 'Panas Sahaja', zh: '仅限热饮' },    name_i18n: { en: 'Valrhona Guanaja 70% (Hot)', ms: 'Valrhona Guanaja 70% (Panas)', zh: '法芙娜瓜纳拉 70%（热）' },    desc_i18n: {      en: 'Created with a complex blend of different aromatic profiles. Note: only available in hot.',      ms: 'Dicipta dengan gabungan aroma yang kompleks dan mewah. Nota: hanya tersedia panas.',      zh: '蕴含多层次馥郁香气。注：仅提供热饮。'    }  }];
 
 function getItemText(item, field) {
   var map = item[field + '_i18n'];
@@ -900,7 +608,7 @@ function buildTrackCards(sliderId, items, listType) {
   slider.appendChild(frag);
   slider.scrollLeft = 0;
 
-  var durationSec = Math.max(18, items.length * 2.1);
+  var durationSec = Math.max(48, items.length * 8.5);
   lane.style.setProperty('--track-duration', durationSec + 's');
   lane.style.setProperty('--track-shift', shouldClone ? '50%' : '0%');
 
@@ -918,7 +626,7 @@ function nudgeTrack(sliderId, delta) {
   st.pauseTimer = setTimeout(function () {
     st.el.scrollTo({ left: 0, behavior: 'instant' });
     st.el.classList.remove('is-paused');
-  }, 1800);
+  }, 3600);
 }
 
 function setLightboxZoom(zoomed) {
@@ -1300,3 +1008,608 @@ document.addEventListener('DOMContentLoaded', function () {
 
   renderDraftDrawer();
 });
+```[cite: 9]
+
+### `menu.html`
+
+```html
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" id="html-root" class="mode-imperial">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Food &amp; Drinks Menu &mdash; Hanazawa Bakery &amp; Cafeteria</title>
+  <meta name="description" content="Food and drinks menu at Hanazawa Bakery &amp; Cafeteria with dual auto-scrolling tracks, category filter pills, zoomable item cards, custom drink options, and counter draft budget." />
+  <meta name="keywords" content="Hanazawa menu, Sungai Petani cafe menu, matcha latte, sourdough tartine, croffle, coffee" />
+  <meta name="author" content="IML254 Group Project" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#BC1D33" />
+  <link rel="canonical" href="menu.html" />
+  <link rel="alternate" hreflang="en" href="menu.html" />
+  <link rel="alternate" hreflang="ms" href="menu.html" />
+  <link rel="alternate" hreflang="zh-CN" href="menu.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&amp;family=Cormorant+Garamond:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <link rel="stylesheet" type="text/css" href="css/menu.css" />
+</head>
+<body id="top" class="imperial-silk-bg page-menu">
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+  <audio id="bg-audio" loop="loop" preload="none">
+    <source src="audio/bgsound.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="reading-progress-bar" class="reading-progress"></div>
+
+  <!-- EXECUTIVE UTILITY BAR -->
+  <div class="dev-utility-bar">
+    <div class="container dev-utility-inner">
+      <span class="dev-utility-note" data-i18n="utility_note">&#10047; <strong>IML254</strong> Academic Showcase &bull; Hanazawa Bakery &amp; Cafeteria (Sungai Petani)</span>
+      <div class="dev-controls">
+        <div class="ambience-switch-group lang-switch-group" role="group" data-i18n-aria="lang_switcher_aria" aria-label="Language Switcher">
+          <button type="button" class="ambience-btn active" data-lang="en" onclick="switchLanguage('en', this)">EN</button>
+          <button type="button" class="ambience-btn" data-lang="ms" onclick="switchLanguage('ms', this)">BM</button>
+          <button type="button" class="ambience-btn" data-lang="zh" onclick="switchLanguage('zh', this)">&#20013;&#25991;</button>
+        </div>
+
+        <div class="ambience-switch-group theme-switch-group" role="group" data-i18n-aria="theme_switcher_aria" aria-label="Visual Mode Switcher">
+          <button type="button" class="ambience-btn active" data-mode="imperial" data-i18n="theme_imperial" onclick="switchExclusiveMode('imperial', this)">Imperial Silk</button>
+          <button type="button" class="ambience-btn" data-mode="obsidian" data-i18n="theme_obsidian" onclick="switchExclusiveMode('obsidian', this)">Obsidian Gold</button>
+          <button type="button" class="ambience-btn" data-mode="celadon" data-i18n="theme_celadon" onclick="switchExclusiveMode('celadon', this)">Matcha Celadon</button>
+        </div>
+
+        <button type="button" id="top-audio-btn" class="util-pill audio-util-pill" onclick="toggleCreamyBgAudio()" data-i18n-title="audio_title" title="Toggle Ambient Cafe Music">
+          <span class="audio-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="audio-btn-text" data-i18n="ambience_off">Ambience: Off</span>
+        </button>
+
+        <button type="button" id="ml-wifi-indicator" class="util-pill ml-wifi-pill" onclick="detectNetworkSignal()" data-i18n-title="wifi_title" title="Live Connection Signal (Click to refresh)">
+          <span class="ml-wifi-bars" aria-hidden="true">
+            <i class="wb-1"></i><i class="wb-2"></i><i class="wb-3"></i><i class="wb-4"></i>
+          </span>
+          <span id="ml-wifi-text">-- ms</span>
+        </button>
+
+        <button type="button" class="util-pill" onclick="openCmdPalette()" data-i18n-title="search_title" title="Search Site Pages">
+          <span data-i18n="search_label">Search</span> <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANSION SHELL -->
+  <div class="taisho-mansion-shell">
+
+    <!-- BRAND HEADER -->
+    <div id="site-header" class="top-brand-header tatami-border-bottom">
+      <div class="header-top-eaves-line"></div>
+      <img src="images/pagoda-sakura.png" alt="" class="header-building-bg header-building-left" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+      <img src="images/pagoda-sakura.png" alt="" class="header-building-bg header-building-right" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+      <div class="header-seigaiha-bg" aria-hidden="true">
+        <img src="images/seigaiha-pattern.png" alt="" class="seigaiha-wave wave-left" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/seigaiha-pattern.png" alt="" class="seigaiha-wave wave-right" decoding="async" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="sakura-decor sakura-corner-left" aria-hidden="true">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="none">
+          <source src="media/sakura-left.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="sakura-decor sakura-corner-right" aria-hidden="true">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="none">
+          <source src="media/sakura-right.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <span class="sakura-petal sp-1" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-2" aria-hidden="true">&#10048;</span>
+      <span class="sakura-petal sp-3" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-7" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-8" aria-hidden="true">&#10048;</span>
+      <span class="sakura-petal sp-9" aria-hidden="true">&#10047;</span>
+
+      <div class="logo-center-wrap">
+        <div class="header-wing header-wing-left">
+          <div class="header-wing-stack align-right">
+            <span class="header-side-crest fx-text-glow" data-i18n="header_crest_left">&#10048; EST. 2020 &bull; KEDAH</span>
+            <span class="header-sub-tag" data-i18n="header_sub_left">&#25163;&#24037;&#28792;&#29044; &bull; ARTISAN BAKERY</span>
+          </div>
+        </div>
+
+        <div class="header-center-stage">
+          <a href="index.html" data-i18n-title="home_link_title" title="Hanazawa Bakery &amp; Cafeteria Home" class="logo-clean-link">
+            <div class="logo-medallion">
+              <img src="images/logo.png" alt="Hanazawa Bakery and Cafeteria logo in Sungai Petani" class="main-brand-logo" decoding="async" onerror="this.style.display='none'" />
+            </div>
+          </a>
+        </div>
+
+        <div class="header-wing header-wing-right">
+          <div class="header-wing-stack">
+            <span class="header-side-crest fx-text-glow" data-i18n="header_crest_right">9:00 AM &ndash; 7:00 PM &#10048;</span>
+            <span class="header-sub-tag" data-i18n="header_sub_right">DAILY FRESH &bull; &#29616;&#28792;&#26032;&#40092;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="announcement-ribbon">
+        <div class="container ribbon-live-wrap">
+          <div class="ribbon-left-live">
+            <span id="live-status-badge" class="status-pill status-open">
+              <span class="status-dot"></span> <span data-i18n="status_checking">CHECKING HOURS...</span>
+            </span>
+            <span class="ribbon-sep">|</span>
+            <span id="live-datetime" class="live-clock-text" data-i18n="loading_time">Loading time...</span>
+          </div>
+          <div class="ticker-viewport">
+            <div class="ticker-track" data-i18n="ticker_text">
+              &#10047; Artisan Breads, Pastries &amp; Brunch Daily in Sungai Petani &nbsp;&bull;&nbsp; Matcha, Hojicha, Coffee &amp; Seasonal Specials &nbsp;&bull;&nbsp; Contact &amp; Pre-Order via WhatsApp (010-938 2291) &nbsp;&bull;&nbsp; Closed Every Thursday &nbsp;&bull;&nbsp;
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYMMETRIC 3-COLUMN NAVBAR + KYOTO SILK NOREN -->
+    <div id="navbar" class="main-navbar tatami-border-bottom" role="navigation" data-i18n-aria="main_nav_aria" aria-label="Main Navigation">
+      <div class="container nav-grid-symmetric">
+        <div class="nav-side-left">
+          <span class="chochin-lantern" aria-hidden="true">&#33457;</span>
+          <ul class="nav-list">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li class="dropdown">
+              <a href="about.html" data-i18n="nav_about">About &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="about.html" data-i18n="nav_story">Our Story</a></li>
+                <li><a href="space.html" data-i18n="nav_space">Our Cafe</a></li>
+                <li><a href="brand.html" data-i18n="nav_concept">Concept</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="menu.html" class="active-nav" data-i18n="nav_menu">Menu &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="menu.html" class="active-nav" data-i18n="nav_food_drinks">Food &amp; Drinks</a></li>
+                <li><a href="bakery.html" data-i18n="nav_bakery">Bakery &amp; Pastries</a></li>
+                <li><a href="seasonal.html" data-i18n="nav_seasonal">Seasonal</a></li>
+                <li><a href="gifts.html" data-i18n="nav_gifts">Gift Boxes</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-center-noren">
+          <a href="index.html" class="noren-assembly" data-i18n-title="noren_title" title="Hanazawa Noren &mdash; Home">
+            <div class="noren-bamboo-rod">
+              <span class="rod-cap rod-cap-left"></span>
+              <span class="rod-cord-knot knot-left"></span>
+              <span class="rod-cord-knot knot-right"></span>
+              <span class="rod-cap rod-cap-right"></span>
+            </div>
+            <div class="noren-curtain">
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10047;</span><span class="noren-kanji">&#33457;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10048;</span><span class="noren-kanji">&#27810;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10048;</span><span class="noren-kanji">&#33590;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10047;</span><span class="noren-kanji">&#25151;</span><span class="noren-hem"></span></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="nav-side-right">
+          <ul class="nav-list">
+            <li class="dropdown">
+              <a href="order.html" data-i18n="nav_order_visit">Order &amp; Visit &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="order.html" data-i18n="nav_how_order">How to Order</a></li>
+                <li><a href="order.html#order-estimate" data-i18n="nav_estimate">Order Estimate</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="gallery.html" data-i18n="nav_community">Community &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                <li><a href="reviews.html" data-i18n="nav_reviews">Reviews</a></li>
+                <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+              </ul>
+            </li>
+            <li><a href="sitemap.html" data-i18n="nav_sitemap">Sitemap</a></li>
+            <li>
+              <a href="#draft-order-drawer" class="nav-basket-link" onclick="openDraftDrawer(event)" data-i18n-title="basket_title" title="Draft Order List for Counter Budget">
+                <span class="basket-icon" aria-hidden="true">&#128722;</span>
+                <span class="basket-label"><span data-i18n="nav_basket">Draft</span> (<span id="nav-draft-count">0</span>)</span>
+              </a>
+            </li>
+            <li><a href="group.html" class="btn-group-nav" data-i18n="nav_group">Group</a></li>
+          </ul>
+          <span class="chochin-lantern" aria-hidden="true">&#33590;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AESTHETIC CAPTION BELOW HEADER (NO DASH) -->
+    <div class="header-aesthetic-strip">
+      <div class="container header-aesthetic-inner">
+        <span class="header-aesthetic-seal">&#33457;&#27810;&#33590;&#25151;</span>
+        <p class="header-aesthetic-caption" data-i18n="header_caption">
+          &#10047; Warm timber dining, golden sourdough bakes &amp; whisked Kyoto tea crafted fresh every morning in Sungai Petani &#10047;
+        </p>
+      </div>
+    </div>
+
+    <!-- WASHI PATTERN CANVAS -->
+    <div id="main-content" class="washi-pattern-canvas">
+
+      <!-- MENU HERO & FILTER -->
+      <div class="menu-hero-section kintsugi-section-frame komorebi-sunlight" data-i18n-aria="menu_hero_aria" aria-label="Menu Header and Filter">
+        <span class="kintsugi-corner kc-tl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-tr" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-bl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-br" aria-hidden="true"></span>
+
+        <img src="images/burung-crane.png" alt="" class="jp-motif motif-hero-crane" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/awan-merah.png" alt="" class="jp-motif menu-motif-cloud" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/kipas-jepun.png" alt="" class="jp-motif menu-motif-fan" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+        <div class="container menu-hero-inner">
+          <div class="menu-hero-top">
+            <div>
+              <span class="chapter-scroll-tag fx-kicker-track" data-i18n="menu_tag">&#10048; FOOD &amp; DRINKS &bull; HANAZAWA MENU</span>
+              <h1 class="section-heading-serif animated-font-heading fx-heading-lift">
+                <span data-i18n="menu_h1_pre">Something for</span> <span class="heading-accent" data-i18n="menu_h1_em">Everyone</span>
+                <span class="jp-heading-sub fx-jp-float">&#25307;&#29260;&#33756;&#21333;</span>
+              </h1>
+              <p class="editorial-body-copy menu-hero-note" data-i18n="menu_hero_note">
+                &#10022; Crafted daily with stone milled flour, silky dairy &amp; ceremonial tea notes.
+              </p>
+            </div>
+
+            <button type="button" class="btn-sakura-gold kintsugi-btn shimmer-btn draft-open-cta" onclick="openDraftDrawer(event)">
+              &#128722; <span data-i18n="draft_cta">Draft Order List</span> &bull; <span id="hero-draft-total">RM 0.00</span>
+            </button>
+          </div>
+
+          <div class="menu-controls-row">
+            <div class="menu-cat-tabs" role="group" data-i18n-aria="menu_cat_aria" aria-label="Menu Category Filter">
+              <button type="button" class="menu-cat-btn is-active" aria-pressed="true" data-mode="both" data-i18n="filter_both" onclick="setTrackFilter('both', this)">Both</button>
+              <button type="button" class="menu-cat-btn" aria-pressed="false" data-mode="food" data-i18n="filter_food" onclick="setTrackFilter('food', this)">Food</button>
+              <button type="button" class="menu-cat-btn" aria-pressed="false" data-mode="drinks" data-i18n="filter_drinks" onclick="setTrackFilter('drinks', this)">Drinks</button>
+            </div>
+
+            <div class="menu-search-wrap">
+              <label for="menu-search-input" class="sr-only-heading" data-i18n="search_menu_label">Search menu items</label>
+              <input type="text" id="menu-search-input" placeholder="Search matcha, hojicha, soup, tartine..." data-i18n-placeholder="search_menu_ph" oninput="setMenuSearch(this.value)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MIZUHIKI DIVIDER -->
+      <div class="mizuhiki-divider divider-with-lanterns">
+        <div class="hanging-lantern-port port-left" aria-hidden="true">
+          <span class="lantern-cord"></span>
+          <span class="hanging-chochin">&#33457;</span>
+        </div>
+        <img src="images/awan-merah.png" alt="" class="mizuhiki-cloud-icon" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <span class="mizuhiki-line"></span>
+        <span class="mizuhiki-knot fx-text-glow" data-i18n="menu_div">&#10047; FOOD &amp; DRINKS &#10047;</span>
+        <span class="mizuhiki-line"></span>
+        <img src="images/kipas-jepun.png" alt="" class="mizuhiki-fan-icon mirror-x" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <div class="hanging-lantern-port port-right" aria-hidden="true">
+          <span class="lantern-cord"></span>
+          <span class="hanging-chochin">&#33590;</span>
+        </div>
+      </div>
+
+      <!-- DUAL AUTO-SCROLL BROWSER (1 ITEM = 1 CARD) -->
+      <div class="menu-catalog-section kintsugi-section-frame reveal-on-scroll" data-i18n-aria="menu_browser_aria" aria-label="Menu Browser">
+        <span class="kintsugi-corner kc-tl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-tr" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-bl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-br" aria-hidden="true"></span>
+
+        <img src="images/buluh.png" alt="" class="jp-motif menu-motif-bamboo" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+        <div class="container">
+          <div class="menu-browser" id="menuBrowser">
+
+            <!-- SEARCH RESULTS -->
+            <div id="menu-search-results" class="menu-search-results" style="display:none;"></div>
+
+            <!-- BAR 1: FOOD -->
+            <div class="track-block" id="track-block-food">
+              <div class="track-head">
+                <h2 class="menu-group-title" data-i18n="track_food">Food</h2>
+                <span class="track-hint" data-i18n="track_hint_food">&#10024; Artisan Kitchen</span>
+              </div>
+              <div class="track-subfilter-pills" id="food-subfilters" role="group" data-i18n-aria="food_sub_aria" aria-label="Food Sub-category Filter">
+                <button type="button" class="subfilter-pill is-active" aria-pressed="true" data-i18n="pill_all" onclick="setFoodSubfilter('All', this)">All</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_soup" onclick="setFoodSubfilter('Soup Set', this)">Soup Set</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_croffle" onclick="setFoodSubfilter('Croffle', this)">Croffle</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_toast" onclick="setFoodSubfilter('Toast', this)">Toast</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_tartine" onclick="setFoodSubfilter('Sourdough Tartine', this)">Sourdough Tartine</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_hotmelt" onclick="setFoodSubfilter('Hot Melt', this)">Hot Melt</button>
+              </div>
+              <div class="menu-slider-shell">
+                <button class="menu-slide-btn menu-slide-prev" type="button" onclick="nudgeTrack('foodSlider', -1)" data-i18n-aria="prev_food_aria" aria-label="Previous food items">&lsaquo;</button>
+                <div class="menu-slider" id="foodSlider"></div>
+                <button class="menu-slide-btn menu-slide-next" type="button" onclick="nudgeTrack('foodSlider', 1)" data-i18n-aria="next_food_aria" aria-label="Next food items">&rsaquo;</button>
+              </div>
+            </div>
+
+            <!-- BAR 2: DRINKS -->
+            <div class="track-block" id="track-block-drinks">
+              <div class="track-head">
+                <h2 class="menu-group-title" data-i18n="track_drinks">Drinks</h2>
+                <span class="track-hint" data-i18n="track_hint_drinks">&#10024; Tea &amp; Espresso Bar</span>
+              </div>
+              <div class="track-subfilter-pills" id="drinks-subfilters" role="group" data-i18n-aria="drinks_sub_aria" aria-label="Drinks Sub-category Filter">
+                <button type="button" class="subfilter-pill is-active" aria-pressed="true" data-i18n="pill_all" onclick="setDrinkSubfilter('All', this)">All</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_coffee" onclick="setDrinkSubfilter('Coffee', this)">Coffee</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_noncoffee" onclick="setDrinkSubfilter('Non-Coffee', this)">Non-Coffee</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_matcha" onclick="setDrinkSubfilter('Matcha', this)">Matcha</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_icedonly" onclick="setDrinkSubfilter('Iced Only', this)">Iced Only</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_blended" onclick="setDrinkSubfilter('Blended Drinks', this)">Blended Drinks</button>
+                <button type="button" class="subfilter-pill" aria-pressed="false" data-i18n="pill_hotonly" onclick="setDrinkSubfilter('Hot Only', this)">Hot Only</button>
+              </div>
+              <div class="menu-slider-shell">
+                <button class="menu-slide-btn menu-slide-prev" type="button" onclick="nudgeTrack('drinksSlider', -1)" data-i18n-aria="prev_drinks_aria" aria-label="Previous drinks">&lsaquo;</button>
+                <div class="menu-slider" id="drinksSlider"></div>
+                <button class="menu-slide-btn menu-slide-next" type="button" onclick="nudgeTrack('drinksSlider', 1)" data-i18n-aria="next_drinks_aria" aria-label="Next drinks">&rsaquo;</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CONSISTENT OBSIDIAN-GOLD NAVIGATION -->
+          <div class="menu-flow-nav-wrap">
+            <div class="space-bottom-right-nav" role="navigation" data-i18n-aria="menu_nav_aria" aria-label="Page Navigation">
+              <a href="brand.html" class="obsidian-gold-nav-btn is-compact shimmer-btn">
+                <span class="obsidian-gold-arrow is-left" aria-hidden="true"></span>
+                <span data-i18n="nav_concept">Concept</span>
+              </a>
+              <a href="bakery.html" class="obsidian-gold-nav-btn is-compact shimmer-btn">
+                <span data-i18n="nav_bakery">Bakery &amp; Pastries</span>
+                <span class="obsidian-gold-arrow" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPACT HORIZONTAL FOOTER -->
+    <div id="site-footer" class="site-footer footer-compact-shell tatami-border-top">
+      <div class="container footer-compact-grid">
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_visit">&#10047; &#26412;&#24215;</span>
+            <h4 data-i18n="f_visit_h">Visit Us</h4>
+          </div>
+          <p class="footer-meta-line" data-i18n="f_addr">No. 171, Jalan Badlishah, 08000 Sungai Petani, Kedah</p>
+          <p class="footer-meta-line">
+            <span data-i18n="f_hours">9:00 AM &ndash; 7:00 PM (Closed Thu)</span> &bull;
+            <a href="https://maps.google.com/?q=No+171+Jalan+Badlishah+Sungai+Petani" target="_blank" rel="noopener noreferrer" class="footer-underline-link" data-i18n="f_maps">Maps</a>
+          </p>
+        </div>
+
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_links">&#10048; QUICK</span>
+            <h4 data-i18n="f_links_h">Quick Links</h4>
+          </div>
+          <div class="footer-inline-links">
+            <a href="menu.html" data-i18n="nav_food_drinks">Menu</a>
+            <a href="bakery.html" data-i18n="nav_bakery">Bakery</a>
+            <a href="order.html#order-estimate" data-i18n="nav_estimate">Estimate</a>
+            <a href="contact.html" data-i18n="nav_contact_short">Contact</a>
+            <a href="sitemap.html" data-i18n="nav_sitemap">Sitemap</a>
+            <a href="group.html" data-i18n="nav_group">Group</a>
+          </div>
+        </div>
+
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_conn">&#10048; &#32852;&#32476;</span>
+            <h4 data-i18n="f_connect_h">Connect</h4>
+          </div>
+          <div class="footer-social-strip">
+            <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="WhatsApp 010-938 2291">
+              <img src="images/logowhatsapp.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/hanazawa_cafe?gwpx=OXQ3cHd0NWd4dmE4" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="Instagram @hanazawa_cafe">
+              <img src="images/logoinstagram.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/@hanazawa_cafe?_r=1&amp;_t=ZS-9CNIGqVIKr2" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="TikTok @hanazawa_cafe">
+              <img src="images/logotiktok.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>TikTok</span>
+            </a>
+          </div>
+          <div class="footer-delivery-partners" data-i18n-aria="delivery_aria" aria-label="Delivery Partners">
+            <a href="https://foodpanda.go.link/iFWCX" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/foodpanda.jpg" alt="Foodpanda" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>Foodpanda</span>
+            </a>
+            <a href="https://app.grab.com/s/tLZIx5kQ" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/grab.jpg" alt="GrabFood" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>GrabFood</span>
+            </a>
+            <a href="https://shopee.com.my/universal-link/now-food/shop/20391863?deep_and_deferred=1&amp;shareChannel=copy_link" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/shoppee.jpg" alt="ShopeeFood" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>ShopeeFood</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div class="container bottom-bar-flex">
+          <div class="disclaimer-text">
+            <p><strong data-i18n="disc_label">Disclaimer:</strong> <span data-i18n="disc_line1">This website is NOT the official website of Hanazawa Bakery &amp; Cafeteria.</span></p>
+            <p data-i18n="disc_line2">This website was developed for the purpose of learning XHTML &amp; CSS only (IML254).</p>
+          </div>
+          <div class="copyright-text">
+            <p data-i18n="copy_line1">Copyright &copy; 2026 Hanazawa Cafe Project | Last Updated: December 2026</p>
+            <p data-i18n="copy_line2">Best viewed in Google Chrome (1920x1080 &amp; mobile responsive)</p>
+          </div>
+          <a href="#top" class="btn-back-top kintsugi-btn shimmer-btn" data-i18n="btn_top">(&uarr;) Top</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FRAMELESS GEISHA OUTSIDE LEFT BOX -->
+  <div class="hero-sticker-overlap hero-sticker-outside-left" id="hero-sticker-overlap" aria-hidden="true">
+    <div class="sticker-soft-glow"></div>
+    <img src="images/geisha.gif" alt="" class="hero-sticker-gif" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <!-- FLOATING WHATSAPP CIRCLE LOGO -->
+  <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="floating-wa-circle" data-i18n-title="wa_title" title="Chat on WhatsApp (010-938 2291)">
+    <img src="images/logowhatsapp.png" alt="Chat on WhatsApp" class="floating-wa-img" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+  </a>
+
+  <!-- STANDARD GOLD-FRAME ZOOM LIGHTBOX -->
+  <div id="image-lightbox-backdrop" class="modal-backdrop" onclick="closeLightboxOnBackdrop(event)">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-head">
+        <strong id="lightbox-head-title" data-i18n="lightbox_head">Menu Showcase</strong>
+        <div class="lightbox-head-actions">
+          <button type="button" class="cmd-esc-btn" onclick="stepLightbox(-1)" data-i18n-aria="prev_slide_aria" aria-label="Previous slide">&lsaquo;</button>
+          <button type="button" class="cmd-esc-btn" onclick="stepLightbox(1)" data-i18n-aria="next_slide_aria" aria-label="Next slide">&rsaquo;</button>
+          <button type="button" class="cmd-esc-btn" id="lightbox-zoom-btn" onclick="toggleLightboxZoom()">Zoom 1.3x</button>
+          <button type="button" class="cmd-esc-btn" data-i18n="lightbox_close" onclick="closeLightbox()">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-img-stage" id="lightbox-img-stage">
+        <img id="lightbox-img" src="" alt="" class="lightbox-zoom-img" onclick="toggleLightboxZoom()" />
+      </div>
+      <div class="lightbox-caption">
+        <h3 id="lightbox-title">Showcase</h3>
+        <div id="lightbox-price" class="lightbox-price-pill"></div>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMISE ITEM MODAL -->
+  <div id="customise-modal-backdrop" class="modal-backdrop" onclick="closeCustomiseOnBackdrop(event)">
+    <div class="customise-modal-box" role="dialog" aria-modal="true" aria-labelledby="cust-item-title">
+      <div class="lightbox-head">
+        <strong data-i18n="cust_head">Customise Draft Item</strong>
+        <button type="button" class="cmd-esc-btn" data-i18n="lightbox_close" onclick="closeCustomiseModal()">Close (Esc)</button>
+      </div>
+      <div class="customise-body">
+        <div class="cust-top-row">
+          <img id="cust-item-img" src="images/menu-matcha-yuri.jpg" alt="" class="cust-thumb" decoding="async" onclick="openCurrentCustomLightbox()" onerror="this.style.display='none'" />
+          <div>
+            <h3 id="cust-item-title">Item Title</h3>
+            <p id="cust-item-desc" class="cust-desc"></p>
+            <div id="cust-item-base-price" class="cust-base-price">RM 0.00</div>
+          </div>
+        </div>
+
+        <div id="cust-drink-options" class="cust-groups">
+          <div class="cust-group">
+            <div class="cust-group-head"><span data-i18n="cust_temp">Preparation / Temperature</span><small data-i18n="cust_req">Required</small></div>
+            <div class="cust-pill-row" id="cust-temp-row"></div>
+          </div>
+
+          <div class="cust-group">
+            <div class="cust-group-head"><span data-i18n="cust_milk">Choice of Milk</span><small data-i18n="cust_req">Required</small></div>
+            <div class="cust-pill-row" id="cust-milk-row"></div>
+          </div>
+
+          <div class="cust-group">
+            <div class="cust-group-head"><span data-i18n="cust_sweet">Level of Sweetness</span><small data-i18n="cust_req">Required</small></div>
+            <div class="cust-pill-row" id="cust-sweet-row"></div>
+          </div>
+
+          <div class="cust-group" id="cust-coffee-addons" style="display:none;">
+            <div class="cust-group-head"><span data-i18n="cust_addons">Coffee Add-Ons</span><small data-i18n="cust_opt">Optional</small></div>
+            <div class="cust-check-row">
+              <label><input type="checkbox" id="addon-shot" onchange="recalcCustomiseTotal()" /> <span data-i18n="addon_shot">Extra Shot (+RM 4.00)</span></label>
+              <label><input type="checkbox" id="addon-syrup" onchange="recalcCustomiseTotal()" /> <span data-i18n="addon_syrup">Extra Syrup (+RM 2.00)</span></label>
+              <label><input type="checkbox" id="addon-cream" onchange="recalcCustomiseTotal()" /> <span data-i18n="addon_cream">Whipped Cream (+RM 2.00)</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="cust-group">
+          <div class="cust-group-head"><span data-i18n="cust_backup">Backup Pick (If Sold Out at Counter)</span><small data-i18n="cust_rec">Recommended</small></div>
+          <select id="cust-backup-select" class="cust-select">
+            <option value="Hojicha Latte (Tsubaki)" data-i18n="bak_hojicha">Backup: Hojicha Latte (Tsubaki)</option>
+            <option value="Matcha Latte (Yuri)" data-i18n="bak_matcha">Backup: Matcha Latte (Yuri)</option>
+            <option value="Remove if Sold Out" data-i18n="bak_remove">Remove if Sold Out</option>
+          </select>
+        </div>
+
+        <div class="cust-footer-row">
+          <div class="qty-stepper">
+            <button type="button" onclick="stepCustomiseQty(-1)" aria-label="Decrease quantity">-</button>
+            <span id="cust-qty">1</span>
+            <button type="button" onclick="stepCustomiseQty(1)" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn-sakura-gold kintsugi-btn" id="cust-add-btn" onclick="addCustomisedToDraft()">
+            <span data-i18n="cust_add_btn">Add to Draft</span> &bull; <span id="cust-total-price">RM 0.00</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAFT ORDER DRAWER -->
+  <div id="draft-order-drawer" class="draft-drawer-backdrop" onclick="closeDraftOnBackdrop(event)">
+    <div class="draft-drawer-panel" role="dialog" aria-modal="true" data-i18n-aria="draft_aria" aria-label="Draft Order List">
+      <div class="draft-head">
+        <div>
+          <h3 data-i18n="draft_title">Draft Order List</h3>
+          <small data-i18n="draft_sub">Face-to-face counter budget only &bull; No online checkout</small>
+        </div>
+        <div class="draft-head-actions">
+          <button type="button" class="cmd-esc-btn" id="counter-ready-btn" data-i18n="draft_ready" onclick="toggleCounterReadyMode()">Counter Ready</button>
+          <button type="button" class="cmd-esc-btn" data-i18n="draft_close" onclick="closeDraftDrawer()">Close</button>
+        </div>
+      </div>
+
+      <div class="draft-stock-note" data-i18n="draft_note">
+        Draft only &mdash; availability &amp; final pricing depend on live counter stock. Backup picks help avoid queue delays.
+      </div>
+
+      <div id="draft-items-list" class="draft-items-list"></div>
+
+      <div class="draft-foot">
+        <div class="draft-total-row">
+          <span data-i18n="draft_est">Estimated Budget</span>
+          <strong id="draft-total-amount">RM 0.00</strong>
+        </div>
+        <div class="draft-actions-row">
+          <button type="button" class="cmd-esc-btn" data-i18n="draft_copy" onclick="copyDraftSummary()">Copy List</button>
+          <a id="draft-wa-link" href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="btn-sakura-gold kintsugi-btn" data-i18n="draft_wa">Check Stock on WA</a>
+          <button type="button" class="cmd-esc-btn draft-clear-btn" data-i18n="draft_clear" onclick="clearDraftOrder()">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE SEARCH -->
+  <div id="cmd-palette-backdrop" class="modal-backdrop" onclick="closeCmdOnBackdrop(event)">
+    <div class="cmd-palette-box" role="dialog" aria-modal="true" data-i18n-aria="cmd_aria" aria-label="Search 15 Hanazawa Pages">
+      <div class="cmd-head">
+        <label for="cmd-search-input" class="sr-only-heading" data-i18n="cmd_label">Search pages</label>
+        <span>&#128269;</span>
+        <input type="text" id="cmd-search-input" placeholder="Search 15 pages, menu, bakery, order, sitemap..." onkeyup="filterCommandPalette(this.value)" />
+        <button type="button" class="cmd-esc-btn" data-i18n="cmd_esc" onclick="closeCmdPalette()">ESC</button>
+      </div>
+      <ul id="cmd-results-list" class="cmd-results-list"></ul>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="js/script.js"></script>
+  <script type="text/javascript" src="js/menu.js"></script>
+</body>
+</html>
