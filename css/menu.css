@@ -228,24 +228,16 @@ html.mode-obsidian .subfilter-pill { background: #24131c; color: var(--gold-ligh
 }
 
 .menu-track-lane.is-anim-left {
-  animation: menuTrackLeft var(--track-duration, 90s) linear infinite;
+  animation: menuTrackLeft var(--track-duration, 36s) linear infinite;
 }
 
 .menu-track-lane.is-anim-right {
-  animation: menuTrackRight var(--track-duration, 105s) linear infinite;
+  animation: menuTrackRight var(--track-duration, 42s) linear infinite;
 }
 
 .menu-slider:hover .menu-track-lane,
-.menu-slider:focus-within .menu-track-lane,
 .menu-slider.is-paused .menu-track-lane {
   animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-track-lane.is-anim-left,
-  .menu-track-lane.is-anim-right {
-    animation: none;
-  }
 }
 
 .menu-group-card {
