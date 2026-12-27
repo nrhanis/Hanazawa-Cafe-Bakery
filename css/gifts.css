@@ -1,0 +1,307 @@
+/* ==========================================================================
+   HANAZAWA BAKERY & CAFETERIA — GIFT BOXES (css/gifts.css)
+   Standardized to Homepage & About_2 Design System
+   ========================================================================== */
+
+@keyframes obsidianGoldPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(244, 198, 104, 0.35),
+      0 0 14px rgba(222, 155, 53, 0.36);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(255, 232, 181, 0.72),
+      0 0 22px rgba(244, 198, 104, 0.58);
+  }
+}
+
+:root {
+  --prism-wx: 0deg;
+  --prism-wy: 0deg;
+  --prism-c1: #ffd46e;
+  --prism-c2: #bc1d33;
+  --prism-c3: #2a9d8f;
+}
+
+.gifts-page .main-navbar .noren-assembly {
+  transform: translate3d(0, 10px, 0);
+}
+
+.gifts-top-section {
+  position: relative;
+  padding: 20px 0 24px 0;
+  border-bottom: 1px solid rgba(222, 155, 53, 0.32);
+  overflow: visible;
+}
+
+.gifts-header-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.gifts-header-caption {
+  max-width: 640px;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-left: 3px solid var(--gold-kumiko);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, rgba(222, 155, 53, 0.14), rgba(255, 250, 240, 0.04));
+  color: var(--text-ink);
+}
+
+html.mode-obsidian .gifts-header-caption {
+  color: var(--gold-pale);
+  background: linear-gradient(90deg, rgba(244, 198, 104, 0.18), rgba(27, 15, 21, 0.25));
+}
+
+.gifts-ribbon-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.gift-tab-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-kumiko);
+  background: var(--washi-card);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(168, 114, 32, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.mode-obsidian .gift-tab-btn {
+  background: rgba(48, 25, 37, 0.9);
+  color: var(--gold-light);
+}
+
+.gift-tab-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(222, 155, 53, 0.26); }
+.gift-tab-btn.is-active {
+  background: var(--crimson);
+  color: var(--gold-pale);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 #7c1021, 0 10px 18px rgba(188, 29, 51, 0.30);
+}
+
+.prism-section { position: relative; padding: 20px 0 34px 0; overflow: visible; }
+.prism-grid { position: relative; z-index: 3; display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 22px; align-items: stretch; }
+
+/* Kaleidoscope Chamber */
+.prism-chamber {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 20px;
+  background: radial-gradient(circle at 50% 50%, #3a1826, #180a12 76%);
+  border: 2px solid var(--gold-kumiko);
+  box-shadow: 0 22px 46px rgba(16, 7, 11, 0.36), inset 0 0 42px rgba(255, 214, 118, 0.16);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  perspective: 1400px;
+}
+
+.prism-chamber[data-theme="cny"] { --prism-c1: #ffd875; --prism-c2: #ff3b5c; --prism-c3: #ffaa4c; }
+.prism-chamber[data-theme="christmas"] { --prism-c1: #d8fff0; --prism-c2: #2ecc71; --prism-c3: #ff5c6c; }
+.prism-chamber[data-theme="mid-autumn"] { --prism-c1: #ffe48f; --prism-c2: #d65db1; --prism-c3: #ff9671; }
+.prism-chamber[data-theme="celebrations"] { --prism-c1: #ffd6e6; --prism-c2: #ff6b9d; --prism-c3: #ffc278; }
+.prism-chamber[data-theme="halloween"] { --prism-c1: #ffb347; --prism-c2: #b565ff; --prism-c3: #ff79c6; }
+
+.prism-toolbar { position: relative; z-index: 6; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.prism-badge { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--crimson); color: var(--gold-pale); font-weight: 700; border: 1px solid var(--gold-kumiko); }
+.prism-heading { font-family: var(--font-display); color: var(--gold-pale); margin-top: 4px; }
+.prism-controls { display: flex; gap: 6px; align-items: center; }
+
+/* Mirror Prism Tunnel */
+.prism-tunnel-wrap {
+  position: relative; min-height: 440px; display: flex; align-items: center; justify-content: center;
+  transform-style: preserve-3d; transform: rotateX(var(--prism-wx)) rotateY(var(--prism-wy));
+  transition: transform 0.2s ease-out;
+}
+
+.prism-facet {
+  position: absolute; border-radius: 28px; pointer-events: none;
+  border: 2.5px solid rgba(255, 236, 179, 0.78);
+  background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.14), var(--prism-c1), transparent 28%, var(--prism-c2), transparent 62%, var(--prism-c3), rgba(255, 255, 255, 0.14));
+  box-shadow: 0 0 26px rgba(255, 216, 117, 0.28), inset 0 0 24px rgba(255, 255, 255, 0.16);
+  mix-blend-mode: screen; opacity: 0.78;
+}
+
+.prism-facet-1 { width: 450px; height: 450px; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); animation: prismSpinCW 12s linear infinite; }
+.prism-facet-2 { width: 380px; height: 380px; clip-path: polygon(50% 3%, 97% 50%, 50% 97%, 3% 50%); animation: prismSpinCCW 9s linear infinite; }
+.prism-facet-3 { width: 315px; height: 315px; clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%); animation: prismSpinCW 16s linear infinite; }
+.prism-chamber.is-paused .prism-facet { animation-play-state: paused; }
+
+@keyframes prismSpinCW {
+  from { transform: rotate(0deg) scale(0.95); }
+  50% { transform: rotate(180deg) scale(1.06); }
+  to { transform: rotate(360deg) scale(0.95); }
+}
+
+@keyframes prismSpinCCW {
+  from { transform: rotate(360deg) scale(1.05); }
+  50% { transform: rotate(180deg) scale(0.94); }
+  to { transform: rotate(0deg) scale(1.05); }
+}
+
+.prism-shards { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.prism-shard {
+  position: absolute; left: 50%; top: 50%; width: 18px; height: 54px; margin: -27px 0 0 -9px;
+  clip-path: polygon(50% 0%, 100% 75%, 50% 100%, 0% 75%);
+  background: linear-gradient(to bottom, #fff5cc, var(--prism-c1), transparent);
+  filter: drop-shadow(0 0 8px var(--prism-c1));
+  opacity: 0.85; transform-origin: center center; animation: shardPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes shardPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+/* Enlarged Crisp Center Gift Box + Click-to-Zoom Lightbox */
+.prism-core-box { position: relative; z-index: 4; width: 100%; max-width: 440px; transform: translateZ(56px); }
+
+.prism-core-frame {
+  position: relative; overflow: hidden; padding: 10px; border-radius: 20px; background: var(--washi-card);
+  border: 2.5px solid var(--gold-kumiko);
+  box-shadow: 0 0 36px rgba(255, 220, 128, 0.46), 0 20px 42px rgba(0, 0, 0, 0.48);
+  cursor: zoom-in;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.prism-core-frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 245, 200, 0.45) 50%, transparent 75%);
+  transform: translateX(-140%); transition: transform 0.7s ease;
+}
+
+.prism-core-box:hover .prism-core-frame { transform: scale(1.02); box-shadow: 0 0 48px rgba(255, 228, 145, 0.65), 0 24px 48px rgba(0, 0, 0, 0.54); }
+.prism-core-box:hover .prism-core-frame::after { transform: translateX(140%); }
+
+.prism-core-frame img {
+  display: block; width: 100%; height: 345px; object-fit: contain; background: var(--washi-warm);
+  border-radius: 13px; filter: none; cursor: zoom-in; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prism-core-box:hover .prism-core-frame img { transform: scale(1.06); }
+
+/* 4-Box Facet Switcher */
+.prism-facets-bar { position: relative; z-index: 6; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+.prism-facet-btn {
+  padding: 6px; border-radius: 12px; border: 1.5px solid rgba(255, 224, 145, 0.5);
+  background: rgba(255, 253, 247, 0.14); color: var(--gold-pale); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; overflow: hidden;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.prism-facet-btn img { width: 100%; height: 58px; object-fit: contain; background: var(--washi-warm); border-radius: 7px; filter: none; transition: transform 0.35s ease; }
+.prism-facet-btn:hover img { transform: scale(1.07); }
+.prism-facet-btn span { font-weight: 700; white-space: nowrap; }
+.prism-facet-btn.is-active { background: var(--crimson); color: var(--gold-pale); border-color: var(--gold-kumiko); transform: translateY(-3px); }
+
+/* Right Panel */
+.prism-panel { padding: 18px; border-radius: 20px; background: linear-gradient(155deg, var(--washi-card), var(--washi-warm)); border: 2px solid var(--gold-kumiko); display: flex; flex-direction: column; gap: 12px; }
+.prism-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.prism-detail-head strong { font-family: var(--font-display); color: var(--crimson-dark); }
+html.mode-obsidian .prism-detail-head strong { color: var(--gold-light); }
+.prism-item-title { font-family: var(--font-display); color: var(--text-ink); line-height: 1.25; }
+.prism-item-contents { color: var(--text-muted); }
+.prism-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.gift-pill-tag { font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--washi-card); color: var(--text-ink); border: 1px solid rgba(222, 155, 53, 0.6); }
+
+.gift-hanko-stamp { display: inline-flex; padding: 2px 8px; border: 1.5px solid var(--crimson-solid); border-radius: 5px; color: var(--crimson-solid); font-weight: 800; letter-spacing: 0.06em; transform: rotate(-6deg); background: rgba(184, 29, 51, 0.06); }
+.gift-box-list { display: flex; flex-direction: column; gap: 7px; }
+
+.gift-box-option {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%;
+  text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(222, 155, 53, 0.55);
+  background: var(--washi-card); color: var(--text-ink); cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.gift-box-option.is-selected { background: var(--crimson); color: var(--gold-pale); border-color: var(--crimson-solid); transform: translateX(4px); }
+.gift-box-option strong { font-family: var(--font-display); }
+.gift-box-option span { font-weight: 700; white-space: nowrap; }
+
+.gift-note-box { display: flex; flex-direction: column; gap: 4px; padding-top: 6px; border-top: 1px solid rgba(222, 155, 53, 0.45); }
+.gift-note-box label { font-weight: 700; color: var(--text-ink); }
+.gift-note-box input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--gold-kumiko); background: var(--washi-card); color: var(--text-ink); font-family: var(--font-sans); }
+.gift-add-btn { width: 100%; padding: 12px 16px; }
+
+/* Lightbox Zoom Modal */
+#image-lightbox-backdrop .lightbox-box { max-width: 720px; max-height: 90vh; display: flex; flex-direction: column; }
+#image-lightbox-backdrop .lightbox-head { background: var(--washi-card); color: var(--text-ink); }
+#image-lightbox-backdrop .lightbox-img-stage { height: auto; min-height: 280px; max-height: 62vh; padding: 16px; }
+#image-lightbox-backdrop .lightbox-zoom-img { max-height: 56vh; width: auto; max-width: 100%; object-fit: contain; }
+#image-lightbox-backdrop .lightbox-caption { overflow-y: auto; text-align: left; background: var(--washi-card); }
+
+/* Toast + Pulse */
+.gift-toast {
+  position: fixed; right: 22px; bottom: 22px; z-index: 9999; padding: 10px 16px; border-radius: 999px;
+  background: var(--crimson); color: var(--gold-pale); border: 1.5px solid var(--gold-kumiko);
+  font-weight: 700; box-shadow: 0 12px 26px rgba(25, 11, 16, 0.28);
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.gift-toast.is-visible { opacity: 1; transform: translateY(0); }
+@keyframes draftPulse { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.is-draft-pulse { animation: draftPulse 0.36s ease; }
+
+/* Standardized Bottom Shape Nav (Matches About_2) */
+.menu-flow-nav-wrap { position: relative; z-index: 3; display: flex; justify-content: flex-end; padding: 18px 0 6px; }
+.menu-bottom-right-nav { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.menu-flow-sep { color: var(--gold-kumiko); font-weight: 700; }
+
+.gifts-page .obsidian-gold-nav-btn.is-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cocoa-mid) 0%, var(--cocoa-dark) 100%);
+  border: 1.5px solid var(--gold-kumiko);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  animation: obsidianGoldPulse 3.6s ease-in-out infinite;
+  transition: transform 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.gifts-page .obsidian-gold-nav-btn.is-compact:hover {
+  transform: translate3d(0, -2px, 0);
+  background: var(--crimson);
+  color: var(--gold-pale);
+  border-color: var(--gold-light);
+}
+
+.gifts-page .obsidian-gold-arrow {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.22s ease;
+}
+
+.gifts-page .obsidian-gold-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.gifts-page .obsidian-gold-arrow.is-left { transform: rotate(180deg); }
+.gifts-page .obsidian-gold-nav-btn.is-compact:hover .obsidian-gold-arrow { transform: translate3d(3px, 0, 0); }
+.gifts-page .obsidian-gold-nav-btn.is-compact:hover .obsidian-gold-arrow.is-left { transform: rotate(180deg) translate3d(3px, 0, 0); }
+
+@media (max-width: 980px) { .prism-grid { grid-template-columns: 1fr; } .prism-facets-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .prism-core-frame img { height: 250px; } .menu-flow-nav-wrap { justify-content: center; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-facet, .prism-shard, .is-draft-pulse, .gifts-page .obsidian-gold-nav-btn.is-compact { animation: none !important; }
+  .prism-core-frame, .prism-core-frame img, .prism-facet-btn img { transition: none !important; }
+}

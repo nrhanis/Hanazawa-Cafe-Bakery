@@ -1,0 +1,299 @@
+/* ==========================================================================
+   HANAZAWA BAKERY & CAFETERIA — SEASONAL PAGE (css/seasonal.css)
+   Kisetsu Rotary Spin Wheel + Segment Effects + Multi-Mode Theme + Card Shimmer
+   ========================================================================== */
+
+.seasonal-hero-section {
+  position: relative;
+  padding: clamp(24px, 3vw, 36px) 0 clamp(20px, 2.4vw, 28px) 0;
+  border-bottom: 1px solid rgba(222, 155, 53, 0.32);
+  overflow: hidden;
+}
+
+.seasonal-hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+
+.seasonal-hero-note {
+  max-width: 740px;
+  margin-top: 10px;
+  padding: 9px 16px;
+  border-left: 3px solid var(--gold-kumiko);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(222, 155, 53, 0.14), rgba(255, 250, 240, 0.04));
+  font-family: var(--font-body);
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  line-height: 1.55;
+  color: var(--text-ink);
+}
+
+html.mode-obsidian .seasonal-hero-note { color: #f8e8c8; background: linear-gradient(90deg, rgba(244, 198, 104, 0.18), rgba(27, 15, 21, 0.25)); }
+
+.seasonal-stamp-badge {
+  position: absolute; top: 12px; right: 18px; z-index: 2; padding: 5px 12px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #6f1c24;
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.94), rgba(235, 200, 128, 0.58));
+  border: 1px solid rgba(222, 155, 53, 0.65); box-shadow: 0 6px 14px rgba(25, 11, 16, 0.08); pointer-events: none;
+}
+
+html.mode-obsidian .seasonal-stamp-badge { color: var(--gold-light); background: linear-gradient(135deg, rgba(45, 23, 35, 0.94), rgba(24, 12, 18, 0.92)); }
+html.mode-celadon .seasonal-stamp-badge { color: #1f4b38; background: linear-gradient(135deg, rgba(241, 249, 243, 0.95), rgba(182, 214, 192, 0.68)); border-color: rgba(88, 145, 112, 0.65); }
+
+.kisetsu-stage-section { position: relative; padding: clamp(24px, 2.8vw, 34px) 0 38px 0; overflow: visible; }
+.kisetsu-layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 32px; align-items: start; }
+.kisetsu-left-column { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Left: Rotary Compass Dial */
+.kisetsu-dial-panel {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px 18px;
+  border-radius: 22px; background: linear-gradient(160deg, var(--washi-card), var(--washi-warm));
+  border: 1.5px solid var(--gold-kumiko); box-shadow: 0 18px 40px rgba(25, 11, 16, 0.16); touch-action: pan-y;
+}
+
+html.mode-obsidian .kisetsu-dial-panel { background: linear-gradient(160deg, #281620, #160c11); }
+html.mode-celadon .kisetsu-dial-panel { background: linear-gradient(160deg, #f5fbf7, #e2f0e6); border-color: rgba(74, 134, 100, 0.68); }
+
+.kisetsu-calendar-strip { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid rgba(222, 155, 53, 0.35); }
+html.mode-celadon .kisetsu-calendar-strip { border-bottom-color: rgba(74, 134, 100, 0.4); }
+
+.kisetsu-month-pill { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; background: rgba(122, 32, 33, 0.12); color: #7A2021; border: 1px solid rgba(122, 32, 33, 0.28); }
+html.mode-obsidian .kisetsu-month-pill { background: rgba(222, 155, 53, 0.16); color: #f6d58e; border-color: rgba(222, 155, 53, 0.45); }
+html.mode-celadon .kisetsu-month-pill { background: rgba(47, 107, 76, 0.14); color: #215239; border-color: rgba(47, 107, 76, 0.38); }
+
+.kisetsu-sim-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.kisetsu-sim-wrap select { font-size: 11px; padding: 3px 7px; border-radius: 8px; border: 1px solid rgba(222, 155, 53, 0.55); background: #FDFBF7; color: #26141B; }
+html.mode-celadon .kisetsu-sim-wrap select { border-color: rgba(74, 134, 100, 0.6); background: #f4fbf6; color: #183829; }
+
+.kisetsu-pointer {
+  font-size: 22px; color: #7A2021; line-height: 1; margin-bottom: -10px; z-index: 6;
+  filter: drop-shadow(0 2px 6px rgba(222, 155, 53, 0.55)); transition: transform 0.35s ease;
+}
+html.mode-celadon .kisetsu-pointer { color: #2f6b4c; }
+.kisetsu-dial-panel.is-spinning .kisetsu-pointer { animation: pointerTick 0.22s ease-in-out infinite; }
+
+@keyframes pointerTick {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(5px) scale(1.18); }
+}
+
+.kisetsu-wheel-frame { position: relative; width: 288px; height: 288px; display: flex; align-items: center; justify-content: center; }
+
+.kisetsu-wheel-frame::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  border: 2px solid rgba(244, 198, 104, 0.25); opacity: 0; transition: opacity 0.25s ease;
+}
+.kisetsu-dial-panel.is-spinning .kisetsu-wheel-frame::after { opacity: 1; animation: wheelAuraPulse 0.9s ease-out infinite; }
+
+@keyframes wheelAuraPulse {
+  0% { transform: scale(0.98); box-shadow: 0 0 0 0 rgba(244, 198, 104, 0.55); }
+  100% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(244, 198, 104, 0); }
+}
+
+.kisetsu-wheel {
+  position: relative; width: 284px; height: 284px; border-radius: 50%; border: 3px solid var(--gold-kumiko);
+  background: radial-gradient(circle, rgba(222, 155, 53, 0.14) 0%, transparent 72%);
+  box-shadow: 0 18px 38px rgba(25, 11, 16, 0.24), 0 0 0 6px rgba(222, 155, 53, 0.14), inset 0 0 26px rgba(25, 11, 16, 0.2);
+  transform: rotate(var(--dial-angle, 0deg));
+  transition: transform 1.25s cubic-bezier(0.14, 0.92, 0.24, 1.04);
+  overflow: hidden; user-select: none;
+}
+
+html.mode-celadon .kisetsu-wheel { border-color: rgba(74, 134, 100, 0.78); box-shadow: 0 18px 38px rgba(23, 54, 39, 0.18), 0 0 0 6px rgba(101, 166, 128, 0.2), inset 0 0 24px rgba(23, 54, 39, 0.14); }
+
+.kisetsu-wheel::before {
+  content: ""; position: absolute; inset: 6px; border-radius: 50%;
+  border: 1px dashed rgba(255, 224, 150, 0.65); pointer-events: none; z-index: 2;
+  animation: kisetsuHaloSpin 22s linear infinite;
+}
+.kisetsu-dial-panel.is-spinning .kisetsu-wheel::before { animation-duration: 2.2s; border-color: rgba(255, 240, 195, 0.95); }
+
+@keyframes kisetsuHaloSpin { to { transform: rotate(360deg); } }
+
+/* Season Boxes / Segments with Glint & Hover Effects */
+.kisetsu-seg {
+  position: absolute; width: 50%; height: 50%; border: 1px solid rgba(222, 155, 53, 0.45);
+  background: linear-gradient(155deg, #FDFBF7, #F3E9D8); color: #26141B;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; font-weight: 700; overflow: hidden;
+  transition: background 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, transform 0.22s ease;
+}
+
+.kisetsu-seg::after {
+  content: ""; position: absolute; inset: -120% -35%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 244, 204, 0.55) 50%, transparent 58%);
+  transform: translateX(-140%) rotate(18deg); transition: transform 0.65s ease; pointer-events: none;
+}
+.kisetsu-seg:hover::after { transform: translateX(140%) rotate(18deg); }
+
+html.mode-celadon .kisetsu-seg { background: linear-gradient(155deg, #f6fcf8, #dceee2); color: #183829; border-color: rgba(74, 134, 100, 0.42); }
+.kisetsu-seg span { font-size: 13px; position: relative; z-index: 1; }
+.kisetsu-seg small { font-size: 10px; opacity: 0.78; position: relative; z-index: 1; }
+
+.seg-christmas { top: 0; left: 0; border-top-left-radius: 100%; }
+.seg-love      { top: 0; right: 0; border-top-right-radius: 100%; }
+.seg-festive   { bottom: 0; right: 0; border-bottom-right-radius: 100%; }
+.seg-halloween { bottom: 0; left: 0; border-bottom-left-radius: 100%; }
+
+.kisetsu-seg:hover:not(.is-active) { background: linear-gradient(155deg, #FFF7E6, #EAD6B5); box-shadow: inset 0 0 18px rgba(222, 155, 53, 0.35); }
+.kisetsu-seg.is-active { background: linear-gradient(145deg, #9A2628, #591315); color: #FDFBF7; box-shadow: inset 0 0 24px rgba(255, 224, 150, 0.45), 0 0 16px rgba(154, 38, 40, 0.35); }
+html.mode-celadon .kisetsu-seg.is-active { background: linear-gradient(145deg, #3c7d5b, #204b35); color: #f4fbf7; }
+
+/* Center Spin Hub Button */
+.kisetsu-hub {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 102px; height: 102px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #4d2834, var(--cocoa-deep));
+  color: var(--gold-light); border: 2.5px solid var(--gold-kumiko);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 0 5px rgba(222, 155, 53, 0.28);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; z-index: 5; cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.kisetsu-hub:hover:not(:disabled) { transform: translate(-50%, -50%) scale(1.06); border-color: #ffe6a3; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48), 0 0 0 7px rgba(244, 198, 104, 0.42); }
+.kisetsu-hub:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.96); }
+.kisetsu-dial-panel.is-spinning .kisetsu-hub { box-shadow: 0 12px 32px rgba(222, 155, 53, 0.58), 0 0 0 8px rgba(255, 224, 150, 0.55); }
+
+html.mode-celadon .kisetsu-hub { background: radial-gradient(circle at 30% 25%, #2d6347, #163324); color: #e4f5ea; border-color: #9fd0b2; }
+.kisetsu-hub strong { font-family: var(--font-display); font-size: 13px; line-height: 1.08; }
+.kisetsu-spin-cue {
+  margin-top: 3px; padding: 1px 8px; border-radius: 999px; font-size: 9px; font-weight: 800;
+  letter-spacing: 0.14em; color: #26141B; background: linear-gradient(135deg, #ffe7a8, #de9b35);
+}
+.kisetsu-hub span:last-child { font-size: 10px; opacity: 0.86; margin-top: 2px; }
+
+/* Quick Pills with Glint & Glow */
+.kisetsu-quick-pills { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.kisetsu-quick-pills .bakery-pill-btn {
+  position: relative; overflow: hidden; font-size: 12px; padding: 7px 10px; border-radius: 999px;
+  border: 1.5px solid var(--gold-kumiko); background: linear-gradient(135deg, var(--washi-card), var(--washi-warm));
+  color: var(--text-ink); font-weight: 700; white-space: nowrap; text-align: center; cursor: pointer;
+  transition: transform 0.22s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kisetsu-quick-pills .bakery-pill-btn::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 245, 206, 0.55) 50%, transparent 70%);
+  transform: translateX(-130%); transition: transform 0.55s ease; pointer-events: none;
+}
+.kisetsu-quick-pills .bakery-pill-btn:hover::after { transform: translateX(130%); }
+html.mode-celadon .kisetsu-quick-pills .bakery-pill-btn { border-color: rgba(74, 134, 100, 0.65); background: linear-gradient(135deg, #f3faf5, #dcebe1); color: #1a3b2c; }
+.kisetsu-quick-pills .bakery-pill-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(222, 155, 53, 0.22); }
+.kisetsu-quick-pills .bakery-pill-btn.is-active { background: linear-gradient(135deg, #8e2426, #5d1517); color: #FDFBF7; box-shadow: 0 6px 16px rgba(122, 32, 33, 0.34), 0 0 0 2px rgba(244, 198, 104, 0.32); }
+html.mode-celadon .kisetsu-quick-pills .bakery-pill-btn.is-active { background: linear-gradient(135deg, #3c7d5b, #204b35); color: #f4fbf7; }
+.kisetsu-dial-hint { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+/* Below-Wheel Guide Panel */
+.kisetsu-below-panel { padding: 16px 18px; border-radius: 20px; background: linear-gradient(160deg, var(--washi-card), var(--washi-warm)); border: 1.5px solid var(--gold-kumiko); box-shadow: 0 12px 26px rgba(25, 11, 16, 0.12); }
+html.mode-obsidian .kisetsu-below-panel { background: linear-gradient(160deg, #281620, #160c11); }
+html.mode-celadon .kisetsu-below-panel { background: linear-gradient(160deg, #f5fbf7, #e2f0e6); border-color: rgba(74, 134, 100, 0.65); }
+
+.kisetsu-below-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kisetsu-below-head h3 { font-family: var(--font-display); font-size: 20px; color: var(--text-ink); line-height: 1.15; }
+.kisetsu-below-head small { font-size: 11.5px; color: var(--text-muted); }
+
+.kisetsu-calendar-matrix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+
+.k-month-chip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid rgba(222, 155, 53, 0.52); background: rgba(255, 255, 255, 0.55); color: var(--text-ink); cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+html.mode-obsidian .k-month-chip { background: rgba(255, 255, 255, 0.05); }
+html.mode-celadon .k-month-chip { border-color: rgba(74, 134, 100, 0.5); }
+.k-month-chip:hover { transform: translateY(-2px); border-color: var(--gold-kumiko); box-shadow: 0 6px 12px rgba(222, 155, 53, 0.16); }
+.k-month-chip strong { font-size: 10.5px; letter-spacing: 0.06em; color: var(--crimson-solid); }
+html.mode-obsidian .k-month-chip strong { color: var(--gold-light); }
+.k-month-chip span { font-size: 12px; font-weight: 700; }
+.k-month-chip.is-active { background: var(--crimson); color: #fff; border-color: var(--gold-light); box-shadow: 0 6px 14px rgba(122, 32, 33, 0.25); }
+.k-month-chip.is-active strong { color: var(--gold-light); }
+
+.kisetsu-guide-list { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--text-muted); padding-left: 16px; list-style: disc; margin-bottom: 12px; }
+.kisetsu-below-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(222, 155, 53, 0.35); }
+
+/* Right: 2x2 Floating Cards */
+.kisetsu-cards-panel { padding: 20px; border-radius: 22px; background: linear-gradient(155deg, rgba(255, 252, 245, 0.72), rgba(244, 234, 216, 0.58)); border: 1.5px solid rgba(222, 155, 53, 0.45); box-shadow: 0 14px 32px rgba(25, 11, 16, 0.08); }
+html.mode-obsidian .kisetsu-cards-panel { background: linear-gradient(155deg, rgba(37, 20, 29, 0.9), rgba(24, 12, 18, 0.92)); }
+html.mode-celadon .kisetsu-cards-panel { background: linear-gradient(155deg, rgba(245, 251, 247, 0.9), rgba(226, 240, 230, 0.85)); border-color: rgba(74, 134, 100, 0.55); }
+
+.kisetsu-season-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1.5px solid rgba(222, 155, 53, 0.48); }
+html.mode-celadon .kisetsu-season-head { border-bottom-color: rgba(74, 134, 100, 0.52); }
+.kisetsu-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kisetsu-season-title { font-family: var(--font-display); font-size: clamp(24px, 2.3vw, 30px); font-weight: 700; color: var(--text-ink); margin: 0; }
+.kisetsu-season-state { padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.kisetsu-season-state.is-in-season { background: #1f5c3d; color: #f4fbf7; }
+.kisetsu-season-state.is-vault { background: rgba(38, 20, 27, 0.86); color: #f6d58e; border: 1px solid rgba(222, 155, 53, 0.55); }
+.kisetsu-season-caption { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+.kisetsu-head-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kisetsu-filter-group { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(222, 155, 53, 0.14); border: 1px solid rgba(222, 155, 53, 0.45); }
+html.mode-celadon .kisetsu-filter-group { background: rgba(74, 134, 100, 0.14); border-color: rgba(74, 134, 100, 0.5); }
+.kisetsu-filter-btn { border: 0; background: transparent; color: var(--text-ink); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.kisetsu-filter-btn.is-active { background: #7A2021; color: #FDFBF7; }
+html.mode-celadon .kisetsu-filter-btn.is-active { background: #2f6b4c; color: #f4fbf7; }
+.kisetsu-count-badge { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(222, 155, 53, 0.18); border: 1px solid var(--gold-kumiko); }
+html.mode-celadon .kisetsu-count-badge { background: rgba(74, 134, 100, 0.18); border-color: rgba(74, 134, 100, 0.65); }
+
+.kisetsu-grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; perspective: 900px; }
+
+.kisetsu-card {
+  position: relative; border-radius: 18px; overflow: hidden; background: #FDFBF7; color: #26141B;
+  border: 1.5px solid rgba(222, 155, 53, 0.55); box-shadow: 0 12px 28px rgba(25, 11, 16, 0.12);
+  cursor: pointer; opacity: 0; transform: translateX(28px) translateY(12px); transform-style: preserve-3d; will-change: transform, opacity;
+  transition: opacity 0.35s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+html.mode-obsidian .kisetsu-card { background: #24131c; color: var(--gold-pale); }
+html.mode-celadon .kisetsu-card { background: #f8fcf9; color: #183829; border-color: rgba(74, 134, 100, 0.55); }
+.kisetsu-card.is-in { opacity: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.kisetsu-card.is-in:hover { box-shadow: 0 20px 40px rgba(25, 11, 16, 0.2); border-color: var(--gold-kumiko); }
+.kisetsu-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 232, 170, 0.38), transparent 55%); opacity: 0; transition: opacity 0.25s ease; }
+.kisetsu-card:hover::after { opacity: 1; }
+
+.kisetsu-media { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(145deg, #F4EFE6, #E7DEC9); overflow: hidden; }
+html.mode-obsidian .kisetsu-media { background: linear-gradient(145deg, #2d1823, #1a0d14); }
+html.mode-celadon .kisetsu-media { background: linear-gradient(145deg, #e6f2ea, #d3e7da); }
+.kisetsu-media img { width: 100%; height: 100%; object-fit: cover; filter: none; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.kisetsu-card:hover .kisetsu-media img { transform: scale(1.04); }
+
+.kisetsu-card-badge { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; z-index: 2; }
+.kisetsu-card-badge.is-in-season { background: #1f5c3d; color: #f4fbf7; }
+.kisetsu-card-badge.is-vault { background: rgba(38, 20, 27, 0.88); color: #f6d58e; border: 1px solid rgba(222, 155, 53, 0.65); }
+
+.kisetsu-body { padding: 14px 16px 16px; }
+.kisetsu-body h3 { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 1.2; }
+.kisetsu-body p { margin: 6px 0 10px; font-size: 13px; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kisetsu-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #7A2021; }
+html.mode-obsidian .kisetsu-price { color: var(--gold-light); }
+html.mode-celadon .kisetsu-price { color: #275e42; }
+
+/* Pairing Strip */
+.kisetsu-pairing-strip { margin-top: 22px; padding: 14px 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; background: linear-gradient(135deg, var(--washi-card), var(--washi-warm)); border: 1.5px solid rgba(222, 155, 53, 0.55); }
+html.mode-obsidian .kisetsu-pairing-strip { background: linear-gradient(135deg, #281620, #180c12); }
+html.mode-celadon .kisetsu-pairing-strip { background: linear-gradient(135deg, #f5fbf7, #e2f0e6); border-color: rgba(74, 134, 100, 0.58); }
+.pairing-copy strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--text-ink); margin-top: 2px; }
+.pairing-copy p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.pairing-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Standardized Bottom Shape Navigation */
+.menu-flow-nav-wrap { display: flex; justify-content: flex-end; padding-top: 20px; }
+.menu-bottom-right-nav { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.menu-flow-sep { color: var(--gold-kumiko); font-weight: 700; }
+
+.washi-modal-price { font-size: 15px; font-weight: 700; color: #7A2021; white-space: nowrap; }
+.washi-modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.qty-stepper { display: inline-flex; align-items: center; border: 1px solid rgba(222, 155, 53, 0.65); border-radius: 999px; overflow: hidden; background: #FDFBF7; height: 38px; }
+.qty-stepper button { width: 34px; height: 100%; border: 0; background: rgba(222, 155, 53, 0.14); color: #26141B; font-size: 15px; font-weight: 700; cursor: pointer; }
+.qty-stepper button:hover { background: rgba(222, 155, 53, 0.28); }
+.qty-stepper span { min-width: 32px; text-align: center; font-size: 13px; font-weight: 700; color: #26141B; }
+
+.washi-vault-notice { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 13px; background: rgba(38, 20, 27, 0.08); border: 1px solid rgba(122, 32, 33, 0.25); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.washi-vault-wa { font-weight: 700; color: #7A2021; text-decoration: underline; }
+.draft-item-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.draft-item-remove { border: 1px solid rgba(122, 32, 33, 0.35); background: transparent; color: #7A2021; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 1024px) { .kisetsu-layout { grid-template-columns: 1fr; } .kisetsu-left-column { position: static; } }
+@media (max-width: 640px) { .kisetsu-grid-2x2 { grid-template-columns: 1fr; } .seasonal-stamp-badge { display: none; } .menu-flow-nav-wrap { justify-content: center; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kisetsu-wheel::before, .kisetsu-wheel-frame::after, .kisetsu-pointer { animation: none !important; }
+  .kisetsu-wheel, .kisetsu-hub, .kisetsu-card, .kisetsu-media img { transition: none !important; }
+}

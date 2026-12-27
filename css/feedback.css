@@ -1,0 +1,334 @@
+/* ==========================================================================
+   HANAZAWA BAKERY & CAFETERIA - VISITOR FEEDBACK (css/feedback.css)
+   Split-Screen Washi Form + Gold Frame + Standardized Homepage Rhythm
+   ========================================================================== */
+
+.feedback-stage-section {
+  position: relative;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(34px, 4.5vw, 54px) 0;
+  overflow: hidden;
+}
+
+.feedback-stage-section .container {
+  position: relative;
+  z-index: 3;
+}
+
+.feedback-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.feedback-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 0;
+}
+
+.feedback-lead-copy {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.65;
+  color: var(--text-ink);
+  margin: 0;
+}
+
+html.mode-obsidian .feedback-lead-copy {
+  color: #f8e8c8;
+}
+
+.feedback-line-card {
+  margin-top: 4px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1.5px solid var(--gold-kumiko);
+  background: linear-gradient(155deg, var(--washi-card), var(--washi-warm));
+  box-shadow: 0 12px 26px rgba(20, 8, 12, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.mode-obsidian .feedback-line-card {
+  background: linear-gradient(155deg, #2b1822, #170d12);
+}
+
+.feedback-line-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.feedback-wa-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1.5px solid var(--gold-kumiko);
+  flex-shrink: 0;
+}
+
+.feedback-line-number {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--crimson-solid);
+  line-height: 1.1;
+}
+
+html.mode-obsidian .feedback-line-number {
+  color: var(--gold-light);
+}
+
+.feedback-line-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.feedback-line-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.feedback-line-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* GOLD-FRAMED WASHI FORM CARD */
+.feedback-form-card {
+  border-radius: 20px;
+  border: 2px solid var(--gold-kumiko);
+  background: linear-gradient(160deg, var(--washi-card), var(--washi-warm));
+  box-shadow: 0 18px 38px rgba(20, 8, 12, 0.18);
+  padding: clamp(18px, 2.5vw, 28px);
+}
+
+html.mode-obsidian .feedback-form-card {
+  background: linear-gradient(160deg, #2b1822, #170d12);
+}
+
+.feedback-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fb-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fb-field label,
+.fb-label-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-ink);
+}
+
+html.mode-obsidian .fb-field label,
+html.mode-obsidian .fb-label-text {
+  color: var(--gold-pale);
+}
+
+.fb-field input[type="text"],
+.fb-field input[type="tel"],
+.fb-field input[type="date"],
+.fb-field input[type="file"],
+.fb-field select,
+.fb-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(222, 155, 53, 0.78);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--text-ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+html.mode-obsidian .fb-field input,
+html.mode-obsidian .fb-field select,
+html.mode-obsidian .fb-field textarea {
+  background: #22121b;
+  color: var(--gold-pale);
+}
+
+.fb-field input:focus,
+.fb-field select:focus,
+.fb-field textarea:focus {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 3px rgba(222, 155, 53, 0.22);
+}
+
+.fb-warn-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--crimson-solid);
+}
+
+html.mode-obsidian .fb-warn-note {
+  color: #ffd37a;
+}
+
+/* INTERACTIVE STAR PICKER */
+.star-rating-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(222, 155, 53, 0.65);
+  background: rgba(255, 252, 245, 0.78);
+}
+
+html.mode-obsidian .star-rating-picker {
+  background: #22121b;
+}
+
+.star-pick-btn {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: rgba(180, 150, 90, 0.42);
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.star-pick-btn:hover,
+.star-pick-btn.is-selected {
+  color: var(--gold-kumiko);
+  transform: scale(1.12);
+}
+
+.fb-rating-hint {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--crimson-solid);
+}
+
+html.mode-obsidian .fb-rating-hint {
+  color: var(--gold-light);
+}
+
+.fb-photo-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.fb-photo-preview-wrap img {
+  width: 76px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold-kumiko);
+}
+
+.fb-error-msg {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(188, 29, 51, 0.14);
+  border: 1px solid var(--crimson);
+  color: var(--crimson-solid);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html.mode-obsidian .fb-error-msg {
+  color: #ffd37a;
+}
+
+.fb-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.fb-submit-btn {
+  min-width: 190px;
+  justify-content: center;
+}
+
+/* APPRECIATION SLIP */
+.fb-receipt-slip {
+  text-align: center;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fb-receipt-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-kumiko);
+  background: var(--crimson);
+  color: var(--gold-pale);
+  font-family: var(--font-serif-jp);
+  font-size: 22px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.fb-receipt-details {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(222, 155, 53, 0.65);
+  background: rgba(255, 253, 248, 0.8);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+html.mode-obsidian .fb-receipt-details {
+  background: #22121b;
+  color: var(--gold-pale);
+}
+
+.fb-receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 960px) {
+  .feedback-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .fb-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
