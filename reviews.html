@@ -1,0 +1,580 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" id="html-root" class="mode-imperial">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Customer Reviews &mdash; Hanazawa Bakery &amp; Cafeteria</title>
+  <meta name="description" content="Kinetic 3D Cinema, auto-scrolling guest marquee, and 3D Flip-Deck reviews for Hanazawa Bakery &amp; Cafeteria." />
+  <meta name="keywords" content="Hanazawa reviews, Sungai Petani cafe reviews, mukbang, sourdough, matcha" />
+  <meta name="author" content="IML254 Group Project" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#BC1D33" />
+  <link rel="canonical" href="reviews.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&amp;family=Cormorant+Garamond:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <link rel="stylesheet" type="text/css" href="css/menu.css" />
+  <link rel="stylesheet" type="text/css" href="css/reviews.css" />
+</head>
+<body id="top" class="imperial-silk-bg page-reviews">
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+  <audio id="bg-audio" loop="loop" preload="none">
+    <source src="audio/bgsound.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="reading-progress-bar" class="reading-progress"></div>
+
+  <!-- EXECUTIVE UTILITY BAR -->
+  <div class="dev-utility-bar">
+    <div class="container dev-utility-inner">
+      <span class="dev-utility-note" data-i18n="utility_note">&#10047; <strong>IML254</strong> Academic Showcase &bull; Hanazawa Bakery &amp; Cafeteria (Sungai Petani)</span>
+      <div class="dev-controls">
+        <div class="ambience-switch-group lang-switch-group" role="group" data-i18n-aria="lang_switcher_aria" aria-label="Language Switcher">
+          <button type="button" class="ambience-btn active" data-lang="en" onclick="switchLanguage('en', this)">EN</button>
+          <button type="button" class="ambience-btn" data-lang="ms" onclick="switchLanguage('ms', this)">BM</button>
+          <button type="button" class="ambience-btn" data-lang="zh" onclick="switchLanguage('zh', this)">&#20013;&#25991;</button>
+        </div>
+
+        <div class="ambience-switch-group theme-switch-group" role="group" data-i18n-aria="theme_switcher_aria" aria-label="Visual Mode Switcher">
+          <button type="button" class="ambience-btn active" data-mode="imperial" data-i18n="theme_imperial" onclick="switchExclusiveMode('imperial', this)">Imperial Silk</button>
+          <button type="button" class="ambience-btn" data-mode="obsidian" data-i18n="theme_obsidian" onclick="switchExclusiveMode('obsidian', this)">Obsidian Gold</button>
+          <button type="button" class="ambience-btn" data-mode="celadon" data-i18n="theme_celadon" onclick="switchExclusiveMode('celadon', this)">Matcha Celadon</button>
+        </div>
+
+        <button type="button" id="top-audio-btn" class="util-pill audio-util-pill" onclick="toggleCreamyBgAudio()" data-i18n-title="audio_title" title="Toggle Ambient Cafe Music">
+          <span class="audio-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="audio-btn-text" data-i18n="ambience_off">Ambience: Off</span>
+        </button>
+
+        <button type="button" id="ml-wifi-indicator" class="util-pill ml-wifi-pill" onclick="detectNetworkSignal()" data-i18n-title="wifi_title" title="Live Connection Signal (Click to refresh)">
+          <span class="ml-wifi-bars" aria-hidden="true">
+            <i class="wb-1"></i><i class="wb-2"></i><i class="wb-3"></i><i class="wb-4"></i>
+          </span>
+          <span id="ml-wifi-text">-- ms</span>
+        </button>
+
+        <button type="button" class="util-pill" onclick="openCmdPalette()" data-i18n-title="search_title" title="Search Site Pages">
+          <span data-i18n="search_label">Search</span> <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANSION SHELL -->
+  <div class="taisho-mansion-shell">
+
+    <!-- BRAND HEADER (MATCHING MENU) -->
+    <header id="site-header" class="top-brand-header tatami-border-bottom">
+      <div class="header-top-eaves-line"></div>
+      <img src="images/pagoda-sakura.png" alt="" class="header-building-bg header-building-left" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+      <img src="images/pagoda-sakura.png" alt="" class="header-building-bg header-building-right" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+      <div class="header-seigaiha-bg" aria-hidden="true">
+        <img src="images/seigaiha-pattern.png" alt="" class="seigaiha-wave wave-left" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/seigaiha-pattern.png" alt="" class="seigaiha-wave wave-right" decoding="async" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="sakura-decor sakura-corner-left" aria-hidden="true">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="metadata">
+          <source src="media/sakura-left.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="sakura-decor sakura-corner-right" aria-hidden="true">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="metadata">
+          <source src="media/sakura-right.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <span class="sakura-petal sp-1" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-2" aria-hidden="true">&#10048;</span>
+      <span class="sakura-petal sp-3" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-7" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-8" aria-hidden="true">&#10048;</span>
+      <span class="sakura-petal sp-9" aria-hidden="true">&#10047;</span>
+
+      <div class="logo-center-wrap">
+        <div class="header-wing header-wing-left">
+          <div class="header-wing-stack align-right">
+            <span class="header-side-crest fx-text-glow" data-i18n="header_crest_left">&#10048; EST. 2020 &bull; KEDAH</span>
+            <span class="header-sub-tag" data-i18n="header_sub_left">&#25163;&#24037;&#28792;&#29044; &bull; ARTISAN BAKERY</span>
+          </div>
+        </div>
+
+        <div class="header-center-stage">
+          <a href="index.html" data-i18n-title="home_link_title" title="Hanazawa Bakery &amp; Cafeteria Home" class="logo-clean-link">
+            <div class="logo-medallion">
+              <img src="images/logo.png" alt="Hanazawa Bakery and Cafeteria logo in Sungai Petani" class="main-brand-logo" decoding="async" onerror="this.style.display='none'" />
+            </div>
+          </a>
+        </div>
+
+        <div class="header-wing header-wing-right">
+          <div class="header-wing-stack">
+            <span class="header-side-crest fx-text-glow" data-i18n="header_crest_right">9:00 AM &ndash; 7:00 PM &#10048;</span>
+            <span class="header-sub-tag" data-i18n="header_sub_right">DAILY FRESH &bull; &#29616;&#28792;&#26032;&#40092;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="announcement-ribbon">
+        <div class="container ribbon-live-wrap">
+          <div class="ribbon-left-live">
+            <span id="live-status-badge" class="status-pill status-open">
+              <span class="status-dot"></span> <span data-i18n="status_checking">CHECKING HOURS...</span>
+            </span>
+            <span class="ribbon-sep">|</span>
+            <span id="live-datetime" class="live-clock-text" data-i18n="loading_time">Loading time...</span>
+          </div>
+          <div class="ticker-viewport">
+            <div class="ticker-track" data-i18n="ticker_text">
+              &#10047; Artisan Breads, Pastries &amp; Brunch Daily in Sungai Petani &nbsp;&bull;&nbsp; Matcha, Hojicha, Coffee &amp; Seasonal Specials &nbsp;&bull;&nbsp; Contact &amp; Pre-Order via WhatsApp (010-938 2291) &nbsp;&bull;&nbsp; Closed Every Thursday &nbsp;&bull;&nbsp;
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVBAR (MATCHING MENU) -->
+    <nav id="navbar" class="main-navbar tatami-border-bottom" data-i18n-aria="main_nav_aria" aria-label="Main Navigation">
+      <div class="container nav-grid-symmetric">
+        <div class="nav-side-left">
+          <span class="chochin-lantern" aria-hidden="true">&#33457;</span>
+          <ul class="nav-list">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li class="dropdown">
+              <a href="about.html" data-i18n="nav_about">About &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="about.html" data-i18n="nav_story">Our Story</a></li>
+                <li><a href="space.html" data-i18n="nav_space">Our Cafe</a></li>
+                <li><a href="brand.html" data-i18n="nav_concept">Concept</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="menu.html" data-i18n="nav_menu">Menu &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="menu.html" data-i18n="nav_food_drinks">Food &amp; Drinks</a></li>
+                <li><a href="bakery.html" data-i18n="nav_bakery">Bakery &amp; Pastries</a></li>
+                <li><a href="seasonal.html" data-i18n="nav_seasonal">Seasonal</a></li>
+                <li><a href="gifts.html" data-i18n="nav_gifts">Gift Boxes</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-center-noren">
+          <a href="index.html" class="noren-assembly" data-i18n-title="noren_title" title="Hanazawa Noren &mdash; Home">
+            <div class="noren-bamboo-rod">
+              <span class="rod-cap rod-cap-left"></span>
+              <span class="rod-cord-knot knot-left"></span>
+              <span class="rod-cord-knot knot-right"></span>
+              <span class="rod-cap rod-cap-right"></span>
+            </div>
+            <div class="noren-curtain">
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10047;</span><span class="noren-kanji">&#33457;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10048;</span><span class="noren-kanji">&#27810;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10048;</span><span class="noren-kanji">&#33590;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10047;</span><span class="noren-kanji">&#25151;</span><span class="noren-hem"></span></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="nav-side-right">
+          <ul class="nav-list">
+            <li class="dropdown">
+              <a href="order.html" data-i18n="nav_order_visit">Order &amp; Visit &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="order.html" data-i18n="nav_how_order">How to Order</a></li>
+                <li><a href="order.html#order-estimate" data-i18n="nav_estimate">Order Estimate</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="reviews.html" class="active-nav" data-i18n="nav_community">Community &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                <li><a href="reviews.html" class="active-nav" data-i18n="nav_reviews">Reviews</a></li>
+                <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+              </ul>
+            </li>
+            <li><a href="sitemap.html" data-i18n="nav_sitemap">Sitemap</a></li>
+            <li>
+              <a href="#draft-order-drawer" class="nav-basket-link" onclick="openDraftDrawer(event)" data-i18n-title="basket_title" title="Draft Order List for Counter Budget">
+                <span class="basket-icon" aria-hidden="true">&#128722;</span>
+                <span class="basket-label"><span data-i18n="nav_basket">Draft</span> (<span id="nav-draft-count">0</span>)</span>
+              </a>
+            </li>
+            <li><a href="group.html" class="btn-group-nav" data-i18n="nav_group">Group</a></li>
+          </ul>
+          <span class="chochin-lantern" aria-hidden="true">&#33590;</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="washi-pattern-canvas">
+
+      <!-- HERO + SYMBOL-FREE AESTHETIC CAPTION -->
+      <section class="menu-hero-section kintsugi-section-frame komorebi-sunlight">
+        <span class="kintsugi-corner kc-tl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-tr" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-bl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-br" aria-hidden="true"></span>
+
+        <img src="images/burung-crane.png" alt="" class="jp-motif motif-hero-crane" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/awan-merah.png" alt="" class="jp-motif menu-motif-cloud" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/kipas-jepun.png" alt="" class="jp-motif menu-motif-fan" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+        <div class="container menu-hero-inner">
+          <div class="menu-hero-top">
+            <div>
+              <span class="chapter-scroll-tag fx-kicker-track" data-i18n="rev_tag">Community Voices and Visit Vlogs</span>
+              <h1 class="section-heading-serif animated-font-heading fx-heading-lift">
+                <span data-i18n="rev_h1_pre">Customer</span> <span class="heading-accent" data-i18n="rev_h1_em">Reviews</span>
+                <span class="jp-heading-sub fx-jp-float">&#23458;&#20154;&#35413;&#35469;</span>
+              </h1>
+            </div>
+
+            <a href="feedback.html" class="btn-sakura-gold kintsugi-btn shimmer-btn draft-open-cta">
+              <span data-i18n="write_review_cta">Write a Review</span>
+            </a>
+          </div>
+
+          <!-- CLEAN SYMBOL-FREE CAPTION BELOW HEADER -->
+          <div class="reviews-aesthetic-caption">
+            <span class="reviews-caption-seal" aria-hidden="true">&#35413;</span>
+            <p class="editorial-body-copy" data-i18n="rev_caption">
+              Golden-crust mornings, freshly whisked matcha echoes, and living three-dimensional guest cards crafted for unhurried table talk.
+            </p>
+          </div>
+
+          <!-- METRIC STRIP -->
+          <div class="reviews-metrics-strip">
+            <div class="metric-pill-card">
+              <strong class="metric-pulse">4.8 / 5.0</strong>
+              <span data-i18n="m_rating">Average Guest Score</span>
+            </div>
+            <div class="metric-pill-card">
+              <strong id="metric-review-count">9+</strong>
+              <span data-i18n="m_notes">Verified Notes</span>
+            </div>
+            <div class="metric-pill-card">
+              <strong data-i18n="m_top_val">Sourdough and Yuri</strong>
+              <span data-i18n="m_top_lbl">Most Mentioned</span>
+            </div>
+            <div class="metric-pill-card">
+              <strong data-i18n="m_mood_val">Quiet Afternoon</strong>
+              <span data-i18n="m_mood_lbl">Peak Table Mood</span>
+            </div>
+          </div>
+
+          <div class="menu-controls-row">
+            <div class="menu-cat-tabs" role="group" data-i18n-aria="rev_filter_aria" aria-label="Filter Reviews">
+              <button type="button" class="menu-cat-btn is-active" aria-pressed="true" data-rev-cat="all" data-i18n="rev_cat_all" onclick="setReviewCategory('all', this)">All</button>
+              <button type="button" class="menu-cat-btn" aria-pressed="false" data-rev-cat="bakery" data-i18n="rev_cat_bakery" onclick="setReviewCategory('bakery', this)">Bakery</button>
+              <button type="button" class="menu-cat-btn" aria-pressed="false" data-rev-cat="drinks" data-i18n="rev_cat_drinks" onclick="setReviewCategory('drinks', this)">Drinks</button>
+              <button type="button" class="menu-cat-btn" aria-pressed="false" data-rev-cat="ambience" data-i18n="rev_cat_ambience" onclick="setReviewCategory('ambience', this)">Ambience</button>
+            </div>
+
+            <div class="menu-search-wrap">
+              <input type="text" id="review-search-input" placeholder="Search sourdough, matcha..." data-i18n-placeholder="rev_search_ph" oninput="renderFlipDeck()" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIZUHIKI DIVIDER -->
+      <div class="mizuhiki-divider divider-with-lanterns">
+        <div class="hanging-lantern-port port-left" aria-hidden="true">
+          <span class="lantern-cord"></span>
+          <span class="hanging-chochin">&#33457;</span>
+        </div>
+        <img src="images/awan-merah.png" alt="" class="mizuhiki-cloud-icon" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <span class="mizuhiki-line"></span>
+        <span class="mizuhiki-knot fx-text-glow" data-i18n="div_console">3D Cinema and Flip-Deck Console</span>
+        <span class="mizuhiki-line"></span>
+        <img src="images/kipas-jepun.png" alt="" class="mizuhiki-fan-icon mirror-x" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <div class="hanging-lantern-port port-right" aria-hidden="true">
+          <span class="lantern-cord"></span>
+          <span class="hanging-chochin">&#33590;</span>
+        </div>
+      </div>
+
+      <!-- 1-ROW SPLIT CONSOLE + CONTINUOUS 3D MARQUEE + SPARK LAYER -->
+      <section class="menu-catalog-section kintsugi-section-frame reveal-on-scroll" id="kinetic-stage-root">
+        <span class="kintsugi-corner kc-tl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-tr" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-bl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-br" aria-hidden="true"></span>
+
+        <!-- ALWAYS-RISING GOLD SPARKS -->
+        <div class="kinetic-sparks-layer" aria-hidden="true">
+          <i class="ksp k1"></i><i class="ksp k2"></i><i class="ksp k3"></i>
+          <i class="ksp k4"></i><i class="ksp k5"></i><i class="ksp k6"></i>
+          <i class="ksp k7"></i><i class="ksp k8"></i>
+        </div>
+
+        <div class="container">
+          <div class="console-split-stage" id="console-tilt-stage">
+
+            <!-- LEFT: 3D SINGLE-REEL PORTRAIT CINEMA -->
+            <section class="cinema-panel" aria-label="Tasting Video">
+              <div class="panel-head-row">
+                <h2 class="panel-title" data-i18n="cinema_h2">Mukbang Cinema</h2>
+                <span class="panel-sub-pill" id="active-reel-label">Reel 01</span>
+              </div>
+
+              <div class="dual-reel-stage is-single-reel">
+                <div class="reel-3d-frame is-active" id="reel-card-0" onclick="focusReel(0)">
+                  <div class="reel-top-bar">
+                    <span class="reel-badge">01</span>
+                    <span class="reel-title-mini" data-i18n="reel1_title">Sourdough Crunch</span>
+                  </div>
+                  <div class="reel-media-box" id="reel-media-box-0">
+                    <video id="reel-video-0" class="reel-video-el" controls="controls" preload="metadata" playsinline="playsinline" poster="images/gal-13.jpg" onplay="focusReel(0)" onerror="this.nextElementSibling.style.display='flex'">
+                      <source src="media/video-reviews-1.mp4" type="video/mp4" />
+                    </video>
+                    <div class="video-fallback-note" style="display:none;">
+                      <span data-i18n="fallback_1">media/video-reviews-1.mp4</span>
+                    </div>
+                  </div>
+                  <div class="reel-zoom-controls" onclick="event.stopPropagation()">
+                    <button type="button" class="reel-zoom-btn is-active" data-reel-zoom="0" onclick="setReelZoom(0)">1x</button>
+                    <button type="button" class="reel-zoom-btn" data-reel-zoom="1" onclick="setReelZoom(1)">1.2x</button>
+                    <button type="button" class="reel-zoom-btn" data-reel-zoom="2" onclick="setReelZoom(2)">1.45x</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="panel-foot-note" data-i18n="cinema_hint">Continuous three-dimensional float with pointer tilt and portrait zoom lock.</p>
+            </section>
+
+            <!-- RIGHT: 3D GOOGLE REVIEWS FLIP-DECK CONSOLE -->
+            <section class="deck-panel" aria-label="Google Reviews Console" onmouseenter="pauseOrbit(true)" onmouseleave="pauseOrbit(false)">
+              <div class="deck-halo-ring" aria-hidden="true"></div>
+
+              <div class="google-score-box">
+                <div class="google-score-top">
+                  <div>
+                    <span class="google-pill">Google Reviews</span>
+                    <div class="google-rating-line">
+                      <strong>4.8</strong>
+                      <span class="google-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                      <span class="review-count-badge" id="review-total-badge">9 Notes</span>
+                    </div>
+                  </div>
+                  <div class="deck-top-actions">
+                    <button type="button" class="cmd-esc-btn is-active" id="orbit-toggle-btn" data-i18n="orbit_btn" onclick="toggleOrbit()">Auto 3D</button>
+                    <button type="button" class="cmd-esc-btn" data-i18n="expand_btn" onclick="openReviewSpotlight()">Expand</button>
+                    <a href="https://maps.google.com/?q=Hanazawa+Bakery+Cafeteria+Sungai+Petani" target="_blank" rel="noopener noreferrer" class="cmd-esc-btn" data-i18n="verify_maps">Maps</a>
+                  </div>
+                </div>
+
+                <div class="rating-bars-wrap" aria-hidden="true">
+                  <div class="rbar-row"><span>5&#9733;</span><div class="rbar-track"><i class="rbar-fill b-86"></i></div><b>86%</b></div>
+                  <div class="rbar-row"><span>4&#9733;</span><div class="rbar-track"><i class="rbar-fill b-10"></i></div><b>10%</b></div>
+                  <div class="rbar-row"><span>3&#9733;</span><div class="rbar-track"><i class="rbar-fill b-4"></i></div><b>4%</b></div>
+                </div>
+
+                <div class="orbit-progress-track" aria-hidden="true">
+                  <i id="orbit-progress-bar" class="orbit-progress-fill"></i>
+                </div>
+              </div>
+
+              <div class="flip-deck-viewport">
+                <div id="flip-deck-stack" class="flip-deck-stack"></div>
+              </div>
+
+              <div class="flip-deck-controls">
+                <button type="button" class="cmd-esc-btn" onclick="flipReview(-1)" aria-label="Previous review">&#8249;</button>
+                <div id="flip-deck-nums" class="flip-deck-nums"></div>
+                <button type="button" class="cmd-esc-btn" onclick="flipReview(1)" aria-label="Next review">&#8250;</button>
+                <a href="feedback.html" class="btn-sakura-gold kintsugi-btn deck-write-btn" data-i18n="write_review_short">Review</a>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- ALWAYS-MOVING 3D REVIEW MARQUEE STRIP -->
+          <div class="reviews-marquee-wrap">
+            <div class="marquee-head-row">
+              <span class="panel-title marquee-title" data-i18n="marquee_h2">Live Guest Scroll</span>
+              <span class="track-hint" data-i18n="marquee_hint">Hover to pause, tap to focus</span>
+            </div>
+            <div class="reviews-marquee-viewport">
+              <div id="reviews-marquee-track" class="reviews-marquee-track"></div>
+            </div>
+          </div>
+
+          <div class="menu-flow-nav-wrap">
+            <div class="space-bottom-right-nav" role="navigation" data-i18n-aria="rev_nav_aria" aria-label="Page Navigation">
+              <a href="gallery.html" class="obsidian-gold-nav-btn is-compact shimmer-btn">
+                <span class="obsidian-gold-arrow is-left" aria-hidden="true"></span>
+                <span data-i18n="nav_gallery">Gallery</span>
+              </a>
+              <a href="feedback.html" class="obsidian-gold-nav-btn is-compact shimmer-btn">
+                <span data-i18n="nav_feedback">Feedback</span>
+                <span class="obsidian-gold-arrow" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="site-footer" class="site-footer footer-compact-shell tatami-border-top">
+      <div class="container footer-compact-grid">
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_visit">&#10047; &#26412;&#24215;</span>
+            <h4 data-i18n="f_visit_h">Visit Us</h4>
+          </div>
+          <p class="footer-meta-line" data-i18n="f_addr">No. 171, Jalan Badlishah, 08000 Sungai Petani, Kedah</p>
+          <p class="footer-meta-line">
+            <span data-i18n="f_hours">9:00 AM &ndash; 7:00 PM (Closed Thu)</span> &bull;
+            <a href="https://maps.google.com/?q=No+171+Jalan+Badlishah+Sungai+Petani" target="_blank" rel="noopener noreferrer" class="footer-underline-link" data-i18n="f_maps">Maps</a>
+          </p>
+        </div>
+
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_links">&#10048; QUICK</span>
+            <h4 data-i18n="f_links_h">Quick Links</h4>
+          </div>
+          <div class="footer-inline-links">
+            <a href="menu.html" data-i18n="nav_food_drinks">Menu</a>
+            <a href="bakery.html" data-i18n="nav_bakery">Bakery</a>
+            <a href="order.html#order-estimate" data-i18n="nav_estimate">Estimate</a>
+            <a href="contact.html" data-i18n="nav_contact_short">Contact</a>
+            <a href="sitemap.html" data-i18n="nav_sitemap">Sitemap</a>
+            <a href="group.html" data-i18n="nav_group">Group</a>
+          </div>
+        </div>
+
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_conn">&#10048; &#32852;&#32476;</span>
+            <h4 data-i18n="f_connect_h">Connect</h4>
+          </div>
+          <div class="footer-social-strip">
+            <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="WhatsApp 010-938 2291">
+              <img src="images/logowhatsapp.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/hanazawa_cafe?gwpx=OXQ3cHd0NWd4dmE4" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="Instagram @hanazawa_cafe">
+              <img src="images/logoinstagram.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/@hanazawa_cafe?_r=1&amp;_t=ZS-9CNIGqVIKr2" target="_blank" rel="noopener noreferrer" class="social-pill-link" title="TikTok @hanazawa_cafe">
+              <img src="images/logotiktok.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>TikTok</span>
+            </a>
+          </div>
+          <div class="footer-delivery-partners" data-i18n-aria="delivery_aria" aria-label="Delivery Partners">
+            <a href="https://foodpanda.go.link/iFWCX" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/foodpanda.jpg" alt="Foodpanda" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>Foodpanda</span>
+            </a>
+            <a href="https://app.grab.com/s/tLZIx5kQ" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/grab.jpg" alt="GrabFood" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>GrabFood</span>
+            </a>
+            <a href="https://shopee.com.my/universal-link/now-food/shop/20391863?deep_and_deferred=1&amp;shareChannel=copy_link" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/shoppee.jpg" alt="ShopeeFood" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>ShopeeFood</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div class="container bottom-bar-flex">
+          <div class="disclaimer-text">
+            <p><strong data-i18n="disc_label">Disclaimer:</strong> <span data-i18n="disc_line1">This website is NOT the official website of Hanazawa Bakery &amp; Cafeteria.</span></p>
+            <p data-i18n="disc_line2">This website was developed for the purpose of learning XHTML &amp; CSS only (IML254).</p>
+          </div>
+          <div class="copyright-text">
+            <p data-i18n="copy_line1">Copyright &copy; 2026 Hanazawa Cafe Project | Last Updated: December 2026</p>
+            <p data-i18n="copy_line2">Best viewed in Google Chrome (1920x1080 &amp; mobile responsive)</p>
+          </div>
+          <a href="#top" class="btn-back-top kintsugi-btn shimmer-btn" data-i18n="btn_top">(&uarr;) Top</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- FRAMELESS GEISHA OUTSIDE LEFT BOX -->
+  <div class="hero-sticker-overlap hero-sticker-outside-left" id="hero-sticker-overlap" aria-hidden="true">
+    <div class="sticker-soft-glow"></div>
+    <img src="images/geisha.gif" alt="" class="hero-sticker-gif" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <!-- FLOATING WHATSAPP CIRCLE LOGO -->
+  <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="floating-wa-circle" data-i18n-title="wa_title" title="Chat on WhatsApp (010-938 2291)">
+    <img src="images/logowhatsapp.png" alt="Chat on WhatsApp" class="floating-wa-img" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+  </a>
+
+  <!-- SPOTLIGHT MODAL -->
+  <div id="review-spotlight-backdrop" class="modal-backdrop" onclick="if(event.target===this)closeReviewSpotlight()">
+    <div class="lightbox-box" role="dialog" aria-modal="true" aria-labelledby="spot-author">
+      <div class="lightbox-head">
+        <strong id="spot-source">Guest Note</strong>
+        <button type="button" class="cmd-esc-btn" onclick="closeReviewSpotlight()">Close</button>
+      </div>
+      <div class="lightbox-caption">
+        <h3 id="spot-author">Author</h3>
+        <div id="spot-stars" class="lightbox-price-pill"></div>
+        <p id="spot-quote"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAFT ORDER DRAWER -->
+  <div id="draft-order-drawer" class="draft-drawer-backdrop" onclick="closeDraftOnBackdrop(event)">
+    <aside class="draft-drawer-panel" role="dialog" aria-modal="true" data-i18n-aria="draft_aria" aria-label="Draft Order List">
+      <div class="draft-head">
+        <div>
+          <h3 data-i18n="draft_title">Draft Order List</h3>
+          <small data-i18n="draft_sub">Face-to-face counter budget only &bull; No online checkout</small>
+        </div>
+        <div class="draft-head-actions">
+          <button type="button" class="cmd-esc-btn" id="counter-ready-btn" data-i18n="draft_ready" onclick="toggleCounterReadyMode()">Counter Ready</button>
+          <button type="button" class="cmd-esc-btn" data-i18n="draft_close" onclick="closeDraftDrawer()">Close</button>
+        </div>
+      </div>
+      <div class="draft-stock-note" data-i18n="draft_note">Draft only &mdash; availability &amp; final pricing depend on live counter stock.</div>
+      <div id="draft-items-list" class="draft-items-list"></div>
+      <div class="draft-foot">
+        <div class="draft-total-row">
+          <span data-i18n="draft_est">Estimated Budget</span>
+          <strong id="draft-total-amount">RM 0.00</strong>
+        </div>
+        <div class="draft-actions-row">
+          <button type="button" class="cmd-esc-btn" data-i18n="draft_copy" onclick="copyDraftSummary()">Copy List</button>
+          <a id="draft-wa-link" href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="btn-sakura-gold kintsugi-btn" data-i18n="draft_wa">Check Stock on WA</a>
+          <button type="button" class="cmd-esc-btn draft-clear-btn" data-i18n="draft_clear" onclick="clearDraftOrder()">Clear</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- COMMAND PALETTE SEARCH -->
+  <div id="cmd-palette-backdrop" class="modal-backdrop" onclick="closeCmdOnBackdrop(event)">
+    <div class="cmd-palette-box" role="dialog" aria-modal="true" data-i18n-aria="cmd_aria" aria-label="Search 15 Hanazawa Pages">
+      <div class="cmd-head">
+        <label for="cmd-search-input" class="sr-only-heading" data-i18n="cmd_label">Search pages</label>
+        <span>&#128269;</span>
+        <input type="text" id="cmd-search-input" placeholder="Search 15 pages, menu, bakery, order, sitemap..." onkeyup="filterCommandPalette(this.value)" />
+        <button type="button" class="cmd-esc-btn" data-i18n="cmd_esc" onclick="closeCmdPalette()">ESC</button>
+      </div>
+      <ul id="cmd-results-list" class="cmd-results-list"></ul>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="js/script.js"></script>
+  <script type="text/javascript" src="js/reviews.js"></script>
+</body>
+</html>

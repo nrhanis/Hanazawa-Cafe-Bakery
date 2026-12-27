@@ -1,0 +1,586 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/xhtml1/DTD/xhtml1-transitional.dtd" lang="en" xml:lang="en" id="html-root" class="mode-imperial">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Seasonal Specials &mdash; Hanazawa Bakery &amp; Cafeteria</title>
+  <meta name="description" content="Seasonal editions at Hanazawa Bakery &amp; Cafeteria with the Kisetsu Rotary Dial, month detection, and 3D magnetic tilt cards." />
+  <meta name="theme-color" content="#BC1D33" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&amp;family=Cormorant+Garamond:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <link rel="stylesheet" type="text/css" href="css/menu.css" />
+  <link rel="stylesheet" type="text/css" href="css/bakery.css" />
+  <link rel="stylesheet" type="text/css" href="css/seasonal.css" />
+</head>
+<body id="top" class="imperial-silk-bg page-seasonal">
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+  <audio id="bg-audio" loop="loop" preload="none">
+    <source src="audio/bgsound.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="reading-progress-bar" class="reading-progress"></div>
+
+  <!-- EXECUTIVE UTILITY BAR -->
+  <div class="dev-utility-bar">
+    <div class="container dev-utility-inner">
+      <span class="dev-utility-note" data-i18n="utility_note">&#10047; <strong>IML254</strong> Academic Showcase &bull; Hanazawa Bakery &amp; Cafeteria (Sungai Petani)</span>
+      <div class="dev-controls">
+        <div class="ambience-switch-group lang-switch-group" role="group" data-i18n-aria="lang_switcher_aria" aria-label="Language Switcher">
+          <button type="button" class="ambience-btn active" data-lang="en" aria-pressed="true" onclick="switchLanguage('en', this)">EN</button>
+          <button type="button" class="ambience-btn" data-lang="ms" aria-pressed="false" onclick="switchLanguage('ms', this)">BM</button>
+          <button type="button" class="ambience-btn" data-lang="zh" aria-pressed="false" onclick="switchLanguage('zh', this)">&#20013;&#25991;</button>
+        </div>
+        <div class="ambience-switch-group theme-switch-group" role="group" data-i18n-aria="theme_switcher_aria" aria-label="Visual Mode Switcher">
+          <button type="button" class="ambience-btn active" data-mode="imperial" data-i18n="theme_imperial" onclick="switchExclusiveMode('imperial', this)">Imperial Silk</button>
+          <button type="button" class="ambience-btn" data-mode="obsidian" data-i18n="theme_obsidian" onclick="switchExclusiveMode('obsidian', this)">Obsidian Gold</button>
+          <button type="button" class="ambience-btn" data-mode="celadon" data-i18n="theme_celadon" onclick="switchExclusiveMode('celadon', this)">Matcha Celadon</button>
+        </div>
+        <button type="button" id="top-audio-btn" class="util-pill audio-util-pill" onclick="toggleCreamyBgAudio()" data-i18n-title="audio_title" title="Toggle Ambient Cafe Music">
+          <span class="audio-eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="audio-btn-text" data-i18n="ambience_off">Ambience: Off</span>
+        </button>
+        <button type="button" id="ml-wifi-indicator" class="util-pill ml-wifi-pill" onclick="detectNetworkSignal()" data-i18n-title="wifi_title" title="Live Connection Signal (Click to refresh)">
+          <span class="ml-wifi-bars" aria-hidden="true"><i class="wb-1"></i><i class="wb-2"></i><i class="wb-3"></i><i class="wb-4"></i></span>
+          <span id="ml-wifi-text">-- ms</span>
+        </button>
+        <button type="button" class="util-pill" onclick="openCmdPalette()" data-i18n-title="search_title" title="Search Site Pages">
+          <span data-i18n="search_label">Search</span> <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANSION SHELL -->
+  <div class="taisho-mansion-shell">
+
+    <!-- BRAND HEADER (STANDARDIZED WITH HOMEPAGE) -->
+    <div id="site-header" class="top-brand-header tatami-border-bottom">
+      <div class="header-top-eaves-line"></div>
+      <img src="images/pagoda-sakura.png" alt="" class="header-building-bg header-building-left" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+      <img src="images/pagoda-sakura.png" alt="" class="header-building-bg header-building-right" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+      <div class="header-seigaiha-bg" aria-hidden="true">
+        <img src="images/seigaiha-pattern.png" alt="" class="seigaiha-wave wave-left" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/seigaiha-pattern.png" alt="" class="seigaiha-wave wave-right" decoding="async" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="sakura-decor sakura-corner-left" aria-hidden="true">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="metadata">
+          <source src="media/sakura-left.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="sakura-decor sakura-corner-right" aria-hidden="true">
+        <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" preload="metadata">
+          <source src="media/sakura-right.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <span class="sakura-petal sp-1" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-2" aria-hidden="true">&#10048;</span>
+      <span class="sakura-petal sp-3" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-7" aria-hidden="true">&#10047;</span>
+      <span class="sakura-petal sp-8" aria-hidden="true">&#10048;</span>
+      <span class="sakura-petal sp-9" aria-hidden="true">&#10047;</span>
+
+      <div class="logo-center-wrap">
+        <div class="header-wing header-wing-left">
+          <div class="header-wing-stack align-right">
+            <span class="header-side-crest fx-text-glow" data-i18n="header_crest_left">&#10048; EST. 2020 &bull; KEDAH</span>
+            <span class="header-sub-tag" data-i18n="header_sub_left">&#25163;&#24037;&#28792;&#29044; &bull; ARTISAN BAKERY</span>
+          </div>
+        </div>
+        <div class="header-center-stage">
+          <a href="index.html" data-i18n-title="home_link_title" title="Hanazawa Bakery &amp; Cafeteria Home" class="logo-clean-link">
+            <div class="logo-medallion">
+              <img src="images/logo.png" alt="Hanazawa Bakery and Cafeteria logo" class="main-brand-logo" decoding="async" onerror="this.style.display='none'" />
+            </div>
+          </a>
+        </div>
+        <div class="header-wing header-wing-right">
+          <div class="header-wing-stack">
+            <span class="header-side-crest fx-text-glow" data-i18n="header_crest_right">9:00 AM &ndash; 7:00 PM &#10048;</span>
+            <span class="header-sub-tag" data-i18n="header_sub_right">DAILY FRESH &bull; &#29616;&#28792;&#26032;&#40092;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="announcement-ribbon">
+        <div class="container ribbon-live-wrap">
+          <div class="ribbon-left-live">
+            <span id="live-status-badge" class="status-pill status-open">
+              <span class="status-dot"></span> <span data-sz-i18n="sz_checking_hours">CHECKING HOURS...</span>
+            </span>
+            <span class="ribbon-sep">|</span>
+            <span id="live-datetime" class="live-clock-text"></span>
+          </div>
+          <div class="ticker-viewport">
+            <div class="ticker-track" data-sz-i18n="sz_ticker_text">
+              &#10047; Seasonal Editions &bull; Limited Batch Pre-Orders via WhatsApp (010-938 2291) &bull; Closed Every Thursday &nbsp;&bull;&nbsp;
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYMMETRIC 3-COLUMN NAVBAR + KYOTO SILK NOREN -->
+    <div id="navbar" class="main-navbar tatami-border-bottom" role="navigation" data-i18n-aria="main_nav_aria" aria-label="Main Navigation">
+      <div class="container nav-grid-symmetric">
+        <div class="nav-side-left">
+          <span class="chochin-lantern" aria-hidden="true">&#33457;</span>
+          <ul class="nav-list">
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li class="dropdown">
+              <a href="about.html" data-i18n="nav_about">About &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="about.html" data-i18n="nav_story">Our Story</a></li>
+                <li><a href="space.html" data-i18n="nav_space">Our Cafe</a></li>
+                <li><a href="brand.html" data-i18n="nav_concept">Concept</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="menu.html" class="active-nav" data-i18n="nav_menu">Menu &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="menu.html" data-i18n="nav_food_drinks">Food &amp; Drinks</a></li>
+                <li><a href="bakery.html" data-i18n="nav_bakery">Bakery &amp; Pastries</a></li>
+                <li><a href="seasonal.html" class="active-nav" data-i18n="nav_seasonal">Seasonal</a></li>
+                <li><a href="gifts.html" data-i18n="nav_gifts">Gift Boxes</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-center-noren">
+          <a href="index.html" class="noren-assembly" data-i18n-title="noren_title" title="Hanazawa Noren &mdash; Home">
+            <div class="noren-bamboo-rod"><span class="rod-cap rod-cap-left"></span><span class="rod-cord-knot knot-left"></span><span class="rod-cord-knot knot-right"></span><span class="rod-cap rod-cap-right"></span></div>
+            <div class="noren-curtain">
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10047;</span><span class="noren-kanji">&#33457;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10048;</span><span class="noren-kanji">&#27810;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10048;</span><span class="noren-kanji">&#33590;</span><span class="noren-hem"></span></div>
+              <div class="noren-panel"><div class="noren-loops"><i></i><i></i></div><span class="noren-kamon">&#10047;</span><span class="noren-kanji">&#25151;</span><span class="noren-hem"></span></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="nav-side-right">
+          <ul class="nav-list">
+            <li class="dropdown">
+              <a href="order.html" data-i18n="nav_order_visit">Order &amp; Visit &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="order.html" data-i18n="nav_how_order">How to Order</a></li>
+                <li><a href="order.html#order-estimate" data-i18n="nav_estimate">Order Estimate</a></li>
+                <li><a href="contact.html" data-i18n="nav_contact">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="dropdown">
+              <a href="gallery.html" data-i18n="nav_community">Community &#9662;</a>
+              <ul class="dropdown-menu">
+                <li><a href="gallery.html" data-i18n="nav_gallery">Gallery</a></li>
+                <li><a href="reviews.html" data-i18n="nav_reviews">Reviews</a></li>
+                <li><a href="feedback.html" data-i18n="nav_feedback">Feedback</a></li>
+              </ul>
+            </li>
+            <li><a href="sitemap.html" data-i18n="nav_sitemap">Sitemap</a></li>
+            <li>
+              <a href="#draft-order-drawer" class="nav-basket-link" onclick="openDraftDrawer(event)" data-i18n-title="basket_title" title="Draft Order List for Counter Budget">
+                <span class="basket-icon" aria-hidden="true">&#128722;</span>
+                <span class="basket-label"><span data-i18n="nav_basket">Draft</span> (<span id="nav-draft-count">0</span>)</span>
+              </a>
+            </li>
+            <li><a href="group.html" class="btn-group-nav" data-i18n="nav_group">Group</a></li>
+          </ul>
+          <span class="chochin-lantern" aria-hidden="true">&#33590;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN WASHI CANVAS -->
+    <div id="main-content" class="washi-pattern-canvas">
+
+      <!-- HERO -->
+      <div class="seasonal-hero-section kintsugi-section-frame komorebi-sunlight">
+        <span class="kintsugi-corner kc-tl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-tr" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-bl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-br" aria-hidden="true"></span>
+        <span class="seasonal-stamp-badge fx-badge-pulse" aria-hidden="true">&#10047; &#23395;&#31680;&#26376;&#24405; &#10048;</span>
+        <img src="images/burung-crane.png" alt="" class="jp-motif motif-hero-crane" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+        <div class="container seasonal-hero-top">
+          <div class="fx-text-reveal">
+            <span class="chapter-scroll-tag fx-kicker-track" data-sz-i18n="sz_eyebrow">&#10048; SEASONAL EDITIONS &bull; KISETSU DIAL</span>
+            <h1 class="section-heading-serif animated-font-heading fx-heading-lift" id="sz-hero-heading">
+              <span data-sz-i18n="sz_h1_main">Four Seasons</span> <span class="heading-accent" data-sz-i18n="sz_h1_accent">At Hanazawa</span>
+              <span class="jp-heading-sub fx-jp-float" data-sz-i18n="sz_h1_sub">&#23395;&#31680;</span>
+            </h1>
+            <p class="editorial-body-copy seasonal-hero-note fx-copy-reveal" data-sz-i18n="sz_hero_desc">
+              &#10022; Four seasons, one kisetsu dial &mdash; <strong>In Season</strong> bakes join your draft; past &amp; future editions rest in the <strong>Season Vault</strong>.
+            </p>
+          </div>
+          <button type="button" class="btn-sakura-gold kintsugi-btn shimmer-btn" onclick="openDraftDrawer(event)">
+            &#128722; <span data-sz-i18n="sz_draft_cta">Draft Order</span> &bull; <span id="hero-draft-total">RM 0.00</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MIZUHIKI DIVIDER -->
+      <div class="mizuhiki-divider divider-with-lanterns">
+        <div class="hanging-lantern-port port-left" aria-hidden="true">
+          <span class="lantern-cord"></span>
+          <span class="hanging-chochin">&#33457;</span>
+        </div>
+        <img src="images/awan-merah.png" alt="" class="mizuhiki-cloud-icon" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <span class="mizuhiki-line"></span>
+        <span class="mizuhiki-knot fx-text-glow" data-sz-i18n="sz_divider">&#10048; KISETSU ROTARY COMPASS &#10048;</span>
+        <span class="mizuhiki-line"></span>
+        <img src="images/kipas-jepun.png" alt="" class="mizuhiki-fan-icon mirror-x" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <div class="hanging-lantern-port port-right" aria-hidden="true">
+          <span class="lantern-cord"></span>
+          <span class="hanging-chochin">&#33590;</span>
+        </div>
+      </div>
+
+      <!-- KISETSU DIAL + 2x2 STAGE -->
+      <div class="kisetsu-stage-section kintsugi-section-frame reveal-on-scroll">
+        <span class="kintsugi-corner kc-tl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-tr" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-bl" aria-hidden="true"></span>
+        <span class="kintsugi-corner kc-br" aria-hidden="true"></span>
+        <img src="images/buluh.png" alt="" class="jp-motif motif-video-bamboo" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+        <img src="images/awan-merah.png" alt="" class="jp-motif motif-video-cloud" aria-hidden="true" decoding="async" onerror="this.style.display='none'" />
+
+        <div class="container kisetsu-layout">
+
+          <!-- LEFT: ROTARY DIAL + BELOW-WHEEL SANCTUARY NOTES -->
+          <div class="kisetsu-left-column">
+            <div class="kisetsu-dial-panel" id="kisetsuDialPanel">
+              <div class="kisetsu-calendar-strip" data-sz-aria="sz_month_aria" aria-label="Active Month Detection">
+                <span class="kisetsu-month-pill" id="activeMonthLabel">Detected: DEC</span>
+                <label class="kisetsu-sim-wrap" for="simMonthSelect">
+                  <span data-sz-i18n="sz_sim_label">Sim:</span>
+                  <select id="simMonthSelect" onchange="setSimulatedMonth(this.value)">
+                    <option value="auto" selected="selected" data-sz-i18n="sz_sim_auto">Auto</option>
+                    <option value="12" data-sz-i18n="sz_sim_dec">Dec (Christmas)</option>
+                    <option value="2" data-sz-i18n="sz_sim_feb">Feb (Valentine's)</option>
+                    <option value="5" data-sz-i18n="sz_sim_may">May (Mother's Day)</option>
+                    <option value="9" data-sz-i18n="sz_sim_sep">Sep (Mid-Autumn)</option>
+                    <option value="10" data-sz-i18n="sz_sim_oct">Oct (Halloween)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="kisetsu-pointer" aria-hidden="true">&#9660;</div>
+              <div class="kisetsu-wheel-frame">
+                <div class="kisetsu-wheel" id="kisetsuWheel" style="--dial-angle: 0deg;" role="group" data-sz-aria="sz_dial_aria" aria-label="Kisetsu Rotary Dial">
+                  <button type="button" class="kisetsu-seg seg-christmas is-active" data-season="christmas" aria-pressed="true" onclick="selectSeason('christmas')">
+                    <span data-sz-i18n="sz_seg_xmas">Christmas</span>
+                    <small data-sz-i18n="sz_sub_xmas">No&euml;l</small>
+                  </button>
+                  <button type="button" class="kisetsu-seg seg-love" data-season="love-celebration" aria-pressed="false" onclick="selectSeason('love-celebration')">
+                    <span data-sz-i18n="sz_seg_love">Love &amp; Mom</span>
+                    <small data-sz-i18n="sz_sub_love">Feb &amp; May</small>
+                  </button>
+                  <button type="button" class="kisetsu-seg seg-festive" data-season="festive-asian" aria-pressed="false" onclick="selectSeason('festive-asian')">
+                    <span data-sz-i18n="sz_seg_festive">Moon &amp; CNY</span>
+                    <small data-sz-i18n="sz_sub_festive">Festive</small>
+                  </button>
+                  <button type="button" class="kisetsu-seg seg-halloween" data-season="halloween" aria-pressed="false" onclick="selectSeason('halloween')">
+                    <span data-sz-i18n="sz_seg_hw">Halloween</span>
+                    <small data-sz-i18n="sz_sub_hw">Oct</small>
+                  </button>
+                </div>
+
+                <!-- CENTER SPIN BUTTON -->
+                <button type="button" id="kisetsuSpinBtn" class="kisetsu-hub kisetsu-spin-hub" onclick="spinKisetsuWheel()" aria-label="Spin Seasonal Wheel">
+                  <strong id="kisetsuHubTitle">Christmas</strong>
+                  <span class="kisetsu-spin-cue" data-sz-i18n="sz_spin_cta">SPIN</span>
+                  <span id="kisetsuHubAngle">0&deg;</span>
+                </button>
+              </div>
+
+              <div class="kisetsu-quick-pills">
+                <button type="button" class="bakery-pill-btn is-active" data-pill="christmas" data-sz-i18n="sz_seg_xmas" onclick="selectSeason('christmas')">Christmas</button>
+                <button type="button" class="bakery-pill-btn" data-pill="love-celebration" data-sz-i18n="sz_seg_love" onclick="selectSeason('love-celebration')">Love &amp; Mom</button>
+                <button type="button" class="bakery-pill-btn" data-pill="festive-asian" data-sz-i18n="sz_seg_festive" onclick="selectSeason('festive-asian')">Moon &amp; CNY</button>
+                <button type="button" class="bakery-pill-btn" data-pill="halloween" data-sz-i18n="sz_seg_hw" onclick="selectSeason('halloween')">Halloween</button>
+              </div>
+              <small class="kisetsu-dial-hint" data-sz-i18n="sz_dial_hint">Tip: Tap the center hub to spin, drag the dial, or click a season.</small>
+            </div>
+
+            <!-- BELOW-WHEEL CALENDAR & BATCH GUIDE -->
+            <div class="kisetsu-below-panel kintsugi-card">
+              <div class="kisetsu-below-head">
+                <span class="inkan-seal-crest seal-gold">&#26376;</span>
+                <div>
+                  <h3 data-sz-i18n="sz_guide_title">Calendar &amp; Batch Guide</h3>
+                  <small data-sz-i18n="sz_guide_sub">Active monthly release windows</small>
+                </div>
+              </div>
+
+              <div class="kisetsu-calendar-matrix">
+                <button type="button" class="k-month-chip" data-season-jump="christmas" onclick="selectSeason('christmas')">
+                  <strong>DEC</strong><span>Christmas</span>
+                </button>
+                <button type="button" class="k-month-chip" data-season-jump="love-celebration" onclick="selectSeason('love-celebration')">
+                  <strong>FEB &amp; MAY</strong><span>Love &amp; Mom</span>
+                </button>
+                <button type="button" class="k-month-chip" data-season-jump="festive-asian" onclick="selectSeason('festive-asian')">
+                  <strong>JAN, FEB, SEP</strong><span>Moon &amp; CNY</span>
+                </button>
+                <button type="button" class="k-month-chip" data-season-jump="halloween" onclick="selectSeason('halloween')">
+                  <strong>OCT</strong><span>Halloween</span>
+                </button>
+              </div>
+
+              <ul class="kisetsu-guide-list">
+                <li data-sz-i18n="sz_guide_1">In-Season items can be added directly to your counter draft.</li>
+                <li data-sz-i18n="sz_guide_2">Vault items stay view-only; ask via WhatsApp for custom batches.</li>
+                <li data-sz-i18n="sz_guide_3">Closed every Thursday &bull; Pre-orders 010-938 2291.</li>
+              </ul>
+
+              <div class="kisetsu-below-actions">
+                <a href="order.html#order-estimate" class="pane-sub-link" data-sz-i18n="sz_guide_order">How to Order &rarr;</a>
+                <a href="gifts.html" class="pane-sub-link" data-sz-i18n="sz_next_btn">Gift Boxes &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 2x2 FLOATING CARDS + SEASONAL PAIRING STRIP -->
+          <div class="kisetsu-cards-panel">
+            <div class="kisetsu-season-head">
+              <div>
+                <div class="kisetsu-title-row">
+                  <h2 id="seasonHeading" class="kisetsu-season-title">Christmas Specials</h2>
+                  <span id="seasonStatePill" class="kisetsu-season-state is-in-season">In Season</span>
+                </div>
+                <p id="seasonCaption" class="kisetsu-season-caption">Warm spices, festive choux puffs, and holiday gift-inspired creations.</p>
+              </div>
+              <div class="kisetsu-head-meta">
+                <div class="kisetsu-filter-group" role="group" data-sz-aria="sz_filter_aria" aria-label="Filter seasonal items">
+                  <button type="button" class="kisetsu-filter-btn is-active" data-filter="all" aria-pressed="true" data-sz-i18n="sz_filter_all" onclick="setStatusFilter('all', this)">All</button>
+                  <button type="button" class="kisetsu-filter-btn" data-filter="in-season" aria-pressed="false" data-sz-i18n="sz_state_active" onclick="setStatusFilter('in-season', this)">In Season</button>
+                  <button type="button" class="kisetsu-filter-btn" data-filter="vault" aria-pressed="false" data-sz-i18n="sz_state_vault" onclick="setStatusFilter('vault', this)">Season Vault</button>
+                </div>
+                <span class="kisetsu-count-badge" id="seasonCountBadge">4 Editions</span>
+              </div>
+            </div>
+
+            <div class="kisetsu-grid-2x2" id="kisetsuCardsGrid"></div>
+
+            <!-- COMPACT PAIRING & GIFTING STRIP -->
+            <div class="kisetsu-pairing-strip">
+              <div class="pairing-copy">
+                <span class="hanko-mini-badge">&#25151;&#21512;</span>
+                <strong data-sz-i18n="sz_pair_title">Pair With Daily Drinks &amp; Gift Boxes</strong>
+                <p data-sz-i18n="sz_pair_desc">Match seasonal bakes with whisked matcha, roasted hojicha, or ribboned bento boxes.</p>
+              </div>
+              <div class="pairing-links">
+                <a href="menu.html" class="btn-tasting kintsugi-btn" data-sz-i18n="sz_pair_menu">Food &amp; Drinks &rarr;</a>
+                <a href="gifts.html" class="btn-sakura-gold kintsugi-btn" data-sz-i18n="sz_next_btn">Gift Boxes &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- STANDARDIZED PAGE FLOW NAVIGATION (MATCHES HOMEPAGE SHAPE) -->
+        <div class="container">
+          <div class="menu-flow-nav-wrap">
+            <div class="menu-bottom-right-nav" role="navigation" data-sz-aria="sz_flow_aria" aria-label="Page Flow Navigation">
+              <a href="bakery.html" class="obsidian-gold-nav-btn is-compact shimmer-btn">
+                <span class="obsidian-gold-arrow is-left" aria-hidden="true"></span>
+                <span data-sz-i18n="sz_prev_btn">Bakery &amp; Pastries</span>
+              </a>
+              <span class="menu-flow-sep" aria-hidden="true">|</span>
+              <a href="gifts.html" class="obsidian-gold-nav-btn is-compact shimmer-btn">
+                <span data-sz-i18n="sz_next_btn">Gift Boxes</span>
+                <span class="obsidian-gold-arrow" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COMPACT HORIZONTAL FOOTER (STANDARDIZED) -->
+    <div id="site-footer" class="site-footer footer-compact-shell tatami-border-top">
+      <div class="container footer-compact-grid">
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_visit">&#10047; &#26412;&#24215;</span>
+            <h4 class="fx-footer-title" data-i18n="f_visit_h">Visit Us</h4>
+          </div>
+          <p class="footer-meta-line" data-i18n="f_addr">No. 171, Jalan Badlishah, 08000 Sungai Petani, Kedah</p>
+          <p class="footer-meta-line">
+            <span data-i18n="f_hours">9:00 AM &ndash; 7:00 PM (Closed Thu)</span> &bull;
+            <a href="https://maps.google.com/?q=No+171+Jalan+Badlishah+Sungai+Petani" target="_blank" rel="noopener noreferrer" class="footer-underline-link" data-i18n="f_maps">Maps</a>
+          </p>
+        </div>
+
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_links">&#10048; QUICK</span>
+            <h4 class="fx-footer-title" data-i18n="f_links_h">Quick Links</h4>
+          </div>
+          <div class="footer-inline-links">
+            <a href="menu.html" data-i18n="nav_food_drinks">Menu</a>
+            <a href="bakery.html" data-i18n="nav_bakery">Bakery</a>
+            <a href="seasonal.html" data-i18n="nav_seasonal">Seasonal</a>
+            <a href="gifts.html" data-i18n="nav_gifts">Gift Boxes</a>
+            <a href="sitemap.html" data-i18n="nav_sitemap">Sitemap</a>
+          </div>
+        </div>
+
+        <div class="footer-block">
+          <div class="footer-head-row">
+            <span class="footer-mini-stamp" data-i18n="f_stamp_conn">&#10048; &#32852;&#31995;</span>
+            <h4 class="fx-footer-title" data-i18n="f_connect_h">Connect</h4>
+          </div>
+          <div class="footer-social-strip">
+            <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+              <img src="images/logowhatsapp.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>WhatsApp</span>
+            </a>
+            <a href="https://www.instagram.com/hanazawa_cafe?gwpx=OXQ3cHd0NWd4dmE4" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+              <img src="images/logoinstagram.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.tiktok.com/@hanazawa_cafe?_r=1&amp;_t=ZS-9CNIGqVIKr2" target="_blank" rel="noopener noreferrer" class="social-pill-link">
+              <img src="images/logotiktok.png" alt="" class="footer-social-icon" aria-hidden="true" onerror="this.style.display='none'" />
+              <span>TikTok</span>
+            </a>
+          </div>
+          <div class="footer-delivery-partners" data-i18n-aria="delivery_aria" aria-label="Delivery Partners">
+            <a href="https://foodpanda.go.link/iFWCX" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/foodpanda.jpg" alt="Foodpanda" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>Foodpanda</span>
+            </a>
+            <a href="https://app.grab.com/s/tLZIx5kQ" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/grab.jpg" alt="GrabFood" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>GrabFood</span>
+            </a>
+            <a href="https://shopee.com.my/universal-link/now-food/shop/20391863?deep_and_deferred=1&amp;shareChannel=copy_link" target="_blank" rel="noopener noreferrer" class="delivery-badge-link">
+              <img src="images/shoppee.jpg" alt="ShopeeFood" class="delivery-partner-logo" onerror="this.style.display='none'" />
+              <span>ShopeeFood</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <div class="container bottom-bar-flex">
+          <div class="disclaimer-text">
+            <p><strong data-i18n="disc_label">Disclaimer:</strong> <span data-i18n="disc_line1">This website is NOT the official website of Hanazawa Bakery &amp; Cafeteria.</span></p>
+            <p data-i18n="disc_line2">This website was developed for the purpose of learning XHTML &amp; CSS only (IML254).</p>
+          </div>
+          <div class="copyright-text">
+            <p data-i18n="copy_line1">Copyright &copy; 2026 Hanazawa Cafe Project | Last Updated: December 2026</p>
+            <p data-i18n="copy_line2">Best viewed in Google Chrome (1920x1080 &amp; mobile responsive)</p>
+          </div>
+          <a href="#top" class="btn-back-top kintsugi-btn shimmer-btn" data-i18n="btn_top">(&uarr;) Top</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAMELESS GEISHA OUTSIDE LEFT BOX (MATCHES HOMEPAGE) -->
+  <div class="hero-sticker-overlap hero-sticker-outside-left" id="hero-sticker-overlap" aria-hidden="true">
+    <div class="sticker-soft-glow"></div>
+    <img src="images/geisha.gif" alt="" class="hero-sticker-gif" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" />
+  </div>
+
+  <!-- FLOATING WHATSAPP CIRCLE LOGO -->
+  <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="floating-wa-circle" data-i18n-title="wa_title" title="Chat on WhatsApp (010-938 2291)">
+    <img src="images/logowhatsapp.png" alt="Chat on WhatsApp" class="floating-wa-img" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+  </a>
+
+  <!-- WASHI PAPER MODAL -->
+  <div id="washi-modal-backdrop" class="washi-modal-backdrop" onclick="closeWashiModalOnBackdrop(event)">
+    <div class="washi-modal-card" role="dialog" aria-modal="true" aria-labelledby="washi-modal-title">
+      <div class="washi-modal-head">
+        <span class="washi-modal-cat" id="washi-modal-cat">SEASONAL</span>
+        <button type="button" class="cmd-esc-btn" data-sz-i18n="sz_modal_close" onclick="closeWashiModal()">Close (Esc)</button>
+      </div>
+      <div class="washi-modal-media">
+        <img id="washi-modal-img" src="" alt="" onerror="this.style.display='none'" />
+      </div>
+      <div class="washi-modal-body">
+        <div class="washi-modal-title-row">
+          <h3 id="washi-modal-title">Title</h3>
+          <span id="washi-modal-price" class="washi-modal-price">RM 0.00</span>
+        </div>
+        <p id="washi-modal-desc" class="washi-modal-desc"></p>
+        <div class="washi-modal-ing-box">
+          <strong data-sz-i18n="sz_notes_label">Highlights &amp; Notes</strong>
+          <ul id="washi-modal-ingredients" class="washi-ing-list"></ul>
+        </div>
+
+        <div id="washi-modal-active-actions" class="washi-modal-actions">
+          <div class="qty-stepper">
+            <button type="button" onclick="stepWashiQty(-1)">-</button>
+            <span id="washi-qty">1</span>
+            <button type="button" onclick="stepWashiQty(1)">+</button>
+          </div>
+          <button type="button" class="btn-sakura-gold kintsugi-btn" onclick="addSeasonalToDraft()">
+            <span data-sz-i18n="sz_add_draft">Add to Draft</span> &bull; <span id="washi-total-price">RM 0.00</span>
+          </button>
+        </div>
+
+        <div id="washi-modal-vault-note" class="washi-vault-notice" style="display: none;">
+          <div>
+            <strong data-sz-i18n="sz_vault_title">Season Vault (View Only):</strong>
+            <span data-sz-i18n="sz_vault_desc">This edition is outside the active monthly window and cannot be added to the draft order.</span>
+          </div>
+          <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="washi-vault-wa" data-sz-i18n="sz_vault_wa">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAFT ORDER DRAWER -->
+  <div id="draft-order-drawer" class="draft-drawer-backdrop" onclick="closeDraftOnBackdrop(event)">
+    <div class="draft-drawer-panel" role="dialog" aria-modal="true" data-sz-aria="sz_drawer_aria" aria-label="Draft Order List">
+      <div class="draft-head">
+        <div>
+          <h3 data-sz-i18n="sz_drawer_title">Draft Order List</h3>
+          <small data-sz-i18n="sz_drawer_sub">Face-to-face counter budget only &bull; No online checkout</small>
+        </div>
+        <div class="draft-head-actions">
+          <button type="button" class="cmd-esc-btn" id="counter-ready-btn" data-sz-i18n="sz_counter_ready" onclick="toggleCounterReadyMode()">Counter Ready</button>
+          <button type="button" class="cmd-esc-btn" data-sz-i18n="sz_drawer_close" onclick="closeDraftDrawer()">Close</button>
+        </div>
+      </div>
+      <div class="draft-stock-note" data-sz-i18n="sz_drawer_note">Only In-Season editions can be added; confirm batch availability via WhatsApp.</div>
+      <div id="draft-items-list" class="draft-items-list"></div>
+      <div class="draft-foot">
+        <div class="draft-total-row">
+          <span data-sz-i18n="sz_drawer_total">Estimated Budget</span>
+          <strong id="draft-total-amount">RM 0.00</strong>
+        </div>
+        <div class="draft-actions-row">
+          <button type="button" class="cmd-esc-btn" id="copy-draft-btn" data-sz-i18n="sz_btn_copy" onclick="copyDraftSummary()">Copy List</button>
+          <a id="draft-wa-link" href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="btn-sakura-gold kintsugi-btn" data-sz-i18n="sz_btn_wa">Check Stock on WA</a>
+          <button type="button" class="cmd-esc-btn draft-clear-btn" data-sz-i18n="sz_btn_clear" onclick="clearDraftOrder()">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div id="cmd-palette-backdrop" class="modal-backdrop" onclick="closeCmdOnBackdrop(event)">
+    <div class="cmd-palette-box" role="dialog" aria-modal="true" data-i18n-aria="cmd_aria" aria-label="Search 15 Hanazawa Pages">
+      <div class="cmd-head">
+        <span>&#128269;</span>
+        <input type="text" id="cmd-search-input" data-sz-placeholder="sz_cmd_placeholder" placeholder="Search 15 pages, menu, bakery, seasonal..." onkeyup="filterCommandPalette(this.value)" />
+        <button type="button" class="cmd-esc-btn" data-i18n="cmd_esc" onclick="closeCmdPalette()">ESC</button>
+      </div>
+      <ul id="cmd-results-list" class="cmd-results-list"></ul>
+    </div>
+  </div>
+
+  <script type="text/javascript" src="js/script.js"></script>
+  <script type="text/javascript" src="js/seasonal.js"></script>
+</body>
+</html>
