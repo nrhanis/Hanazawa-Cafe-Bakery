@@ -172,8 +172,6 @@ html.mode-obsidian .contact-motif-bamboo { opacity: 0.15; mix-blend-mode: normal
   letter-spacing: 1.1px;
   color: var(--crimson-solid);
 }
-html.mode-obsidian .postcard-kicker,
-html.mode-celadon .postcard-kicker { color: var(--crimson-solid); }
 html.mode-obsidian .postcard-kicker { color: var(--gold-light); }
 
 .postcard-title {
@@ -466,12 +464,6 @@ html.mode-obsidian .policy-badge { color: var(--gold-light); }
   padding: 7px 15px;
   font-family: var(--font-sans);
   font-size: 13px;
-}
-
-.contact-page .obsidian-gold-nav-btn.is-compact.is-current-nav {
-  background: var(--crimson);
-  color: var(--gold-pale);
-  border-color: var(--gold-light);
 }
 
 @media (max-width: 1024px) {
