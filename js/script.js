@@ -1364,7 +1364,7 @@ function initScrollReveal() {
   }
 }
 
-/* 13. VIDEO PLAYING STATE + SMART VIEWPORT PAUSE (KURANGKAN LAG) */
+/* 13. VIDEO PLAYING STATE + PORTRAIT FULLSCREEN + SMART VIEWPORT PAUSE */
 function bindVideoFrameState() {
   var video = document.getElementById('hanazawa-preview-video');
   var frame = document.getElementById('video-gallery-frame');
@@ -1383,15 +1383,28 @@ function bindVideoFrameState() {
     }
   }
 
+  function syncFullscreenPortrait() {
+    var fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+    var isFs = Boolean(fsEl && (fsEl === video || fsEl === inner));
+    if (inner) {
+      inner.className = inner.className.replace(/\bis-fullscreen-portrait\b/g, '').trim();
+      if (isFs) inner.className += ' is-fullscreen-portrait';
+    }
+  }
+
   video.addEventListener('play', syncPlaying);
   video.addEventListener('pause', syncPlaying);
   video.addEventListener('ended', syncPlaying);
+  document.addEventListener('fullscreenchange', syncFullscreenPortrait);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenPortrait);
   syncPlaying();
+  syncFullscreenPortrait();
 
   if ('IntersectionObserver' in window) {
     var vObs = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        if (!entries[i].isIntersecting && !video.paused) {
+        var isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (!entries[i].isIntersecting && !video.paused && !isFs) {
           try { video.pause(); } catch (e) {}
         }
       }
