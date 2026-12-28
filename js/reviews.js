@@ -1,6 +1,6 @@
 /* ==========================================================================
    HANAZAWA BAKERY & CAFETERIA - KINETIC 3D REVIEWS V3 (js/reviews.js)
-   Pointer 3D Parallax + Orbit Progress + Spotlight Modal + Portrait Zoom Lock
+   Pointer 3D Parallax + Orbit Progress + Spotlight Modal + Portrait Overlay
    ========================================================================== */
 
 var REVIEWS_I18N = {
@@ -134,7 +134,6 @@ var orbitEnabled = true;
 var orbitPaused = false;
 var orbitProgress = 0;
 var reelZoomLevel = 0;
-var portraitFallbackActive = false;
 
 function getCombinedReviews() {
   var merged = BASE_REVIEWS.slice();
@@ -187,45 +186,33 @@ function setReelZoom(level) {
   }
 }
 
-function togglePortraitFullscreen() {
-  var box = document.getElementById('reel-media-box-0');
-  var btn = document.getElementById('portrait-fs-btn');
-  if (!box) return;
+function openPortraitOverlay() {
+  var srcVideo = document.getElementById('reel-video-0');
+  var overlay = document.getElementById('portrait-video-backdrop');
+  var dstVideo = document.getElementById('portrait-overlay-video');
+  if (!srcVideo || !overlay || !dstVideo) return;
 
-  var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-  if (fsEl === box || portraitFallbackActive) {
-    portraitFallbackActive = false;
-    box.classList.remove('is-portrait-fullscreen');
-    if (btn) btn.classList.remove('is-active');
-    if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
-    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-    return;
-  }
+  var currentSrc = srcVideo.currentSrc || (srcVideo.querySelector('source') && srcVideo.querySelector('source').src) || 'media/video-reviews-1.mp4';
+  var t = srcVideo.currentTime || 0;
+  srcVideo.pause();
 
-  var req = box.requestFullscreen || box.webkitRequestFullscreen;
-  if (req) {
-    var promise = req.call(box);
-    if (promise && promise.catch) {
-      promise.catch(function () {
-        portraitFallbackActive = true;
-        box.classList.add('is-portrait-fullscreen');
-        if (btn) btn.classList.add('is-active');
-      });
-    }
-  } else {
-    portraitFallbackActive = true;
-    box.classList.add('is-portrait-fullscreen');
-    if (btn) btn.classList.add('is-active');
-  }
+  dstVideo.src = currentSrc;
+  dstVideo.currentTime = t;
+  overlay.classList.add('is-open');
+  dstVideo.play().catch(function () {});
 }
 
-function syncPortraitFullscreenState() {
-  var box = document.getElementById('reel-media-box-0');
-  var btn = document.getElementById('portrait-fs-btn');
-  var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-  var active = (fsEl === box) || portraitFallbackActive;
-  if (box) box.classList.toggle('is-portrait-fullscreen', active);
-  if (btn) btn.classList.toggle('is-active', active);
+function closePortraitOverlay(e) {
+  if (e && e.target && e.target.id !== 'portrait-video-backdrop') return;
+  var overlay = document.getElementById('portrait-video-backdrop');
+  var dstVideo = document.getElementById('portrait-overlay-video');
+  var srcVideo = document.getElementById('reel-video-0');
+  if (dstVideo) {
+    var t = dstVideo.currentTime || 0;
+    dstVideo.pause();
+    if (srcVideo) srcVideo.currentTime = t;
+  }
+  if (overlay) overlay.classList.remove('is-open');
 }
 
 function setReviewCategory(cat, btnEl) {
@@ -398,8 +385,18 @@ function applyReviewsPageLanguage(lang) {
   renderFlipDeck();
 }
 
-document.addEventListener('fullscreenchange', syncPortraitFullscreenState);
-document.addEventListener('webkitfullscreenchange', syncPortraitFullscreenState);
+document.addEventListener('fullscreenchange', function () {
+  var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl && fsEl.tagName === 'VIDEO') {
+    if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    openPortraitOverlay();
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closePortraitOverlay();
+});
 
 document.addEventListener('DOMContentLoaded', function () {
   var saved = 'en';
