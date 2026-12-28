@@ -1,6 +1,6 @@
 /* ==========================================================================
    HANAZAWA BAKERY & CAFETERIA - KINETIC 3D REVIEWS V3 (js/reviews.js)
-   Pointer 3D Parallax + Orbit Progress + Spotlight Modal + Portrait Zoom
+   Pointer 3D Parallax + Orbit Progress + Spotlight Modal + Portrait Zoom Lock
    ========================================================================== */
 
 var REVIEWS_I18N = {
@@ -134,6 +134,7 @@ var orbitEnabled = true;
 var orbitPaused = false;
 var orbitProgress = 0;
 var reelZoomLevel = 0;
+var portraitFallbackActive = false;
 
 function getCombinedReviews() {
   var merged = BASE_REVIEWS.slice();
@@ -184,6 +185,47 @@ function setReelZoom(level) {
     var active = Number(btns[i].getAttribute('data-reel-zoom')) === reelZoomLevel;
     btns[i].classList.toggle('is-active', active);
   }
+}
+
+function togglePortraitFullscreen() {
+  var box = document.getElementById('reel-media-box-0');
+  var btn = document.getElementById('portrait-fs-btn');
+  if (!box) return;
+
+  var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsEl === box || portraitFallbackActive) {
+    portraitFallbackActive = false;
+    box.classList.remove('is-portrait-fullscreen');
+    if (btn) btn.classList.remove('is-active');
+    if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    return;
+  }
+
+  var req = box.requestFullscreen || box.webkitRequestFullscreen;
+  if (req) {
+    var promise = req.call(box);
+    if (promise && promise.catch) {
+      promise.catch(function () {
+        portraitFallbackActive = true;
+        box.classList.add('is-portrait-fullscreen');
+        if (btn) btn.classList.add('is-active');
+      });
+    }
+  } else {
+    portraitFallbackActive = true;
+    box.classList.add('is-portrait-fullscreen');
+    if (btn) btn.classList.add('is-active');
+  }
+}
+
+function syncPortraitFullscreenState() {
+  var box = document.getElementById('reel-media-box-0');
+  var btn = document.getElementById('portrait-fs-btn');
+  var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+  var active = (fsEl === box) || portraitFallbackActive;
+  if (box) box.classList.toggle('is-portrait-fullscreen', active);
+  if (btn) btn.classList.toggle('is-active', active);
 }
 
 function setReviewCategory(cat, btnEl) {
@@ -355,6 +397,9 @@ function applyReviewsPageLanguage(lang) {
   }
   renderFlipDeck();
 }
+
+document.addEventListener('fullscreenchange', syncPortraitFullscreenState);
+document.addEventListener('webkitfullscreenchange', syncPortraitFullscreenState);
 
 document.addEventListener('DOMContentLoaded', function () {
   var saved = 'en';
