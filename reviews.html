@@ -340,7 +340,7 @@
                     <button type="button" class="reel-zoom-btn is-active" data-reel-zoom="0" onclick="setReelZoom(0)">1x</button>
                     <button type="button" class="reel-zoom-btn" data-reel-zoom="1" onclick="setReelZoom(1)">1.2x</button>
                     <button type="button" class="reel-zoom-btn" data-reel-zoom="2" onclick="setReelZoom(2)">1.45x</button>
-                    <button type="button" class="reel-zoom-btn" id="portrait-fs-btn" onclick="togglePortraitFullscreen()">9:16 Full</button>
+                    <button type="button" class="reel-zoom-btn" id="portrait-fs-btn" onclick="openPortraitOverlay()">9:16 Full</button>
                   </div>
                 </div>
               </div>
@@ -514,6 +514,19 @@
   <a href="https://wa.me/60109382291" target="_blank" rel="noopener noreferrer" class="floating-wa-circle" data-i18n-title="wa_title" title="Chat on WhatsApp (010-938 2291)">
     <img src="images/logowhatsapp.png" alt="Chat on WhatsApp" class="floating-wa-img" loading="lazy" decoding="async" onerror="this.style.display='none'" />
   </a>
+
+  <!-- PORTRAIT VIDEO FULLSCREEN OVERLAY -->
+  <div id="portrait-video-backdrop" class="portrait-video-backdrop" onclick="closePortraitOverlay(event)">
+    <div class="portrait-video-stage" role="dialog" aria-modal="true" aria-label="Portrait Video Player">
+      <div class="portrait-video-topbar">
+        <span>Mukbang Cinema &bull; 9:16</span>
+        <button type="button" class="cmd-esc-btn" onclick="closePortraitOverlay()">Close (Esc)</button>
+      </div>
+      <div class="portrait-video-frame">
+        <video id="portrait-overlay-video" controls="controls" playsinline="playsinline" preload="metadata"></video>
+      </div>
+    </div>
+  </div>
 
   <!-- SPOTLIGHT MODAL -->
   <div id="review-spotlight-backdrop" class="modal-backdrop" onclick="if(event.target===this)closeReviewSpotlight()">
