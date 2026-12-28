@@ -256,7 +256,7 @@ html.mode-obsidian .reel-3d-frame { background: rgba(24, 12, 18, 0.82); }
 .reel-title-mini { font-size: 12px; font-weight: 700; color: var(--text-ink); }
 html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
 
-/* KUNCI NISBAH POTRAIT (9:16) DALAM SEMUA MOD TERMASUK FULLSCREEN */
+/* KUNCI NISBAH POTRAIT (9:16) */
 .reel-media-box {
   position: relative;
   width: 100%;
@@ -267,12 +267,12 @@ html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
   border-radius: 12px;
   overflow: hidden;
   border: 1.5px solid var(--gold-kumiko);
-  background: var(--cocoa-deep);
+  background: #0d0709;
 }
 .reel-media-box video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   transform-origin: center center;
   transition: transform 0.35s cubic-bezier(0.22, 0.88, 0.24, 1);
@@ -281,28 +281,49 @@ html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
 .reel-media-box.is-zoom-1 .reel-video-el { transform: scale(1.22); }
 .reel-media-box.is-zoom-2 .reel-video-el { transform: scale(1.45); }
 
-/* Bila di-maximize / fullscreen, paksa kekal potrait 9:16 di tengah */
-.reel-media-box:fullscreen,
-.reel-media-box:-webkit-full-screen,
-.reel-media-box.is-portrait-fullscreen {
+/* Custom Portrait Fullscreen Overlay */
+.portrait-video-backdrop {
+  display: none;
   position: fixed;
   inset: 0;
-  width: min(56.25vh, 100vw);
-  height: min(100vh, 177.78vw);
-  max-width: none;
-  max-height: none;
-  margin: auto;
   z-index: 99999;
-  border-radius: 16px;
-  background: #0d0709;
+  background: rgba(10, 5, 8, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
+.portrait-video-backdrop.is-open { display: flex; }
 
-.reel-media-box:fullscreen video,
-.reel-media-box:-webkit-full-screen video,
-.reel-media-box.is-portrait-fullscreen video {
+.portrait-video-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  max-height: 96vh;
+}
+.portrait-video-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffe8b5;
+  font-size: 13px;
+  font-weight: 700;
+}
+.portrait-video-frame {
+  height: min(84vh, 140vw);
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold-light);
+  background: #000;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.portrait-video-frame video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
 .reel-zoom-controls {
