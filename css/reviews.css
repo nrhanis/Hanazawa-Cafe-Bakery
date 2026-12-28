@@ -49,7 +49,6 @@
 @keyframes barGrow10 { from { width: 0; } to { width: 10%; } }
 @keyframes barGrow4  { from { width: 0; } to { width: 4%; } }
 
-/* CLEAN SYMBOL-FREE CAPTION */
 .reviews-aesthetic-caption {
   position: relative;
   overflow: hidden;
@@ -101,7 +100,6 @@ html.mode-obsidian .reviews-aesthetic-caption {
 }
 html.mode-obsidian .reviews-aesthetic-caption p { color: #f8e8c8; }
 
-/* METRIC STRIP */
 .reviews-metrics-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -122,7 +120,6 @@ html.mode-obsidian .metric-pill-card { background: rgba(26, 14, 20, 0.72); }
 html.mode-obsidian .metric-pill-card strong { color: var(--gold-light); }
 .metric-pill-card span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 
-/* SPARKS LAYER */
 .kinetic-sparks-layer {
   position: absolute;
   inset: 0;
@@ -148,7 +145,6 @@ html.mode-obsidian .metric-pill-card strong { color: var(--gold-light); }
 .k7 { left: 88%; animation-delay: 4.1s; }
 .k8 { left: 94%; animation-delay: 2.2s; }
 
-/* 1-ROW SPLIT CONSOLE */
 .console-split-stage {
   position: relative;
   z-index: 3;
@@ -206,7 +202,6 @@ html.mode-obsidian .panel-title { color: var(--gold-pale); }
   font-weight: 700;
 }
 
-/* LEFT: 3D SINGLE-REEL PORTRAIT CINEMA */
 .dual-reel-stage {
   position: relative;
   z-index: 2;
@@ -261,7 +256,7 @@ html.mode-obsidian .reel-3d-frame { background: rgba(24, 12, 18, 0.82); }
 .reel-title-mini { font-size: 12px; font-weight: 700; color: var(--text-ink); }
 html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
 
-/* Kunci nisbah potrait walaupun di-zoom */
+/* KUNCI NISBAH POTRAIT (9:16) DALAM SEMUA MOD TERMASUK FULLSCREEN */
 .reel-media-box {
   position: relative;
   width: 100%;
@@ -286,6 +281,30 @@ html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
 .reel-media-box.is-zoom-1 .reel-video-el { transform: scale(1.22); }
 .reel-media-box.is-zoom-2 .reel-video-el { transform: scale(1.45); }
 
+/* Bila di-maximize / fullscreen, paksa kekal potrait 9:16 di tengah */
+.reel-media-box:fullscreen,
+.reel-media-box:-webkit-full-screen,
+.reel-media-box.is-portrait-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: min(56.25vh, 100vw);
+  height: min(100vh, 177.78vw);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  z-index: 99999;
+  border-radius: 16px;
+  background: #0d0709;
+}
+
+.reel-media-box:fullscreen video,
+.reel-media-box:-webkit-full-screen video,
+.reel-media-box.is-portrait-fullscreen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .reel-zoom-controls {
   position: relative;
   z-index: 4;
@@ -293,6 +312,7 @@ html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
   justify-content: center;
   gap: 6px;
   margin-top: 8px;
+  flex-wrap: wrap;
 }
 
 .reel-zoom-btn {
@@ -324,7 +344,6 @@ html.mode-obsidian .reel-title-mini { color: var(--gold-pale); }
 }
 .panel-foot-note { position: relative; z-index: 2; margin: 0; font-size: 12px; color: var(--text-muted); }
 
-/* RIGHT: GOOGLE SCORE + ORBIT BAR + 3D FLIP-DECK */
 .google-score-box {
   position: relative;
   z-index: 2;
@@ -423,7 +442,6 @@ html.mode-obsidian .flip-foot { color: var(--gold-light); }
 .flip-num-btn.is-active { background: var(--crimson); color: var(--gold-pale); border-color: var(--gold-light); }
 .deck-write-btn { padding: 7px 14px; font-size: 12px; }
 
-/* ALWAYS-MOVING 3D REVIEW MARQUEE */
 .reviews-marquee-wrap { position: relative; z-index: 3; margin-top: 24px; }
 .marquee-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .marquee-title { font-size: 21px; }
