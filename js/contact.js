@@ -519,16 +519,47 @@ function openContactLightbox(imgSrc, titleKey, descKey) {
 }
 
 function initContactTiltCards() {
-  document.querySelectorAll('[data-tilt-card="true"]').forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      var r = card.getBoundingClientRect();
-      var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      card.style.transform = 'rotateY(' + (nx * 4.5).toFixed(2) + 'deg) rotateX(' + (-ny * 3.5).toFixed(2) + 'deg) translateY(-2px)';
-    });
-    card.addEventListener('mouseleave', function () {
+  var cards = document.querySelectorAll('[data-tilt-card="true"]');
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (reduceMotion || !finePointer) return;
+
+  cards.forEach(function (card) {
+    var frame = 0;
+    var latestEvent = null;
+
+    function renderTilt() {
+      frame = 0;
+      if (!latestEvent) return;
+
+      var rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      var nx = ((latestEvent.clientX - rect.left) / rect.width - 0.5) * 2;
+      var ny = ((latestEvent.clientY - rect.top) / rect.height - 0.5) * 2;
+      nx = Math.max(-1, Math.min(1, nx));
+      ny = Math.max(-1, Math.min(1, ny));
+
+      card.style.transform =
+        'rotateY(' + (nx * 3.5).toFixed(2) + 'deg) ' +
+        'rotateX(' + (-ny * 2.5).toFixed(2) + 'deg) translateY(-1px)';
+    }
+
+    card.addEventListener('pointermove', function (event) {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      latestEvent = event;
+      if (!frame) frame = window.requestAnimationFrame(renderTilt);
+    }, { passive: true });
+
+    card.addEventListener('pointerleave', function () {
+      latestEvent = null;
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
       card.style.transform = '';
-    });
+    }, { passive: true });
   });
 }
 
@@ -537,7 +568,11 @@ document.addEventListener('DOMContentLoaded', function () {
   var savedLang = 'en';
   try { savedLang = localStorage.getItem('hanazawa_lang') || 'en'; } catch (e) {}
   applyContactLanguage(savedLang);
-  setInterval(function () { updateContactLiveStatus(currentContactLang || 'en'); }, 30000);
+  window.setInterval(function () {
+    if (!document.hidden) {
+      updateContactLiveStatus(currentContactLang || 'en');
+    }
+  }, 60000);
 
   document.querySelectorAll('.lang-switch-group .ambience-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
