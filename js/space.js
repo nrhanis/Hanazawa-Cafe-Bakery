@@ -217,6 +217,9 @@ function preloadNeighborImages(cards, idx) {
     var img = card.querySelector('img');
     if (img && img.getAttribute('loading') === 'lazy') {
       img.setAttribute('loading', 'eager');
+      if (typeof img.decode === 'function') {
+        img.decode().catch(function () {});
+      }
     }
   });
 }
@@ -402,6 +405,15 @@ document.addEventListener('DOMContentLoaded', function () {
     })(langBtns[b]);
   }
 
-  window.addEventListener('resize', renderCoverflow);
+  // Debounce resize: the 3D gallery only needs one recalculation after resizing ends.
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      resizeTimer = null;
+      renderCoverflow();
+    }, 140);
+  }, { passive: true });
+
   renderCoverflow();
 });
