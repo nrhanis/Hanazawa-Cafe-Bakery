@@ -53,15 +53,15 @@
   50% { transform: scale(1.03) rotate(2deg); }
 }
 
-.anim-sway-cloud { animation: swayCloud 7.8s ease-in-out infinite; will-change: transform; }
-.anim-sway-fan { animation: swayFan 6.4s ease-in-out infinite; will-change: transform; }
-.anim-sway-bamboo { animation: swayBamboo 8.2s ease-in-out infinite; will-change: transform; }
-.anim-drift-slow { animation: driftCrane 9.5s ease-in-out infinite; will-change: transform; }
-.anim-lantern-swing { transform-origin: top center; animation: lanternSwing 4.4s ease-in-out infinite; will-change: transform; }
-.anim-lantern-swing-rev { transform-origin: top center; animation: lanternSwing 4.8s ease-in-out infinite reverse; will-change: transform; }
-.anim-card-float-a { animation: cardFloatA 6.4s ease-in-out infinite; will-change: transform; }
-.anim-card-float-b { animation: cardFloatB 7.2s ease-in-out infinite; will-change: transform; }
-.anim-card-float-c { animation: cardFloatC 6.8s ease-in-out infinite; will-change: transform; }
+.anim-sway-cloud { animation: swayCloud 7.8s ease-in-out infinite; }
+.anim-sway-fan { animation: swayFan 6.4s ease-in-out infinite; }
+.anim-sway-bamboo { animation: swayBamboo 8.2s ease-in-out infinite; }
+.anim-drift-slow { animation: driftCrane 9.5s ease-in-out infinite; }
+.anim-lantern-swing { transform-origin: top center; animation: lanternSwing 4.4s ease-in-out infinite; }
+.anim-lantern-swing-rev { transform-origin: top center; animation: lanternSwing 4.8s ease-in-out infinite reverse; }
+.anim-card-float-a { animation: cardFloatA 6.4s ease-in-out infinite; }
+.anim-card-float-b { animation: cardFloatB 7.2s ease-in-out infinite; }
+.anim-card-float-c { animation: cardFloatC 6.8s ease-in-out infinite; }
 .anim-stamp-pulse { animation: stampPulse 4.4s ease-in-out infinite; }
 
 .contact-page .main-navbar .noren-assembly {
@@ -172,6 +172,8 @@ html.mode-obsidian .contact-motif-bamboo { opacity: 0.15; mix-blend-mode: normal
   letter-spacing: 1.1px;
   color: var(--crimson-solid);
 }
+html.mode-obsidian .postcard-kicker,
+html.mode-celadon .postcard-kicker { color: var(--crimson-solid); }
 html.mode-obsidian .postcard-kicker { color: var(--gold-light); }
 
 .postcard-title {
@@ -466,10 +468,28 @@ html.mode-obsidian .policy-badge { color: var(--gold-light); }
   font-size: 13px;
 }
 
+.contact-page .obsidian-gold-nav-btn.is-compact.is-current-nav {
+  background: var(--crimson);
+  color: var(--gold-pale);
+  border-color: var(--gold-light);
+}
+
 @media (max-width: 1024px) {
   .contact-split-stage,
   .tactile-wa-grid,
   .policy-cards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Performance and accessibility safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .contact-page *,
+  .contact-page *::before,
+  .contact-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
