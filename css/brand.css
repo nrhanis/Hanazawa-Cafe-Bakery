@@ -152,7 +152,6 @@ html.mode-obsidian .concept-filter-btn {
   transform-style: preserve-3d;
   transform: rotateX(calc(var(--py) * -7deg)) rotateY(calc(var(--px) * 8deg));
   transition: transform 0.18s ease-out, box-shadow 0.28s ease, border-color 0.28s ease;
-  will-change: transform;
 }
 
 html.mode-obsidian .concept-parallax-card {
@@ -414,6 +413,31 @@ html.mode-obsidian .concept-meta-tag {
   .parallax-layer-content,
   .concept-photo {
     transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Performance and accessibility refinements */
+@media (hover: none), (max-width: 1024px) {
+  .concept-parallax-card {
+    transform: none !important;
+  }
+
+  .parallax-layer-bg,
+  .parallax-layer-media,
+  .parallax-layer-content {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-motif-cloud,
+  .concept-motif-fan,
+  .concept-motif-bamboo,
+  .concept-photo,
+  .concept-filter-btn,
+  .concept-parallax-card {
+    animation: none !important;
     transition: none !important;
   }
 }
