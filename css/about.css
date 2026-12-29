@@ -711,3 +711,142 @@ html.mode-obsidian .crew-note-kicker {
     min-height: 270px;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   PERFORMANCE SAFEGUARDS — preserves the original visual design
+   -------------------------------------------------------------------------- */
+
+/* Avoid continuous decorative animation work when the page is not visible. */
+html.page-hidden .founder-gold-orbit,
+html.page-hidden .lens-shimmer,
+html.page-hidden .obsidian-gold-nav-btn.is-compact {
+  animation-play-state: paused !important;
+}
+
+/* Respect the visitor's device-level motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .founder-gold-orbit,
+  .lens-shimmer,
+  .obsidian-gold-nav-btn.is-compact,
+  .emaki-panel,
+  .crew-photo-card,
+  .crew-note-card {
+    animation: none !important;
+  }
+
+  .founder-lens-frame,
+  .founder-tab-btn,
+  .emaki-metric,
+  .story-reel-card,
+  .deck-card-3d,
+  .crew-pill-btn,
+  .obsidian-gold-nav-btn.is-compact,
+  .obsidian-gold-arrow {
+    transition-duration: 0.01ms !important;
+  }
+
+  .horizontal-story-track {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep the interactive stages comfortable on smaller screens. */
+@media (max-width: 768px) {
+  .founder-emaki-stage,
+  .deck-layout,
+  .crew-atelier-box {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .founder-emaki-stage {
+    gap: 18px;
+  }
+
+  .emaki-name {
+    font-size: 25px;
+  }
+
+  .emaki-metrics-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .emaki-metric {
+    padding: 10px 6px;
+  }
+
+  .emaki-metric strong {
+    font-size: 16px;
+  }
+
+  .emaki-metric small {
+    font-size: 11px;
+  }
+
+  .founder-lens-col {
+    padding: 6px;
+  }
+
+  .horizontal-story-track {
+    gap: 12px;
+    scroll-padding-inline: 4px;
+  }
+
+  .story-reel-card {
+    flex-basis: min(82vw, 330px);
+  }
+
+  .deck-layout {
+    gap: 18px;
+  }
+
+  .deck-stack-stage {
+    min-height: 260px;
+  }
+
+  .deck-card-3d {
+    padding: 18px;
+  }
+
+  .deck-card-3d h3 {
+    font-size: 23px;
+  }
+
+  .crew-atelier-top {
+    align-items: flex-start;
+  }
+
+  .crew-note-stack {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 420px) {
+  .emaki-metrics-row {
+    grid-template-columns: 1fr;
+  }
+
+  .track-header-bar {
+    align-items: flex-start;
+  }
+
+  .track-controls {
+    width: 100%;
+  }
+
+  .track-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .founder-tab-btn,
+  .crew-pill-btn {
+    padding: 8px 12px;
+  }
+
+  .story-page .space-bottom-right-nav {
+    flex-wrap: wrap;
+  }
+}
