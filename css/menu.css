@@ -223,7 +223,6 @@ html.mode-obsidian .subfilter-pill { background: #24131c; color: var(--gold-ligh
   display: flex;
   gap: 16px;
   width: max-content;
-  will-change: transform;
   transform: translate3d(0, 0, 0);
 }
 
@@ -510,4 +509,29 @@ html.mode-obsidian .draft-total-row strong { color: var(--gold-light); }
 @media (max-width: 1024px) {
   .menu-items-grid { grid-template-columns: 1fr; }
   .menu-flow-nav-wrap { justify-content: center; }
+}
+
+/* Performance: keep continuously animated menu tracks idle when not visible. */
+.menu-track-lane.is-offscreen,
+.menu-track-lane.is-document-hidden,
+.menu-track-lane.is-motion-reduced {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-track-lane,
+  .obsidian-gold-nav-btn.is-compact,
+  .lightbox-box {
+    animation: none !important;
+    transition: none !important;
+  }
+  .menu-track-lane { transform: none !important; }
+}
+
+/* Avoid hover transforms on touch-only devices. */
+@media (hover: none), (pointer: coarse) {
+  .menu-cat-btn:hover,
+  .menu-slide-btn:hover {
+    transform: none;
+  }
 }
