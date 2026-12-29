@@ -30,52 +30,50 @@ function openShojiDoorsNow() {
   if (prefersReducedMotion()) {
     curtain.className += ' is-gone';
     curtain.style.display = 'none';
+    document.dispatchEvent(new Event('hanazawa:entered'));
     return;
   }
   curtain.className += ' is-opening';
   setTimeout(function () {
     curtain.className += ' is-gone';
     curtain.style.display = 'none';
+    document.dispatchEvent(new Event('hanazawa:entered'));
   }, 750);
 }
 
 /* 2. ENSURE HEADER VIDEOS PLAY SMOOTHLY & PAUSE WHEN OFF-SCREEN */
 function initHeaderMediaVideos() {
   var videos = document.querySelectorAll('.sakura-decor video');
-  for (var i = 0; i < videos.length; i++) {
-    videos[i].muted = true;
-    videos[i].playsInline = true;
-    if (prefersReducedMotion()) {
-      try { videos[i].pause(); } catch (e) {}
-      continue;
-    }
-    try {
-      var p = videos[i].play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
-    } catch (e) {}
-  }
-
-  if ('IntersectionObserver' in window && videos.length) {
-    var headerEl = document.getElementById('site-header');
-    if (headerEl) {
-      var hObs = new IntersectionObserver(function (entries) {
-        for (var e = 0; e < entries.length; e++) {
-          var visible = entries[e].isIntersecting;
-          for (var v = 0; v < videos.length; v++) {
-            try {
-              if (visible && !prefersReducedMotion()) {
-                var pr = videos[v].play();
-                if (pr && typeof pr.catch === 'function') pr.catch(function () {});
-              } else {
-                videos[v].pause();
-              }
-            } catch (err) {}
-          }
+  var header = document.getElementById('site-header');
+  var visible = true;
+  function sync() {
+    var curtain = document.getElementById('shoji-curtain');
+    var entered = !curtain || curtain.classList.contains('is-gone');
+    for (var i = 0; i < videos.length; i++) {
+      var video = videos[i];
+      video.muted = true;
+      video.playsInline = true;
+      if (visible && entered && !document.hidden && !prefersReducedMotion()) {
+        if (video.paused) {
+          var promise = video.play();
+          if (promise) promise.catch(function () {});
         }
-      }, { threshold: 0.05 });
-      hObs.observe(headerEl);
+      } else if (!video.paused) video.pause();
     }
   }
+  if ('IntersectionObserver' in window && header) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      sync();
+    }).observe(header);
+  }
+  document.addEventListener('hanazawa:entered', sync);
+  document.addEventListener('visibilitychange', sync);
+  if (window.matchMedia) {
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.addEventListener) motion.addEventListener('change', sync);
+  }
+  sync();
 }
 
 /* 3. EXCLUSIVE THEME SWITCHER */
@@ -726,7 +724,7 @@ function formatDraftRM(num) {
 }
 
 function loadHomeDraftOrder() {
-  try { return JSON.parse(localStorage.getItem(HOME_DRAFT_KEY) || '[]'); } catch (e) { return []; }
+  try { var list = JSON.parse(localStorage.getItem(HOME_DRAFT_KEY) || '[]'); return Array.isArray(list) ? list : []; } catch (e) { return []; }
 }
 
 function saveHomeDraftOrder(list) {
@@ -1036,6 +1034,7 @@ function updateLiveBusinessStatus() {
 /* 6. HERO AUTO-SLIDER + DOTS + 3D TILT */
 var heroAutoTimer = null;
 var heroCurrentSlide = 0;
+var heroInView = true;
 
 function selectHeroSlide(index) {
   var wrap = document.getElementById('hero-slides-wrap');
@@ -1065,7 +1064,10 @@ function selectHeroSlide(index) {
 
 function restartHeroAutoSlider() {
   if (heroAutoTimer) clearInterval(heroAutoTimer);
-  if (prefersReducedMotion()) return;
+  heroAutoTimer = null;
+  var curtain = document.getElementById('shoji-curtain');
+  if (document.hidden || !heroInView || prefersReducedMotion() ||
+      (curtain && !curtain.classList.contains('is-gone'))) return;
   var slides = document.querySelectorAll('#hero-slides-wrap .hero-anim-photo');
   if (!slides.length) return;
   heroAutoTimer = setInterval(function () {
@@ -1084,11 +1086,13 @@ function initHeroTiltEffect() {
   var lastX = 0, lastY = 0;
 
   stage.addEventListener('mousemove', function (e) {
-    var rect = stage.getBoundingClientRect();
-    lastX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    lastY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    lastX = e.clientX;
+    lastY = e.clientY;
     if (rafId) return;
     rafId = window.requestAnimationFrame(function () {
+      var rect = stage.getBoundingClientRect();
+      lastX = ((lastX - rect.left) / (rect.width || 1) - 0.5) * 2;
+      lastY = ((lastY - rect.top) / (rect.height || 1) - 0.5) * 2;
       var rotY = (lastX * 1.6).toFixed(2);
       var rotX = (-lastY * 1.2).toFixed(2);
       card.style.transform = 'perspective(900px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translate3d(0, -1px, 0)';
@@ -1101,6 +1105,7 @@ function initHeroTiltEffect() {
   });
 
   stage.addEventListener('mouseleave', function () {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)';
     if (sticker && window.innerWidth > 1024) {
       sticker.style.setProperty('--tilt-x', '0px');
@@ -1325,7 +1330,7 @@ function updateReadingProgress() {
       var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
       var docHeight = document.documentElement.scrollHeight - window.innerHeight;
       var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      bar.style.width = pct + '%';
+      bar.style.transform = 'scaleX(' + (pct / 100) + ')';
     }
     progressRafId = null;
   });
@@ -1364,7 +1369,7 @@ function initScrollReveal() {
   }
 }
 
-/* 13. VIDEO PLAYING STATE + PORTRAIT FULLSCREEN + SMART VIEWPORT PAUSE */
+/* 13. VIDEO PLAYING STATE + SMART VIEWPORT PAUSE (KURANGKAN LAG) */
 function bindVideoFrameState() {
   var video = document.getElementById('hanazawa-preview-video');
   var frame = document.getElementById('video-gallery-frame');
@@ -1383,28 +1388,15 @@ function bindVideoFrameState() {
     }
   }
 
-  function syncFullscreenPortrait() {
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
-    var isFs = Boolean(fsEl && (fsEl === video || fsEl === inner));
-    if (inner) {
-      inner.className = inner.className.replace(/\bis-fullscreen-portrait\b/g, '').trim();
-      if (isFs) inner.className += ' is-fullscreen-portrait';
-    }
-  }
-
   video.addEventListener('play', syncPlaying);
   video.addEventListener('pause', syncPlaying);
   video.addEventListener('ended', syncPlaying);
-  document.addEventListener('fullscreenchange', syncFullscreenPortrait);
-  document.addEventListener('webkitfullscreenchange', syncFullscreenPortrait);
   syncPlaying();
-  syncFullscreenPortrait();
 
   if ('IntersectionObserver' in window) {
     var vObs = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        var isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        if (!entries[i].isIntersecting && !video.paused && !isFs) {
+        if (!entries[i].isIntersecting && !video.paused) {
           try { video.pause(); } catch (e) {}
         }
       }
@@ -1419,15 +1411,48 @@ function initCardSpotlight() {
   var wraps = document.querySelectorAll('.menu-top-img-wrap');
   for (var i = 0; i < wraps.length; i++) {
     (function (wrap) {
+      var frame = null, clientX = 0, clientY = 0;
       wrap.addEventListener('mousemove', function (e) {
-        var rect = wrap.getBoundingClientRect();
-        var x = ((e.clientX - rect.left) / rect.width) * 100;
-        var y = ((e.clientY - rect.top) / rect.height) * 100;
-        wrap.style.setProperty('--spot-x', x.toFixed(1) + '%');
-        wrap.style.setProperty('--spot-y', y.toFixed(1) + '%');
-      });
+        clientX = e.clientX; clientY = e.clientY;
+        if (frame !== null) return;
+        frame = requestAnimationFrame(function () {
+          frame = null;
+          var rect = wrap.getBoundingClientRect();
+          var x = ((clientX - rect.left) / (rect.width || 1)) * 100;
+          var y = ((clientY - rect.top) / (rect.height || 1)) * 100;
+          wrap.style.setProperty('--spot-x', x.toFixed(1) + '%');
+          wrap.style.setProperty('--spot-y', y.toFixed(1) + '%');
+        });
+      }, { passive: true });
     })(wraps[i]);
   }
+}
+
+/* Pause decorative work outside the viewport, without removing effects. */
+function initPerformanceVisibility() {
+  var root = document.documentElement;
+  var hero = document.querySelector('.hero-panoramic-section');
+  var targets = document.querySelectorAll('#site-header, #navbar, .hero-panoramic-section, .pillars-section, .signatures-section, .home-video-section, #site-footer, .mizuhiki-divider, .hero-sticker-overlap');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('perf-offscreen', !entry.isIntersecting);
+        if (entry.target === hero) {
+          heroInView = entry.isIntersecting;
+          restartHeroAutoSlider();
+        }
+      });
+    }, { rootMargin: '80px 0px' });
+    targets.forEach(function (target) { observer.observe(target); });
+  }
+  function syncVisibility() {
+    root.classList.toggle('perf-tab-hidden', document.hidden);
+    restartHeroAutoSlider();
+    if (!document.hidden) { updateLiveBusinessStatus(); updateReadingProgress(); }
+  }
+  document.addEventListener('visibilitychange', syncVisibility);
+  document.addEventListener('hanazawa:entered', restartHeroAutoSlider);
+  syncVisibility();
 }
 
 /* 15. INITIALIZATION */
@@ -1445,12 +1470,14 @@ document.addEventListener('DOMContentLoaded', function () {
   updateLiveBusinessStatus();
   setInterval(updateLiveBusinessStatus, 30000);
   detectNetworkSignal();
-  restartHeroAutoSlider();
+  initPerformanceVisibility();
   initHeroTiltEffect();
   initScrollReveal();
   bindVideoFrameState();
   initCardSpotlight();
   renderDraftDrawer();
-  window.addEventListener('scroll', updateReadingProgress);
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress, { passive: true });
+  window.addEventListener('load', updateReadingProgress);
   updateReadingProgress();
 });
