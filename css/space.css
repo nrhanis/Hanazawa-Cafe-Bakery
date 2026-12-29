@@ -236,7 +236,6 @@ html.mode-obsidian .cf-counter { color: var(--gold-light); }
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease, border-color 0.3s ease;
   cursor: pointer;
   user-select: none;
-  will-change: transform, opacity;
 }
 
 .cf-card.is-landscape {
@@ -518,4 +517,26 @@ html.mode-obsidian .cf-counter { color: var(--gold-light); }
 #coverflow-track .cf-card img {
   transform: translateZ(0);
   image-rendering: -webkit-optimize-contrast;
+}
+
+/* Performance: reserve compositor hints only for the active gallery card. */
+#coverflow-track .cf-card.is-active {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-motif-cloud,
+  .space-motif-fan,
+  .space-motif-bamboo,
+  .obsidian-gold-nav-btn.is-compact {
+    animation: none !important;
+  }
+
+  .cf-card,
+  .ratio-pill,
+  .cf-arrow-btn,
+  .obsidian-gold-nav-btn.is-compact {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
