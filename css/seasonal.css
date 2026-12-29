@@ -297,3 +297,13 @@ html.mode-celadon .kisetsu-pairing-strip { background: linear-gradient(135deg, #
   .kisetsu-wheel::before, .kisetsu-wheel-frame::after, .kisetsu-pointer { animation: none !important; }
   .kisetsu-wheel, .kisetsu-hub, .kisetsu-card, .kisetsu-media img { transition: none !important; }
 }
+
+/* Performance & accessibility safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .kisetsu-wheel,
+  .kisetsu-wheel::before,
+  .kisetsu-dial-panel.is-spinning .kisetsu-pointer,
+  .kisetsu-dial-panel.is-spinning .kisetsu-wheel-frame::after,
+  .kisetsu-card,
+  .kisetsu-card::before { animation: none !important; transition: none !important; }
+}
