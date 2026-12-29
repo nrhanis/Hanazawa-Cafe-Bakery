@@ -342,3 +342,13 @@ html.mode-obsidian .draft-qty-mini { background: #2b1822; }
   .washi-modal-body { grid-template-columns: 1fr; }
   .menu-flow-nav-wrap { justify-content: center; }
 }
+
+/* Performance & accessibility safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .stage-curtain-frame img { animation: none !important; }
+  .stage-washi-curtain.is-sweeping,
+  .washi-modal-card { animation: none !important; }
+  .bakery-filter-pill,
+  .stage-list-item,
+  .stage-plus-btn { transition: none !important; }
+}
