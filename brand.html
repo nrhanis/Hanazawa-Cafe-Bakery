@@ -282,7 +282,7 @@
               <div class="parallax-layer-media">
                 <span class="concept-num-pill">01</span>
                 <span class="concept-jp-seal">&#28900;</span>
-                <img src="images/brand-01-buns-basket.jpg" alt="Wrapped artisan buns including purple glutinous rice mochi bun, aromatic sausage, and pepperoni epi" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)" />
+                <img src="images/brand-01-buns-basket.jpg" alt="Wrapped artisan buns including purple glutinous rice mochi bun, aromatic sausage, and pepperoni epi" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)"  loading="eager" fetchpriority="high" />
               </div>
               <div class="parallax-layer-content">
                 <span class="concept-kicker" data-i18n="bc1_k">CRAFT &bull; BAKERY BASKET</span>
@@ -303,7 +303,7 @@
               <div class="parallax-layer-media">
                 <span class="concept-num-pill">02</span>
                 <span class="concept-jp-seal">&#33590;</span>
-                <img src="images/brand-02-tea-selection.jpg" alt="Curated tea tins and gift presentation boxes beside floral stationery" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)" />
+                <img src="images/brand-02-tea-selection.jpg" alt="Curated tea tins and gift presentation boxes beside floral stationery" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)"  loading="lazy" />
               </div>
               <div class="parallax-layer-content">
                 <span class="concept-kicker" data-i18n="bc2_k">CULTURE &bull; AROMA &amp; GIFTING</span>
@@ -324,7 +324,7 @@
               <div class="parallax-layer-media">
                 <span class="concept-num-pill">03</span>
                 <span class="concept-jp-seal">&#25163;</span>
-                <img src="images/brand-03-artisan-slicing.jpg" alt="Baker slicing a crusty artisan sourdough loaf on a wooden board" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)" />
+                <img src="images/brand-03-artisan-slicing.jpg" alt="Baker slicing a crusty artisan sourdough loaf on a wooden board" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)"  loading="lazy" />
               </div>
               <div class="parallax-layer-content">
                 <span class="concept-kicker" data-i18n="bc3_k">SHOKUNIN &bull; SMALL-BATCH</span>
@@ -345,7 +345,7 @@
               <div class="parallax-layer-media">
                 <span class="concept-num-pill">04</span>
                 <span class="concept-jp-seal">&#26408;</span>
-                <img src="images/brand-05-wood-lounge.jpg" alt="Warm timber wall paneling and relaxed lounge seating inside Hanazawa" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)" />
+                <img src="images/brand-05-wood-lounge.jpg" alt="Warm timber wall paneling and relaxed lounge seating inside Hanazawa" class="concept-photo" decoding="async" onclick="openConceptLightbox(this)"  loading="lazy" />
               </div>
               <div class="parallax-layer-content">
                 <span class="concept-kicker" data-i18n="bc4_k">MA (&#38291;) &bull; ARCHITECTURAL CALM</span>
@@ -535,7 +535,7 @@
         <button type="button" class="cmd-esc-btn" data-i18n="lightbox_close" onclick="closeLightbox()">Close (Esc)</button>
       </div>
       <div class="lightbox-img-stage concept-lightbox-stage">
-        <img id="lightbox-img" src="images/brand-01-buns-basket.jpg" alt="Selected concept item preview" class="lightbox-zoom-img concept-lightbox-crisp" />
+        <img id="lightbox-img" src="images/brand-01-buns-basket.jpg" loading="lazy" decoding="async" alt="Selected concept item preview" class="lightbox-zoom-img concept-lightbox-crisp" />
       </div>
       <div class="lightbox-caption">
         <h3 id="lightbox-title">Concept Pillar</h3>
@@ -557,7 +557,7 @@
     </div>
   </div>
 
-  <script type="text/javascript" src="js/script.js"></script>
-  <script type="text/javascript" src="js/brand.js"></script>
+  <script defer src="js/script.js"></script>
+  <script defer src="js/brand.js"></script>
 </body>
 </html>
