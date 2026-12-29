@@ -518,3 +518,15 @@ html.mode-obsidian .tray-clear-btn { color: var(--gold-light); border-color: var
 @media (prefers-reduced-motion: reduce) {
   .estimate-page .obsidian-gold-nav-btn.is-compact { animation: none !important; }
 }
+
+/* Performance and accessibility safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .estimate-page *,
+  .estimate-page *::before,
+  .estimate-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
