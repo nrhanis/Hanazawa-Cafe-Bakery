@@ -309,7 +309,10 @@ function getConceptItems() {
 
 function initConceptParallaxCards() {
   var cards = document.querySelectorAll('.concept-parallax-card');
-  if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) {
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion || window.innerWidth <= 1024) {
     for (var r = 0; r < cards.length; r++) {
       cards[r].style.setProperty('--px', '0');
       cards[r].style.setProperty('--py', '0');
@@ -322,19 +325,45 @@ function initConceptParallaxCards() {
 
   for (var i = 0; i < cards.length; i++) {
     (function (card) {
-      card.addEventListener('mousemove', function (e) {
-        if (window.innerWidth <= 1024) return;
-        var rect = card.getBoundingClientRect();
-        var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        var ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        card.style.setProperty('--px', nx.toFixed(3));
-        card.style.setProperty('--py', ny.toFixed(3));
-      });
+      var frameId = 0;
+      var latestX = 0;
+      var latestY = 0;
 
-      card.addEventListener('mouseleave', function () {
+      function resetTilt() {
+        if (frameId) {
+          cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
         card.style.setProperty('--px', '0');
         card.style.setProperty('--py', '0');
-      });
+      }
+
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' || window.innerWidth <= 1024) return;
+
+        latestX = e.clientX;
+        latestY = e.clientY;
+
+        if (frameId) return;
+        frameId = requestAnimationFrame(function () {
+          frameId = 0;
+          var rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          var nx = ((latestX - rect.left) / rect.width - 0.5) * 2;
+          var ny = ((latestY - rect.top) / rect.height - 0.5) * 2;
+
+          // Keep the tilt subtle to reduce unnecessary repainting.
+          nx = Math.max(-1, Math.min(1, nx));
+          ny = Math.max(-1, Math.min(1, ny));
+
+          card.style.setProperty('--px', nx.toFixed(2));
+          card.style.setProperty('--py', ny.toFixed(2));
+        });
+      }, { passive: true });
+
+      card.addEventListener('pointerleave', resetTilt, { passive: true });
+      card.addEventListener('pointercancel', resetTilt, { passive: true });
     })(cards[i]);
   }
 }
