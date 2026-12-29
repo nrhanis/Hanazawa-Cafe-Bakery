@@ -211,6 +211,8 @@ var flipTimer = null;
 var autoFlipTimer = null;
 var autoFlipActive = false;
 var lastFocusedTrigger = null;
+var galleryPrefetchedFiles = Object.create(null);
+var galleryPrefetchTimer = null;
 
 function safeEscapeHtml(str) {
   if (typeof escapeHtml === 'function') return escapeHtml(str);
@@ -272,6 +274,35 @@ function handleGalleryImgError(imgEl) {
   if (window.console && console.warn) {
     console.warn('Gallery image failed to load:', currentSrc);
   }
+}
+
+function handleGalleryImgLoad(imgEl) {
+  if (!imgEl) return;
+  imgEl.classList.add('is-loaded');
+  scheduleGalleryPrefetch();
+}
+
+/* Preload only the next two photos, never the whole 34-image gallery. */
+function scheduleGalleryPrefetch() {
+  if (galleryPrefetchTimer) clearTimeout(galleryPrefetchTimer);
+  galleryPrefetchTimer = setTimeout(function () {
+    galleryPrefetchTimer = null;
+    var list = getFilteredGalleryItems();
+    var nextStep = bookStep + 1;
+    var maxStep = getMaxBookStep();
+    if (bookStep < 1 || nextStep >= maxStep) return;
+
+    var start = (nextStep - 1) * PHOTOS_PER_SPREAD;
+    for (var i = start; i < Math.min(start + PHOTOS_PER_SPREAD, list.length); i++) {
+      var src = list[i] && list[i].file;
+      if (!src || galleryPrefetchedFiles[src]) continue;
+      galleryPrefetchedFiles[src] = true;
+      var preloadImg = new Image();
+      preloadImg.decoding = 'async';
+      if ('fetchPriority' in preloadImg) preloadImg.fetchPriority = 'low';
+      preloadImg.src = src;
+    }
+  }, 450);
 }
 
 function getFilteredGalleryItems() {
@@ -378,7 +409,7 @@ function buildSinglePageCard(item, localIdx) {
   return (
     '<figure class="washi-photo-card" onclick="openGalleryLightbox(' + localIdx + ')">' +
       '<div class="washi-photo-frame">' +
-        '<img src="' + safeSrc + '" alt="' + safeEscapeHtml(label) + '" class="washi-photo-foreground" loading="eager" decoding="async" onerror="handleGalleryImgError(this)" />' +
+        '<img src="' + safeSrc + '" alt="' + safeEscapeHtml(label) + '" class="washi-photo-foreground" loading="eager" decoding="async" fetchpriority="high" onload="handleGalleryImgLoad(this)" onerror="handleGalleryImgError(this)" />' +
       '</div>' +
       '<figcaption class="washi-photo-meta">' +
         '<span>' + safeEscapeHtml(label) + '</span>' +
@@ -530,6 +561,10 @@ function renderGalleryLightbox() {
     img.removeAttribute('data-fb-queue');
     img.style.opacity = '1';
     img.onerror = function () { handleGalleryImgError(this); };
+    img.onload = function () { handleGalleryImgLoad(this); };
+    img.decoding = 'async';
+    img.loading = 'eager';
+    if ('fetchPriority' in img) img.fetchPriority = 'high';
     img.src = item.file;
     img.alt = label;
   }
