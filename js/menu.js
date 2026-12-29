@@ -849,6 +849,58 @@ function findMenuItemById(id) {
   return null;
 }
 
+
+var menuTrackObserver = null;
+var menuVideoObserver = null;
+
+function setupMenuPerformanceObservers() {
+  if ('IntersectionObserver' in window) {
+    if (!menuTrackObserver) {
+      menuTrackObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var lane = entry.target.querySelector('.menu-track-lane');
+          if (lane) lane.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      }, { rootMargin: '80px 0px' });
+    }
+    document.querySelectorAll('.menu-slider').forEach(function (slider) {
+      menuTrackObserver.observe(slider);
+    });
+
+    if (!menuVideoObserver) {
+      menuVideoObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (!entry.isIntersecting || document.hidden) {
+            video.pause();
+          } else if (video.hasAttribute('autoplay')) {
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(function () {});
+          }
+        });
+      }, { rootMargin: '100px 0px' });
+    }
+    document.querySelectorAll('.top-brand-header video').forEach(function (video) {
+      menuVideoObserver.observe(video);
+    });
+  }
+
+  document.querySelectorAll('.menu-track-lane').forEach(function (lane) {
+    lane.classList.toggle('is-document-hidden', document.hidden);
+    lane.classList.toggle('is-motion-reduced',
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  });
+}
+
+document.addEventListener('visibilitychange', function () {
+  document.querySelectorAll('.menu-track-lane').forEach(function (lane) {
+    lane.classList.toggle('is-document-hidden', document.hidden);
+  });
+  if (document.hidden) {
+    document.querySelectorAll('.top-brand-header video').forEach(function (video) { video.pause(); });
+  }
+});
+
 function buildTrackCards(sliderId, items, listType) {
   var slider = document.getElementById(sliderId);
   if (!slider) return;
@@ -869,7 +921,7 @@ function buildTrackCards(sliderId, items, listType) {
       art.setAttribute('aria-hidden', 'true');
     }
     var btnAttrs = isClone ? ' tabindex="-1"' : '';
-    var loadMode = (!isClone && idx < 4) ? 'eager' : 'lazy';
+    var loadMode = (!isClone && idx < 2) ? 'eager' : 'lazy';
     art.innerHTML =
       '<div class="menu-group-media" onclick="openTrackLightbox(\'' + listType + '\',' + idx + ')">' +
         '<img src="' + it.img + '" alt="' + name + '" loading="' + loadMode + '" decoding="async" onerror="this.style.display=\'none\'" />' +
@@ -907,6 +959,7 @@ function buildTrackCards(sliderId, items, listType) {
   st.el = slider;
   st.lane = lane;
   st.items = items;
+  setupMenuPerformanceObservers();
 }
 
 function nudgeTrack(sliderId, delta) {
@@ -1299,4 +1352,5 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   renderDraftDrawer();
+  setupMenuPerformanceObservers();
 });
