@@ -1,3 +1,37 @@
+
+/* Pause decorative background videos when off-screen or when the tab is hidden. */
+function setupHanazawaVideoPerformance() {
+  var videos = document.querySelectorAll('video[autoplay]');
+  if (!videos.length) return;
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  videos.forEach(function (video) {
+    video.setAttribute('preload', 'none');
+    video.muted = true;
+    if (reduceMotion) {
+      video.pause();
+      video.removeAttribute('autoplay');
+      return;
+    }
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !document.hidden) {
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { rootMargin: '120px 0px', threshold: 0.01 });
+      observer.observe(video);
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) videos.forEach(function (video) { video.pause(); });
+  });
+}
+
 /* ==========================================================================
    HANAZAWA BAKERY & CAFETERIA — BAKERY & PASTRIES (js/bakery.js)
    Full i18n (EN / BM / ZH) + Split-Stage + Washi Modal + Draft Drawer
@@ -418,7 +452,7 @@ function activateStageItem(secKey, id, openModalOnClick) {
   }
 
   var imgEl = document.getElementById('stage-img-' + secKey);
-  if (imgEl) { imgEl.style.display = ''; imgEl.src = it.img; imgEl.alt = it.name; }
+  if (imgEl) { imgEl.style.display = ''; imgEl.src = it.img; imgEl.alt = it.name; imgEl.decoding = 'async'; }
   var badgeEl = document.getElementById('stage-badge-' + secKey);
   var titleEl = document.getElementById('stage-title-' + secKey);
   var priceEl = document.getElementById('stage-price-' + secKey);
@@ -604,6 +638,7 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cl
 })();
 
 document.addEventListener('DOMContentLoaded', function () {
+  setupHanazawaVideoPerformance();
   var savedLang = 'en';
   try { savedLang = localStorage.getItem('hanazawa_lang') || document.documentElement.getAttribute('lang') || 'en'; } catch (e) {}
   if (!BAKERY_I18N[savedLang]) savedLang = 'en';
