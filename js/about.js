@@ -433,16 +433,35 @@ function switchCrewStage(key, btn) {
     var frame = wrap.querySelector('.founder-lens-frame');
     if (!frame) return;
 
-    wrap.addEventListener('mousemove', function (e) {
-      var rect = wrap.getBoundingClientRect();
-      var nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      var ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      frame.style.transform = 'rotateY(' + (nx * 9).toFixed(2) + 'deg) rotateX(' + (-ny * 8).toFixed(2) + 'deg) scale(1.02)';
-    });
+    var pointerFrame = 0;
+    var latestPointerEvent = null;
 
-    wrap.addEventListener('mouseleave', function () {
+    wrap.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      latestPointerEvent = e;
+      if (pointerFrame) return;
+
+      pointerFrame = window.requestAnimationFrame(function () {
+        pointerFrame = 0;
+        if (!latestPointerEvent) return;
+
+        var rect = wrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        var nx = ((latestPointerEvent.clientX - rect.left) / rect.width - 0.5) * 2;
+        var ny = ((latestPointerEvent.clientY - rect.top) / rect.height - 0.5) * 2;
+        frame.style.transform = 'rotateY(' + (nx * 9).toFixed(2) + 'deg) rotateX(' + (-ny * 8).toFixed(2) + 'deg) scale(1.02)';
+      });
+    }, { passive: true });
+
+    wrap.addEventListener('pointerleave', function () {
+      latestPointerEvent = null;
+      if (pointerFrame) {
+        window.cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+      }
       frame.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1)';
-    });
+    }, { passive: true });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -466,7 +485,16 @@ function switchCrewStage(key, btn) {
       })(langBtns[b]);
     }
 
-    setInterval(saveAudioState, 1500);
-    window.addEventListener('beforeunload', saveAudioState);
+    /* Persist audio state less frequently; also save when leaving or hiding the page. */
+    window.setInterval(saveAudioState, 10000);
+    window.addEventListener('pagehide', saveAudioState);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        document.documentElement.classList.add('page-hidden');
+        saveAudioState();
+      } else {
+        document.documentElement.classList.remove('page-hidden');
+      }
+    });
   });
 })();
